@@ -1,0 +1,124 @@
+{
+  "validated": true,
+  "html_bytes": 17456984,
+  "attempts": 47,
+  "local_links_checked": 505,
+  "unique_media_checked": 24,
+  "images": 8,
+  "videos": [
+    {
+      "file": "output/phase2/b_whole_body_rolling_speed_16m_env111_render/replay.mp4",
+      "programs": [],
+      "streams": [
+        {
+          "width": 1120,
+          "height": 630,
+          "nb_frames": "189"
+        }
+      ],
+      "format": {
+        "duration": "37.800000"
+      }
+    },
+    {
+      "file": "output/phase2/d_pedaling_cem_v3r1_h64_seed42_render/replay.mp4",
+      "programs": [],
+      "streams": [
+        {
+          "width": 1120,
+          "height": 630,
+          "nb_frames": "51"
+        }
+      ],
+      "format": {
+        "duration": "5.100000"
+      }
+    },
+    {
+      "file": "output/phase2/d_pedaling_il_absolute_20s_100k_seed42_gpu_best_render_slow4/replay.mp4",
+      "programs": [],
+      "streams": [
+        {
+          "width": 1120,
+          "height": 630,
+          "nb_frames": "270"
+        }
+      ],
+      "format": {
+        "duration": "21.600000"
+      }
+    },
+    {
+      "file": "output/phase2/d_road_A_repeatability_review/final_seed200048/replay.mp4",
+      "programs": [],
+      "streams": [
+        {
+          "width": 1120,
+          "height": 630,
+          "nb_frames": "201"
+        }
+      ],
+      "format": {
+        "duration": "20.100000"
+      }
+    },
+    {
+      "file": "output/phase2/d_lookup_balance_il_gpu_1mps_v1_render/lookup_seed42/replay.mp4",
+      "programs": [],
+      "streams": [
+        {
+          "width": 1120,
+          "height": 630,
+          "nb_frames": "159"
+        }
+      ],
+      "format": {
+        "duration": "12.720000"
+      }
+    },
+    {
+      "file": "output/phase2/d_unassisted_joint_mpc_1mps_v1_render_realtime/replay.mp4",
+      "programs": [],
+      "streams": [
+        {
+          "width": 1120,
+          "height": 630,
+          "nb_frames": "401"
+        }
+      ],
+      "format": {
+        "duration": "8.020000"
+      }
+    },
+    {
+      "file": "output/phase2/d_unassisted_joint_mpc_body_v2_render_realtime/replay.mp4",
+      "programs": [],
+      "streams": [
+        {
+          "width": 1120,
+          "height": 630,
+          "nb_frames": "401"
+        }
+      ],
+      "format": {
+        "duration": "8.020000"
+      }
+    },
+    {
+      "file": "output/phase2/d_unassisted_joint_mpc_recovery075_v3_render_realtime/replay.mp4",
+      "programs": [],
+      "streams": [
+        {
+          "width": 1120,
+          "height": 630,
+          "nb_frames": "401"
+        }
+      ],
+      "format": {
+        "duration": "8.020000"
+      }
+    }
+  ],
+  "embedded_javascript_syntax": "node --check passed",
+  "browser_visual_check": "not performed: available Firefox snap/runtime cannot start in this environment"
+}

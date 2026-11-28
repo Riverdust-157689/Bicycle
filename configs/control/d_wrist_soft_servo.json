@@ -1,0 +1,6 @@
+{
+  "proximal_kp_Nm_rad": 500.0,
+  "wrist_kp_Nm_rad": 50.0,
+  "proximal_torque_limit_Nm": 25.0,
+  "wrist_torque_limit_Nm": 2.0
+}

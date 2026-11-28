@@ -3,7 +3,7 @@
 import math
 
 
-def set_wheel_ground_rolling_contact(root, model, rolling_friction_m):
+def set_wheel_ground_rolling_contact(root, model, rolling_friction_m, *, solreffriction=None):
     """Add rolling resistance only at the two tire/ground contact pairs.
 
     MuJoCo's rolling coefficient has units of metres: torque <= b * normal
@@ -15,6 +15,18 @@ def set_wheel_ground_rolling_contact(root, model, rolling_friction_m):
 
     if not math.isfinite(rolling_friction_m) or rolling_friction_m < 0:
         raise ValueError("wheel_ground_rolling_friction_m must be finite and nonnegative")
+    if solreffriction is not None:
+        if (
+            len(solreffriction) != 2
+            or any(not math.isfinite(v) or v <= 0 for v in solreffriction)
+            or solreffriction[0] < 2 * model.opt.timestep
+        ):
+            raise ValueError("wheel_ground_solreffriction needs time >= 2*dt and positive damping")
+        option = root.find("option")
+        if option is None or option.get("cone", "pyramidal") != "elliptic":
+            raise ValueError("wheel_ground_solreffriction requires the elliptic friction cone")
+        if rolling_friction_m == 0:
+            raise ValueError("wheel_ground_solreffriction requires explicit rolling contact pairs")
     if rolling_friction_m == 0:
         return
     if rolling_friction_m < 1e-5:
@@ -31,7 +43,7 @@ def set_wheel_ground_rolling_contact(root, model, rolling_friction_m):
         # All five friction dimensions are active for condim=6. MuJoCo-Warp
         # warns that an exact zero torsional coefficient can produce NaNs.
         torsion = max(float(model.geom_friction[tire, 1]), 1e-5)
-        ET.SubElement(
+        pair = ET.SubElement(
             contact,
             "pair",
             name=f"{name}_ground_rolling",
@@ -44,6 +56,8 @@ def set_wheel_ground_rolling_contact(root, model, rolling_friction_m):
             margin=str(model.geom_margin[tire]),
             gap=str(model.geom_gap[tire]),
         )
+        if solreffriction is not None:
+            pair.set("solreffriction", " ".join(map(str, solreffriction)))
 
 
 def set_ellipsoid_tire_geoms(root, model):

@@ -1,0 +1,1776 @@
+{
+  "generated": "2026-11-27 21:29 UTC+8",
+  "html": "reports/bicycle_experiments.html",
+  "html_bytes": 17456984,
+  "sections": 13,
+  "attempts": 47,
+  "embedded_media": {
+    "output/phase1/rounded_tire_adoption/three_views/rider_three_views.png": {
+      "bytes": 311727,
+      "sha256": "367ca56e44ef1fecb7792c4ba995532443d5877c3bfeca1e65fe43d88a2f8cc7"
+    },
+    "output/phase2/b_whole_body_rolling_speed_16m_env111_render/replay.mp4": {
+      "bytes": 1827136,
+      "sha256": "7ac256ef98497ec63cd4cdce9533e259105fd28344e6d6e510fae66a78113c46"
+    },
+    "output/phase2/b_whole_body_rolling_speed_16m_env111_render/preview.png": {
+      "bytes": 133859,
+      "sha256": "de64e6bf0d8952061ab215c4782d4af50d88c6f3e1073711fde8e0db4f09cbec"
+    },
+    "output/phase2/c_coasting_gap_audit_gpu/coasting_gap.png": {
+      "bytes": 351646,
+      "sha256": "55627062036edd2e1f0c37ab801930a240860fad2059923dd484c6ac8d07591e"
+    },
+    "reports/bicycle_review/ppo_motion_only.png": {
+      "bytes": 40954,
+      "sha256": "4ef8cfdd6116ad26da5739405da02734a2f07325e7cd966d3c56c28b3f45250f"
+    },
+    "output/phase2/d_pedaling_cem_v3r1_h64_seed42_render/replay.mp4": {
+      "bytes": 299784,
+      "sha256": "181c5101bd2b422cba3057cdbda1f5d17cb4893f3e4868ec237fc994ec78d16c"
+    },
+    "output/phase2/d_pedaling_cem_v3r1_h64_seed42_render/preview.png": {
+      "bytes": 161973,
+      "sha256": "34ce244f3ff71493a75b97df3c0fb2d243f51368638afa329d6abf8ea3c17719"
+    },
+    "output/phase2/d_pedaling_il_absolute_20s_100k_seed42_gpu_best_render_slow4/replay.mp4": {
+      "bytes": 1114293,
+      "sha256": "15e16f8931b06e647253e0e674a1b4be4b156aed81c8032a88e6619196dbd534"
+    },
+    "output/phase2/d_pedaling_il_absolute_20s_100k_seed42_gpu_best_render_slow4/preview.png": {
+      "bytes": 161372,
+      "sha256": "7e60fc2f51e5e11e556167d0c33abe02d1f7976f41ca9a37d009ea0b19bf7408"
+    },
+    "runs/stage3_tracker_wm_h32_n25_seed42/analysis/tracking_comparison.png": {
+      "bytes": 246444,
+      "sha256": "c5002cc50a679670d9b12669b92afc67d337cee000c45d27b5147375cac919b3"
+    },
+    "output/phase2/d_road_A_repeatability_review/final_seed200048/replay.mp4": {
+      "bytes": 1415350,
+      "sha256": "dd3004707c2c314883702282004efd54cb9a260146918b1cf9e490337b7e4a3e"
+    },
+    "output/phase2/d_road_A_repeatability_review/final_seed200048/preview.png": {
+      "bytes": 163227,
+      "sha256": "5892d8da1a8528162577311d24cdc35846fac2d5a271546284b00fc668e3b3df"
+    },
+    "reports/bicycle_review/execution_horizon.png": {
+      "bytes": 57544,
+      "sha256": "f3f9e79db25f026b365826aeec6fd3e78513f4e3792fb311bb0954ff5cd384f5"
+    },
+    "reports/bicycle_review/exploration_noise.png": {
+      "bytes": 44957,
+      "sha256": "2051dad0b1e819098cca6e9dd07377a85155300b1300c412bbe957f6e6eb6ea6"
+    },
+    "output/phase2/d_road_A_unassisted_failure_review/full_training_trend.png": {
+      "bytes": 179521,
+      "sha256": "aa9c3db78fe8d6e5338b0000e50a8aac31de485e975d7e1744123cc054280e71"
+    },
+    "output/phase2/d_lookup_balance_il_gpu_1mps_v1_render/lookup_seed42/replay.mp4": {
+      "bytes": 1033127,
+      "sha256": "8df261954b0bd4daba78478686baeddb1c24917ac8e9c82003f90dd9e1333e79"
+    },
+    "output/phase2/d_lookup_balance_il_gpu_1mps_v1_render/lookup_seed42/preview.png": {
+      "bytes": 160849,
+      "sha256": "45d174e4e7de47780c12f2090b6ed77e08eb3da4bed19cfd02f627da8622d635"
+    },
+    "output/phase2/d_unassisted_joint_mpc_1mps_v1_render_realtime/replay.mp4": {
+      "bytes": 1563596,
+      "sha256": "cc297be237c43d5cb04abc98cf53058bf5f1c9c2c985157bf1945b82f4daaca8"
+    },
+    "output/phase2/d_unassisted_joint_mpc_1mps_v1_render_realtime/preview.png": {
+      "bytes": 162712,
+      "sha256": "d87346a7907ec3c22f53af0d99693c48b93645fd46c4e7e05ba3590cf33cdc1e"
+    },
+    "output/phase2/d_unassisted_joint_mpc_body_v2_render_realtime/replay.mp4": {
+      "bytes": 1519887,
+      "sha256": "564f1e1b00a101b34ce4ceaa8915a756885391ee9451d5b2541fe7492f52012f"
+    },
+    "output/phase2/d_unassisted_joint_mpc_body_v2_render_realtime/preview.png": {
+      "bytes": 163952,
+      "sha256": "1b7cb4d0de3953f846248f11994ef9df14c266dd426d5389bc0b19fb60323caf"
+    },
+    "output/phase2/d_unassisted_joint_mpc_recovery075_v3_render_realtime/replay.mp4": {
+      "bytes": 1530245,
+      "sha256": "d2e886074e2bc131ca3cad2f8354d3c46970da36b878ebbf44c3a365b2962748"
+    },
+    "output/phase2/d_unassisted_joint_mpc_recovery075_v3_render_realtime/preview.png": {
+      "bytes": 163435,
+      "sha256": "11760e3c8fababdfb828830e89b1363857960e5dcb42e91114b527359e00d2c8"
+    },
+    "reports/bicycle_review/body_posture_comparison.png": {
+      "bytes": 132275,
+      "sha256": "45928f2189c768bc616a67bd7d7c0fffaed2280f078ec1fbb2770439ee7d330e"
+    }
+  },
+  "references": [
+    {
+      "path": "docs/阶段1-仿真平台搭建/阶段1进度记录.md",
+      "sha256": "15de2f3e5b6983a682c19b0e1e9dc9293e8d1de7639b43871bd81469ffca9f8d"
+    },
+    {
+      "path": "docs/阶段1-仿真平台搭建/自行车物理与接触检查.md",
+      "sha256": "ee429d69d2f8fc11d098e03665aa8a7c3aa27532a750723423bb8cf6c971b29b"
+    },
+    {
+      "path": "docs/阶段1-仿真平台搭建/轮胎方案建议.md",
+      "sha256": "42b996eae15e81029e58fc19b3624c59dbe83d31af2361c0c3521ac646f1545d"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/进度记录.md",
+      "sha256": "ac0be70cf6c164039904a9dbeb1d3ccdfc764f4652249913e7640241c665bc02"
+    },
+    {
+      "path": "runs/bicycle_a/evaluation.json",
+      "sha256": "9d462a8acb23035d638566c7d55b8359f386289869bcacf19a1a7169cf05f83d"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/B对照评测.md",
+      "sha256": "810590107cf66d43fc0bf66fe92bb6ebb04d97ee103b4ede320856c7938c0a4a"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/自然抓握与手指降维实施.md",
+      "sha256": "da560e3e0e70f29ed094bd8bead6899f2c1079d1d02fe01ea99e6ef7f540d8ef"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/自然抓握SAC长训练结果.md",
+      "sha256": "8d15e004be12cf2672e21492c6c80660a470e5863379c702373560ffe817405f"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/无骨盆连接的35维全身控制.md",
+      "sha256": "2739128ba6eec1a6358d388229417e8774a037009dac3792591e430175e10e76"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/滚阻与速度奖励SAC16M结果.md",
+      "sha256": "107d758d8f756bf70ee1f242b11265e46b0b6212856ae221a443d606c36b4d94"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验C减速差异调查.md",
+      "sha256": "f74297ce5a26f2fab759e4860d6a3ff23ed62b02729f331036b2a3f4fd96d3e1"
+    },
+    {
+      "path": "output/phase2/c_coasting_gap_audit_gpu/results.json",
+      "sha256": "3370d11609dc8dde52df977611d128a2cd0ea25f1685ed15e6567d58788a9584"
+    },
+    {
+      "path": "output/phase2/c_coasting_solver_candidates_gpu/results.json",
+      "sha256": "fdfd8c5d83f59be361eb96bf3e471b758ee9c6f3aab60f771b9b5cfa34557464"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D道路平衡支撑规划采集.md",
+      "sha256": "843052d624e3145e9ba67dd6e87c1bd941f9dc92e9e81ef6a535237d13cbca40"
+    },
+    {
+      "path": "output/phase2/d_road_h32_e12_constraint_v1_seed2026_r2/confirmation_h032_e012_phase0.0_seed2026/results.json",
+      "sha256": "7942ea9c80793c9fdb2b9d8b680ed3c1aa7de63c304e42e19cb0bb4438719709"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D零速起步PPO8M结果.md",
+      "sha256": "9297fd5d48801a80f35b098b81f08b4859708b8d8c3ada656aa41bbcc7184d18"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D接触与抓握奖励调整.md",
+      "sha256": "ea12fc90cbb7c2f6cc427d17ea708f05caf902be6bd7050507197b570ec4e076"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D固定车架主动踩踏与负载标定.md",
+      "sha256": "a6a799afe684db9ced9e342b78346403624ea5fb260641bce454ae647f43f129"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D固定台架1M结果与规划引导.md",
+      "sha256": "de079448c213542a4ad034647fabf324cd5007e731a9cc436b53c8b4eb24efeb"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D停用接触做功统计与奖励.md",
+      "sha256": "ba31413e1bd2fd1e5cc1d1c496130b168d78398e9694b17a4c1ea69679f14367"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D负载课程DPPO.md",
+      "sha256": "3a45db65d5f5e95285a3d2cfcefdfce33a8dfac8976e7b062373a3f2b198fc0a"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D采样规划教师与数据采集.md",
+      "sha256": "51475b4ad38de13bcad4230f34334dae28beaf273d5b6e465b59c99905b8c598"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r1_20s_seed42/results.json",
+      "sha256": "58df3d600d42d551bce270e3bd246fc05d39c9ccb6e8c5dddcd02785f0b89e90"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r2_timing_audit/summary.json",
+      "sha256": "d44f882fc3c87aa5a4d81c116a8b65bdd8974040871e8c4bc8cdeb6ee08cc4a7"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D纠错补采与聚合IL.md",
+      "sha256": "b70f06556c1261baed9a5b91511735f8dc92dbfb646e1162ab48b8427880d724"
+    },
+    {
+      "path": "src/bicycle_sim/control/pedaling_snapshot.py",
+      "sha256": "485199c438ff9ece61aa9d82647618f0f901250b156e8080bea7600ad99161b2"
+    },
+    {
+      "path": "src/bicycle_sim/control/pedaling_mpc.py",
+      "sha256": "c14a38ca777bce8eed9400aa833c5f512003e9745266b42ffc47630822c012ab"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D绝对动作IL训练与检验.md",
+      "sha256": "ba27b368c60ed50275d0f08d7fe5a28344a53179aa21672cdfed31c9fa0a1fd5"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D全新多起点与邻域恢复数据集.md",
+      "sha256": "6105ce8a12bbc82edc37d58697751daa5ab76f90d3dc789beb1ce1a696bc81fb"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D六相位纯起步IL对照.md",
+      "sha256": "7d1e80130ac947407be55d2a8152ed452ea81984b3a6b26b3eb3669dea1cc250"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D六相位IL闭环对照结果.md",
+      "sha256": "3c1f2858c83362efb92771efc2fca4b23c5ec13e87f5ec2b34836d85b66186db"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D全量专家混合IL对照.md",
+      "sha256": "fce55b6e336d9a2c0fe27254050c5e58de8ef11cd775599200bc75b15e92338f"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D从IL初始化SAC.md",
+      "sha256": "eab114edb218c990356fe3cb9f49d549811770165b45f7edf8db4eecf7f6615b"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验DSAC1M退化分析与受约束探索.md",
+      "sha256": "43b9b13f9bb8bb51470e500c0b9b29c487591b5114c8a0fac9d49cf22a7b869d"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D动作块DiffusionPolicy与GPU对照.md",
+      "sha256": "6ec42641126e41dd2a190f8bc7979deda67eaedc1dc0ce6add3c1328bc15ad01"
+    },
+    {
+      "path": "src/bicycle_sim/rl/pedaling_diffusion.py",
+      "sha256": "0dad403de6223401c5cb9eb074e79d12c2cfacbdea4d58cdbc47596d0ad6ba60"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D从DP接入DPPO.md",
+      "sha256": "23525b8367788d794d67cd175d6ebbe3f03f9bfdb62e103cc458ddce4be9fbc8"
+    },
+    {
+      "path": "third_party",
+      "sha256": null
+    },
+    {
+      "path": "docs/阶段3-世界模型轨迹跟踪/实验1-基础未来参考Tracker与人车WM.md",
+      "sha256": "fceeeb36038611e3e01bbe0ff36c0b1dbe4394c134883f2634896c57c8a6587b"
+    },
+    {
+      "path": "runs/stage3_tracker_wm_h32_n25_seed42/summary.json",
+      "sha256": "8b665207ca084b20d89cbda390de58c0a275231a7db4e0ba0fa929a19f373ff4"
+    },
+    {
+      "path": "runs/stage3_tracker_wm_h32_n25_seed42/analysis/wm_review.json",
+      "sha256": "bd0cb41c4eec4f14ad80a9d0bd0e0f71068e54ce7743cee762ec29f83cbaa540"
+    },
+    {
+      "path": "docs/阶段3-世界模型轨迹跟踪/续训与道路配置.md",
+      "sha256": "fece485399e53093c52adb4fa4111fc319ff6c05a628214877131515bf30711d"
+    },
+    {
+      "path": "output/phase2/d_road_h32_e12_constraint_v1_seed2026_r2/comparison.md",
+      "sha256": "d1b7c80bd35526344327bd935953f7793d2444bf0a151ededf3edb27d5127f5a"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/道路20秒示教到DP与DPPO课程.md",
+      "sha256": "c44345c6b3e62cc8ffa1755615865a48fa519c5852fd94dc202abc11f59ec8c9"
+    },
+    {
+      "path": "runs/d_road20s_dp_il_ab_v1_seed42/comparison_results.json",
+      "sha256": "8a744245f61a2f9c7c7a2416afa3ede79a7c725eb491221ee479f0394d019973"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/自动IL纠正循环v2.md",
+      "sha256": "ba0e399ccf1c06fcac0c8d43826aaffd03f9469374de861c7cf8c850f19b0bdd"
+    },
+    {
+      "path": "runs/d_road_A_auto_il_v2_early_recovery_seed42/loop.json",
+      "sha256": "ef3b7b7ec1206a4e2a249fedcfec5c89097349cdc7cf470c74346fb9ecfb43ed"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/IL固定权重重复评估与视频核查.md",
+      "sha256": "1a42fd465fbfc7ed9619d0c1053b5f523e0e4969cae49cb557c06ecd799d5571"
+    },
+    {
+      "path": "runs/d_road_A_repeatability_v1_seed42/results.json",
+      "sha256": "9cce787dd190b7a3e8ec048da31cbba692759aee5f0d0c8952a2e18d3b31424a"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/固定IL执行步长对照.md",
+      "sha256": "4d814721e5477663f01848f99f67cbff0e7e36f568b3e58bca62c3665e7251dc"
+    },
+    {
+      "path": "src/bicycle_sim/rl/pedaling_dppo_rollout.py",
+      "sha256": "da07ca3c447e66f8d903e308053faf2084aa1f63f8d47bf26a2fe4c502fe9e3b"
+    },
+    {
+      "path": "runs/d_road_A_execution_horizon_ablation_v1_seed42/comparison.md",
+      "sha256": "14e00f35b581c51c8450124d123dae58548aa43e81061ed846b0a0b12d140978"
+    },
+    {
+      "path": "runs/d_road_A_execution_horizon32_ablation_v1_seed42/comparison.md",
+      "sha256": "b62d4b14c5877ba4b8ffa6f66bde6fedb58fc978fe3eb7cde3beade87815c3b7"
+    },
+    {
+      "path": "runs/d_road_A_noisy_execution_horizon_v1_seed42/comparison.md",
+      "sha256": "bc4c6cb084af98afd8a419029059c86045efb635c63a5a02f52c0f40618fbdb1"
+    },
+    {
+      "path": "docs/grouped_noise_rollout.md",
+      "sha256": "c177fecfbe987c36877b8d1fad995f320a960e164865f7dd6db58b59a4262e45"
+    },
+    {
+      "path": "runs/d_road_A_grouped_noise_v1_seed42/comparison.md",
+      "sha256": "e494e069972a96660f683cd839ff5b2fbfa23fde45ecd251eb5088a2528b21ad"
+    },
+    {
+      "path": "runs/d_road_A_grouped_contact_noise_v2_seed42/comparison.md",
+      "sha256": "8023cb273499513d8669d772f55c3d3b9d899d98c53b11e54e1dfb7ce2b82279"
+    },
+    {
+      "path": "docs/dppo_probability_audit.md",
+      "sha256": "d17d80e7bad17daa68e36206eafb94cc64d5f93b6dfe4ab6b002f2e86079612e"
+    },
+    {
+      "path": "output/phase2/d_road_A_dppo_probability_gpu_v1/results.md",
+      "sha256": "62362b9a3334b54bbd72e52facc8241cbf5b14d78210e7cce358749f6417ca5f"
+    },
+    {
+      "path": "docs/dppo_actor_critic_updates_v2.md",
+      "sha256": "0ea5d3270ec1006e38c3410e7575e8950d1fb209c94cbf671b52e072de284239"
+    },
+    {
+      "path": "output/phase2/d_road_A_dppo_update_v2_cpu_probe_v1/comparison.json",
+      "sha256": "bccd9990d162155743dfcb096c20f72b90caee7a3af7c8f2fb8abd9605cad928"
+    },
+    {
+      "path": "docs/grouped_dppo_balance_curriculum_v2.md",
+      "sha256": "61c95279e99c83b57e647a0b5c8a11c4b8a392dff52d3b9d90b6bf3852342393"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/DPPO八圈验收与训练日志.md",
+      "sha256": "4985816ccbbd4bee44b685b93c915189642fcce38e55ed89da51211b36b92260"
+    },
+    {
+      "path": "docs/pedaling_contact_recovery.md",
+      "sha256": "6016868f707003bb4abfc738fba9d6f27af0c92b9369a7fbc6f244505d346e1c"
+    },
+    {
+      "path": "output/phase2/d_road_A_dppo_iter30_noisy_contact_recovery_v1",
+      "sha256": null
+    },
+    {
+      "path": "docs/unassisted_balance_mpc.md",
+      "sha256": "3715f6b299e7507d0b2ca6f6890d3f0a96ae75573412dbdf2e8e4a68a688107f"
+    },
+    {
+      "path": "docs/dppo_unassisted_direct.md",
+      "sha256": "815758ec92939ad6e396dad3e0cd48474a95dbf1faf8da21409b3532f35e875c"
+    },
+    {
+      "path": "output/phase2/d_road_A_unassisted_failure_review/full_200_review.md",
+      "sha256": "eadc69a23aaa8cb7a6e111f43b98d8d34907dbe77ccc1c9c98b9c5e2157a230a"
+    },
+    {
+      "path": "runs/d_road_A_dppo_unassisted_direct_v1_seed42/completion.json",
+      "sha256": "69aa9b6550d185247417ebd331a2d7f2ceb918580286b58855ed088382418fd4"
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_mpc_v1_review/review.md",
+      "sha256": "38c7094ef103a853f869c1ede9366966c89a048c72464b24b7788eefada9f818"
+    },
+    {
+      "path": "docs/lookup_balance_il.md",
+      "sha256": "cd01d33cc8bef82052ca921c1d2275e6d4a28240a24f38992f2bd434917680c1"
+    },
+    {
+      "path": "output/phase2/d_lookup_balance_il_gpu_1mps_v1/comparison.json",
+      "sha256": "6a1dda725ddfc6f74880b757896a582818210c801d717727e542af507ff72919"
+    },
+    {
+      "path": "docs/arm_compliance_il.md",
+      "sha256": "39277d47b4536a8f44135a001e1a207b8a137938a23a1e9b4d319d03b456076a"
+    },
+    {
+      "path": "output/phase2/d_arm_compliance_native_v2",
+      "sha256": null
+    },
+    {
+      "path": "docs/supported_steering_disturbance.md",
+      "sha256": "d78fcaa5019fd66bb78e4629d8186fa52d6673a86bd628b6326680061f215523"
+    },
+    {
+      "path": "output/phase2/d_supported_steering_screen_1mps_v1_r1",
+      "sha256": null
+    },
+    {
+      "path": "docs/unassisted_joint_mpc.md",
+      "sha256": "7ee07f6b7fe7c5cfaf3a1c359a3e3b6300f9c2590c1d517976949587497d4c74"
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_1mps_v1/results.json",
+      "sha256": "f0e424a92fc196e648ecfba9b281230dabe49c369fc4e64e51a1366b2de2f0e2"
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_1mps_v1/review/posture/posture.json",
+      "sha256": "302aeeb73fdefcc654b64b8afb8e6c5bc34f28b447e97b891ac07857682fe045"
+    },
+    {
+      "path": "src/bicycle_sim/control/body_posture.py",
+      "sha256": "6eefe1d3547934cca36fba3b44fa0fbab854833f8ff1f493a0db9401b33d721b"
+    },
+    {
+      "path": "configs/planning/d_unassisted_joint_body_cem.json",
+      "sha256": "f8ae16e004c7b12eab8c91eddd4d3b36607e814ca00febe4d1acc197528c4595"
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_body_v2/results.json",
+      "sha256": "b0259c449815a44925f5fda62d9a9afec3aeb54e89a1606bc81708d12f4afe37"
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_body_v2/review/v1_v2_comparison.json",
+      "sha256": "43d654df95019949d55fa43292d63be069bfde74d3ab76df3a59be24b9153a7d"
+    },
+    {
+      "path": "configs/planning/d_unassisted_joint_recovery_cem.json",
+      "sha256": "b97ea4ea6795591e9a7f02221ae32425f2272d21b3f5f7c178791cf75f6d1a2e"
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_recovery075_v3/results.json",
+      "sha256": "4e9711a231c68d2b639cf42bb89df5681a0c4f44a677e78cffb43e71d63531ad"
+    },
+    {
+      "path": "output/phase1/compact_fit",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/current_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/hand_trial",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/physics_audit",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/rounded_tire_adoption",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/three_views",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/three_views_compact",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/three_views_extended",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/three_views_mid_low_bar",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/three_views_palm_down",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/three_views_rearward_front",
+      "sha256": null
+    },
+    {
+      "path": "output/phase1/tire_benchmark/results.json",
+      "sha256": "a715699d63b155b0a2c8622c204ec6d006bc870b940dc1ed2aea0679b71ab823"
+    },
+    {
+      "path": "output/phase1/trial",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_backend_audit",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_backend_audit_native_v1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_backend_audit_native_v2",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_backend_ellipsoid_gpu_v1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_backend_ellipsoid_native_v1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_backend_gpu_v1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_backend_native_v3",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_contact_pretrain_check",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_contact_sac_16m_final_probe/results.json",
+      "sha256": "091bbcc057da549c765f54104c17e2f00dc96d4a8ebb9a4b807c6e542b20c650"
+    },
+    {
+      "path": "output/phase2/b_contact_sac_16m_final_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_contact_sac_16m_peak_probe/results.json",
+      "sha256": "79264cbeda2422291bdeb0fe6de87610ffbef715773c2eb61c6415f283af93c3"
+    },
+    {
+      "path": "output/phase2/b_contact_sac_16m_peak_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_contact_sac_long_training_review",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_contact_sac_smoke_v1/completion.json",
+      "sha256": "2e0e8a049699724063f036f410b58f0d85d2c5727d7cf3b130fdb503933c4ac1"
+    },
+    {
+      "path": "output/phase2/b_contact_sac_training_review",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_controls_ellipsoid_v1/comparison.json",
+      "sha256": "dcc3154ff61fc575030fc5392774015166e69e1647d8e96e69092fee87967a03"
+    },
+    {
+      "path": "output/phase2/b_controls_v4/comparison.json",
+      "sha256": "aa77a94f4e69e539ff0dc580eca5b4ff141f911ef3791d13693bc6eb12fd6935"
+    },
+    {
+      "path": "output/phase2/b_diagnosis/results.json",
+      "sha256": "b59df58b580a961326a18bd9bcaa9b23355c4661208479b8564f6b05eb98dbc2"
+    },
+    {
+      "path": "output/phase2/b_direct_16m_env127_probe/results.json",
+      "sha256": "b6d42d51387e9e1024f0609ff1816fbed3cb8d3d59d06aa864789fb0847a952e"
+    },
+    {
+      "path": "output/phase2/b_direct_16m_env127_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_direct_16m_eval_assist1/results.json",
+      "sha256": "0493e278ec630a8974ffa5800118cf3b629bbc762763d47d7d5767e9bb8483f8"
+    },
+    {
+      "path": "output/phase2/b_direct_16m_render_assist1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_direct_1m_eval_assist1/results.json",
+      "sha256": "21f949b896743c3238cca2ef66c664e94219dc5b7d312e7fcd7c592b629cad6a"
+    },
+    {
+      "path": "output/phase2/b_direct_1m_render_assist1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_direct_noassist_124000_eval/results.json",
+      "sha256": "b3e727702b5800a608acd17e98ac19d0afcd8b1665a338409908af88492eebac"
+    },
+    {
+      "path": "output/phase2/b_direct_noassist_124000_feet_all/run.json",
+      "sha256": "b452bb84a96e20e21e6a78f6424da334514a12dfebe1454173aac6148a6face7"
+    },
+    {
+      "path": "output/phase2/b_direct_noassist_124000_feet_epa128/results.json",
+      "sha256": "2ea8d4805ecf0634089d368e9125bf4ad68d1211aa458a405e7eb2ab942d6efb"
+    },
+    {
+      "path": "output/phase2/b_direct_noassist_124000_foot_overlay",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_direct_noassist_124000_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_direct_noassist_124000_success_epa128_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_gpu_controller_probe/results.json",
+      "sha256": "e0545ef1ba816e208a63bd0028a035e7aeb789aad224eb535fbfc4928d3ec555"
+    },
+    {
+      "path": "output/phase2/b_gpu_probe_recorded/results.json",
+      "sha256": "9654b6a9685ba1408ca0890d408cfd668270cde4c7c93f793cd299f341490a35"
+    },
+    {
+      "path": "output/phase2/b_gpu_probe_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_ppo_smoke_v3/completion.json",
+      "sha256": "2e0e8a049699724063f036f410b58f0d85d2c5727d7cf3b130fdb503933c4ac1"
+    },
+    {
+      "path": "output/phase2/b_sac_ellipsoid_analysis/summary.json",
+      "sha256": "8fee6ca02d56bdeb53be67fc34c2028d3cee75a9e4bc87a3f690f34b52446fa8"
+    },
+    {
+      "path": "output/phase2/b_sac_ellipsoid_cpu_diagnosis/results.json",
+      "sha256": "8676f1815fe765807282d7ee14f1216af1049391fe8de8deb0d93952c4469295"
+    },
+    {
+      "path": "output/phase2/b_sac_ellipsoid_eval_seed20000/completion.json",
+      "sha256": "1b0b7b718afa1e7997f78eac944b413978577f0a9b5a88a65114c7cd4bc44930"
+    },
+    {
+      "path": "output/phase2/b_sac_ellipsoid_policy_cpu_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_sac_ellipsoid_policy_gpu_recorded/results.json",
+      "sha256": "c3ad6c6ef01e8c96915a6977a208a71c31d33fa76fd6de8cd9dbbfdc4ca3b874"
+    },
+    {
+      "path": "output/phase2/b_sac_smoke_v2/completion.json",
+      "sha256": "2e0e8a049699724063f036f410b58f0d85d2c5727d7cf3b130fdb503933c4ac1"
+    },
+    {
+      "path": "output/phase2/b_sac_smoke_v4/completion.json",
+      "sha256": "2e0e8a049699724063f036f410b58f0d85d2c5727d7cf3b130fdb503933c4ac1"
+    },
+    {
+      "path": "output/phase2/b_sac_v4_analysis/summary.json",
+      "sha256": "31004c7c3bc585073c76362dd12f8a6e72081caee255b74cee8714a06c4051b6"
+    },
+    {
+      "path": "output/phase2/b_sac_v4_eval_seed20000/completion.json",
+      "sha256": "1b0b7b718afa1e7997f78eac944b413978577f0a9b5a88a65114c7cd4bc44930"
+    },
+    {
+      "path": "output/phase2/b_whole_body_1m_assisted_probe/results.json",
+      "sha256": "03537377638ac656e1fb31732a526c3254abcef7b6ae4a03fb9838828afa828c"
+    },
+    {
+      "path": "output/phase2/b_whole_body_1m_assisted_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_whole_body_1m_leg_diagnosis",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_whole_body_direct_noassist_sac_smoke_v1/completion.json",
+      "sha256": "2e0e8a049699724063f036f410b58f0d85d2c5727d7cf3b130fdb503933c4ac1"
+    },
+    {
+      "path": "output/phase2/b_whole_body_direct_pretrain",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_whole_body_direct_sac_smoke_v1/completion.json",
+      "sha256": "2e0e8a049699724063f036f410b58f0d85d2c5727d7cf3b130fdb503933c4ac1"
+    },
+    {
+      "path": "output/phase2/b_whole_body_rolling_speed_16m_env111_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_whole_body_rolling_speed_16m_eval/results.json",
+      "sha256": "de91f65e3cadeeb0bd6912b138eb7779cbe0d6935620587aa62ae723b59889af"
+    },
+    {
+      "path": "output/phase2/b_whole_body_rolling_speed_16m_success_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/b_whole_body_sac_smoke_v2/completion.json",
+      "sha256": "2e0e8a049699724063f036f410b58f0d85d2c5727d7cf3b130fdb503933c4ac1"
+    },
+    {
+      "path": "output/phase2/c_coasting_gap_audit_native/results.json",
+      "sha256": "d61ba11f3ff0b05c439d969842fac843ff40e6606282bedcf5b28796e163ddba"
+    },
+    {
+      "path": "output/phase2/c_coasting_solver_candidates_native/results.json",
+      "sha256": "0ac239bffe1117cbb8cde430e240540768a5c95fc73edfae469df43294534d1e"
+    },
+    {
+      "path": "output/phase2/coasting_audit/results.json",
+      "sha256": "b9413bbe9dcd69118342ca7ea958b1407bc836fe043b91302c6c166c93a9e01c"
+    },
+    {
+      "path": "output/phase2/coasting_audit_gpu/results.json",
+      "sha256": "312937b7a980d6a0cdc38a00e706eb801659d809d92e8bade682766d92c8d41f"
+    },
+    {
+      "path": "output/phase2/coasting_audit_v2/results.json",
+      "sha256": "d8a02982948eb50b5bd6d8f223236474e6b7f9f26bd07dae4da40b65706ed258"
+    },
+    {
+      "path": "output/phase2/controller_limits_v4",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_arm_compliance_native_v1/comparison.json",
+      "sha256": "d948d121adb89143009784321f1fb27cbd46c8f24077ce8ed997d73d1b86994b"
+    },
+    {
+      "path": "output/phase2/d_arm_compliance_native_v2/comparison.json",
+      "sha256": "e92d1bb4b7097c3d95e04b7375e51b656e18697840075c6e4846778bde845cce"
+    },
+    {
+      "path": "output/phase2/d_contact_reward_v2_audit/results.json",
+      "sha256": "0458625152a944b0c9385b7c60cbfa96e1416c2fcc3680175f31e61e864910fd"
+    },
+    {
+      "path": "output/phase2/d_corrections_base_il_smoke/results.json",
+      "sha256": "3604d38addba6d1ca27a9e74a47cffe673d79b65fdeb2f590b48203feaf01e30"
+    },
+    {
+      "path": "output/phase2/d_corrections_native_pipeline_smoke/results.json",
+      "sha256": "91f456fec02d11837141805e60fe5a0fcbb0bb5f2d0781730aa4e4010b3e8c85"
+    },
+    {
+      "path": "output/phase2/d_corrections_native_pipeline_verified/results.json",
+      "sha256": "a554e2a763dd2e8f8e2a58770bbab248461298e538196c5db261fc8870573b27"
+    },
+    {
+      "path": "output/phase2/d_corrections_native_pipeline_verified_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_corrections_native_source_smoke/results.json",
+      "sha256": "956a8773a6a61aeb55c17cd70f5e7778a64c516f7eb67927058bcf91debc9824"
+    },
+    {
+      "path": "output/phase2/d_corrections_snapshot_pipeline_native_v2/results.json",
+      "sha256": "c5212bca41017fc64d7cf563f592e8fda02f53ac9b9b79555eeb79e7916fa648"
+    },
+    {
+      "path": "output/phase2/d_corrections_snapshot_source_native_v2/results.json",
+      "sha256": "5222397bf5308a56d1512d051110c4710a95fa414444a94515fe2aafbe6635e4"
+    },
+    {
+      "path": "output/phase2/d_lookup_balance_il_gpu_1mps_v1_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_lookup_balance_il_gpu_v1/comparison.json",
+      "sha256": "f3117a3eb348fa412cff385454db39eb2aec3da3ef1c3a36bc2da579cd35772d"
+    },
+    {
+      "path": "output/phase2/d_lookup_balance_il_gpu_v1_render_seed42",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_lookup_balance_il_native_1mps_v1/comparison.json",
+      "sha256": "332c1524f695138d7ecef65d06d9ed5713ed3a226b2366abd62425dfbfb09948"
+    },
+    {
+      "path": "output/phase2/d_lookup_balance_il_native_v1/comparison.json",
+      "sha256": "25b4949e653cf3e62b1c958ecd464bdb05349361556aa4c91f81adc2721a5d2f"
+    },
+    {
+      "path": "output/phase2/d_lookup_balance_il_native_v2/comparison.json",
+      "sha256": "755b782b7cd54a148253067842d7f1f2e223270f87f20031ceb5d28ef27b95ab"
+    },
+    {
+      "path": "output/phase2/d_lookup_balance_il_native_v3/comparison.json",
+      "sha256": "36b8494b8b67e4bff00ddf6455640a3ced24033b3886e2dea8a0eb878c553840"
+    },
+    {
+      "path": "output/phase2/d_lookup_balance_il_native_v4/summary.json",
+      "sha256": "d2130047c64c48cfb733b4d542ef86a46111e38c08d54abde23c1194f03f1353"
+    },
+    {
+      "path": "output/phase2/d_pedaling_all_experts_v1/manifest.json",
+      "sha256": "8386b5ff404a93ea8a6bd1700acb27f34ed6625751b8e8fd275c62240745af3e"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_pilot_seed42/results.json",
+      "sha256": "c8b6b016d2f213f40d859337e6b5412ac7dc89095b18ed03a0cd3a5873da8803"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_pilot_seed42_analysis/summary.json",
+      "sha256": "8c59b50bb927577e2ab14ec7967b8d0b1aeb30b2698ad5a5697d43d071b93e2d"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_pilot_seed42_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_smoke/results.json",
+      "sha256": "5591d575b7bf65640fdb65915f98b3560f90118c831064e89ea9fdeef0e9008f"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v2_native_audit/summary.json",
+      "sha256": "ff3025ac127ed277f68dc622a7e3fc95631a98d8f84f01e5fd4ac9726fa8cee1"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v2_smoke/results.json",
+      "sha256": "5c2ccfc703f71703617c310ddbf0e8204c73ca127b6714ab2e8df9f6a33314ad"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v2_stall_audit/summary.json",
+      "sha256": "5dd28a4021b228fafd01e557670a324d3ddbfdf16d22222c5ef20161af9f6a3c"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v2r1_h64_seed42/results.json",
+      "sha256": "341d158d38ba9c78fb35b22cc81e8a0382f039e83512d59ddaae9189c8cb6504"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v2r1_h64_seed42_analysis/summary.json",
+      "sha256": "d464a7a6b7b860d6605a208a5298a6cb098dd208fcf0899c09de70a1b65a993b"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v2r1_smoke/results.json",
+      "sha256": "4264d6bd0574886d9c4a9fafc9a9a801db2d777bd0b1aaddaa68b8a8a27c9856"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3_analysis/summary.json",
+      "sha256": "d63e156f7d9165915d6c482565ae5a398cf3609b34c6ee6f691d3ae9c4af9a13"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3_probe_smoke_native/results.json",
+      "sha256": "8424798309528bb3d59091f7925306295fdca2ac1b665e61bfb4e70176280771"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3_repeatability_review/summary.json",
+      "sha256": "5ab6e84656403377969c48419e0475c4ef3077b99bd8924521afb232589c2fa0"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3_replan_native/results.json",
+      "sha256": "32b77012c9a591c8547edf13d0f5ac6c393e89688780dff2eef5188f0978d0ab"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3_restart_native/results.json",
+      "sha256": "bb1226736f4a5de55279f59d3fcb77a4549ebc410a49c5a9eecd4bc5fb09bc88"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3_smoke/results.json",
+      "sha256": "bc3fe8d8864cf3d53d1fc465ead5c5e84d6c6ffade08119b9f382f8d727a172b"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r1_h64_seed42/results.json",
+      "sha256": "373cf230fbf701d7812782f9d0941a6994ffeef2c63fefd713ec90a558441d9e"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r1_h64_seed42_analysis/summary.json",
+      "sha256": "b77ec5b657a5cb14c7200edd7b47de6519818e0aae8ebd52e776d7d61104c4e4"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r1_h64_seed42_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r1_h64_seed42_render_slow4x",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r1_smoke/results.json",
+      "sha256": "4d0bc6e83f5a22507622670d6289ef9ec4b246fa69f81cebeed0e1e684292120"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r1_work_audit/summary.json",
+      "sha256": "01368a8c35c8cd35f684973d513d19a78d6e0778da3bbb860bb2a13a4b3e4200"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r2_smoke/results.json",
+      "sha256": "282dee55ae41a5643be8db08c9960fa1e45524c7238b2280cbc006dadc283c47"
+    },
+    {
+      "path": "output/phase2/d_pedaling_cem_v3r2_timing/results.json",
+      "sha256": "101694d0bf4404a8606a656e45dfe271afedc73d479888a55b8ffae89680fb39"
+    },
+    {
+      "path": "output/phase2/d_pedaling_corrections_6k_anchor24_seed42/results.json",
+      "sha256": "2b0925e0fa9579eff9a039a533946584694adf579a54b778e9ddfc2cbd3fb2a0"
+    },
+    {
+      "path": "output/phase2/d_pedaling_corrections_6k_anchor24_seed42_6s/results.json",
+      "sha256": "e56cf1c0699bf7062583862b33999fa27d822ec2bd5836258d9f93e4db1720ee"
+    },
+    {
+      "path": "output/phase2/d_pedaling_corrections_6k_anchor24_seed42_6s_analysis/summary.json",
+      "sha256": "8076de87ed58c3080c42c3d42db87a4a736012084063bcfd5b9829462a2b8bba"
+    },
+    {
+      "path": "output/phase2/d_pedaling_corrections_6k_anchor24_seed42_v2/results.json",
+      "sha256": "4560f130a7cb97dc8645a31c0b655ca36c6abca7b98c334b02fb2986d7ddb078"
+    },
+    {
+      "path": "output/phase2/d_pedaling_corrections_6k_anchor24_seed42_v3/results.json",
+      "sha256": "6cba2b5a07f4dd0d3991b2baa9701d962503d895df2a191d6a459896243010fe"
+    },
+    {
+      "path": "output/phase2/d_pedaling_corrections_6k_anchor24_seed42_v3_analysis/summary.json",
+      "sha256": "70254d6a9c9f3c442fe90ac3ae34ef4c72ba3069f7b1f33bcf2c846e52eec148"
+    },
+    {
+      "path": "output/phase2/d_pedaling_dp_chunks64_v1_seed42/run.json",
+      "sha256": "c24cbbeee11532a0b8ef58244e75587a163fc9d999c3f41412a8ba90f36f9c3f"
+    },
+    {
+      "path": "output/phase2/d_pedaling_dp_chunks64_v1_seed42_r1/results.json",
+      "sha256": "457cc1b7788778868cb3d80f9ff35427fccd3ad732900d56678ab27ac6b17122"
+    },
+    {
+      "path": "output/phase2/d_pedaling_dp_chunks64_v1_seed42_r1_comparison/comparison.json",
+      "sha256": "08a94da42f2ecac1086c64c592da36b10f411e6de02ffad2385926cdfa867b70"
+    },
+    {
+      "path": "output/phase2/d_pedaling_dp_chunks64_v1_seed42_r1_contact_power_v2_validation",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_dp_chunks64_v1_seed42_r1_power_audit_phase060/results.json",
+      "sha256": "6997bd588c096188fbed39663822cf8a81c553540dba12ebe42ad0fc74bc4919"
+    },
+    {
+      "path": "output/phase2/d_pedaling_dppo_best_phase000/results.json",
+      "sha256": "42ea7923f4031aab8a0d57107f464aac33c17fbaba6ea4a250e4cafd5a4ce6e0"
+    },
+    {
+      "path": "output/phase2/d_pedaling_dppo_supported_road_best_phase060_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_dppo_supported_road_final_phase240_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_dppo_v1_seed42_preflight/completion.json",
+      "sha256": "bdd9726472e40a6c65538bd597e8610a9b60f7310f1c850c357d3428e1082197"
+    },
+    {
+      "path": "output/phase2/d_pedaling_fresh_v1_gpu_smoke/manifest.json",
+      "sha256": "2363ceddb40d65dc373474ea97c02d0c4e33740fae20306a5856627a35ea364e"
+    },
+    {
+      "path": "output/phase2/d_pedaling_fresh_v1_pilot_seed2026/manifest.json",
+      "sha256": "637ca157d3cd29c59449a7aab46849a058f5322b66405e2114478a7c62904128"
+    },
+    {
+      "path": "output/phase2/d_pedaling_fresh_v1_pilot_seed2026_analysis",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_fresh_v1_pilot_seed2026_curated/manifest.json",
+      "sha256": "c4a4d619edd9c52b011b2344d65fdcbf566ee36ba35b142cd8a469d7ae3321f5"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il25_sac_1m_seed42/completion.json",
+      "sha256": "04d95337b7ef5304f3e252aefaac92403da816271c4357d9765c0ba9140a3b08"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il25_sac_1m_seed42_analysis/summary.json",
+      "sha256": "5058fea12ba0007cbcd2728580a65fe5315da1d08a0722cc8ec0ab3d58cc73e6"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il25_sac_1m_seed42_gpu_final/results.json",
+      "sha256": "0d1a08799c41ec526b000445d93b47eb8c40c5227825c4bf4bb355f717bd1c62"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il25_sac_gpu_smoke/completion.json",
+      "sha256": "d63f1aed6822abd57e259d7a4483280279199a97fc2297552175c4db2286547f"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_6k_gpu_with_snapshots_v2/results.json",
+      "sha256": "56465e1cb75cecf7f5aa6689fcfe104c8dd00d5916c0ca2d1d7ecdb79eb930c1"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_100k_seed42/results.json",
+      "sha256": "56754ff448c4fb8fef688c4f26197c7fc16e823cff79b82575c81406f391999c"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_100k_seed42_analysis/summary.json",
+      "sha256": "7c543da5ca271a4b6ecbf64bdbfa038b46a46df52425ac79dd6edbac23ae5f88"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_100k_seed42_gpu_best/results.json",
+      "sha256": "037e379288b75f1ee29ea72ddf7ab382900d3090c64945566783b6c0299db79e"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_100k_seed42_gpu_best_render_slow4",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_100k_seed42_gpu_final/results.json",
+      "sha256": "9905fdfeb379740cd34caeef0169c551804c2e8c40c7be4e315da339d65d080e"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_100k_seed42_gpu_final_render_slow4",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_100k_seed42_gpu_teacher/results.json",
+      "sha256": "df5402132d4d2f95e5c5c9374bb4c3e4ed283e35db8d375c99b02a90e7efdb02"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_seed42/results.json",
+      "sha256": "c1651cfe9ef5760d32d71b17620893eb31d4d975a31d4a681ab9979ac51b1ab1"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_seed42_analysis/summary.json",
+      "sha256": "e24df1053f9a8256fb8f904c12b91fdf52e78663205a853a7f9dd43d7ec06cba"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_seed42_gpu_best/results.json",
+      "sha256": "79843eef0d4c85da0ea9522c23bb2b783b4fff6b8abbb4551a9698d3f6592acf"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_seed42_gpu_final/results.json",
+      "sha256": "4956385ff6a167d7f245844230c695672dcc2f16c9c280491dcb27e14603f4dc"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_seed42_gpu_final_render_slow4",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_seed42_native_actor/results.json",
+      "sha256": "5dceddc2b61b8b5b1d5690ecc04b9e5268696abddb265a44ecf316fe7d85f917"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_seed42_native_final/results.json",
+      "sha256": "5768ad1e769757af90f89bbe72ca8a5e66757252656a7228dd03c9a93b38895e"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_20s_seed42_native_teacher/results.json",
+      "sha256": "ff064b9eda135886d078b7896c3c341040f47843f6531cd73dbb2e43b6314909"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_fraction25_seed42/results.json",
+      "sha256": "a87705c976baccfb8b9d6ddc607817009549313615234a7f93b66087ae7500ca"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_fraction25_seed42_analysis/comparison.md",
+      "sha256": "f8e8c7fe27a50d7c3a6b6a0174cd62d97a403601c0a027113db6325a67ae3369"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_fraction25_seed42_gpu_best_repeat00/results.json",
+      "sha256": "15d26d27c0457ba65fde9f099373a66f4855849fefd374f1ae2a0f9b2dd10fb2"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_fraction25_seed42_gpu_best_repeat01/results.json",
+      "sha256": "433c0e720509adc24fbd58e91042565dd33585543485feee2bdf3cd25ebf1cf2"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_fraction25_seed42_gpu_final_repeat00/results.json",
+      "sha256": "fd45f3dadc8e117a7a6829df3da51e60413628f9eb270577994d32c05b30ee89"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_fraction25_seed42_gpu_final_repeat01/results.json",
+      "sha256": "412b12ff2c52c8e5dfe295906bb0a7d2acfe909ef010be82f4bfbb19d6be40c1"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_fraction25_seed42_snapshot_actors/results.json",
+      "sha256": "30d84e58a28a5b7c43b405c35acb9a8e388efa81622ab4d3ae1b376381b7f263"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_v1_seed42/results.json",
+      "sha256": "0e55b1a32b0015ac2b5651d58e9315c317cd19d6efd57106e68f3a9e1b28a6f4"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_v1_seed42_analysis/summary.json",
+      "sha256": "aba0f2da299ca8fbcd41a3cff5af75c6d646b059313c5932afc080f1f968761b"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_v1_seed42_data_audit/summary.json",
+      "sha256": "e69585359a117106c9122772556adeea7b8498d093aaa06b9bcbfd013600955b"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_v1_seed42_gpu_best/results.json",
+      "sha256": "4e3c9802bbb2fe51c489d020518786fc8a0bc3cff9d0414da82e90f653254e57"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_v1_seed42_gpu_final/results.json",
+      "sha256": "6628c19328c50e2efb238d1fe562371ee5691cc3d9ea7ba719c2674d1d9aa47e"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_v1_snapshot_actors/results.json",
+      "sha256": "41ea266f4e4ba96a0ef58bd7a9c9a448dde88f0b055e44d45e22bdcd749bea11"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_absolute_corrected_6s_v1_snapshot_actors_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_all_experts_val_v1_seed42/results.json",
+      "sha256": "470a932c34b4a206fd971cd097bad96ebf2e7ea50d555944eaaa6c3396d090e6"
+    },
+    {
+      "path": "output/phase2/d_pedaling_il_all_experts_val_v1_seed42_comparison/comparison.json",
+      "sha256": "50fa245cd179ffba6ea64090387dcac656afc33ed29316bd6b3ed387a3e6ad04"
+    },
+    {
+      "path": "output/phase2/d_pedaling_mpc_native_proposal_audit/results.json",
+      "sha256": "2ec7d240c47dfd75565db1b36a5e6fb392ed59e158ad912e1ee1288d5ad880a0"
+    },
+    {
+      "path": "output/phase2/d_pedaling_sixphase_startup_v1_seed2026",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_pedaling_sixphase_startup_v1_seed2026_r1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_road20s_dp_dataset_v1/manifest.json",
+      "sha256": "4b83e2d2eb8e5e3e2432493e9f61de10d1b1fb06800c1c342c4794839f9802a8"
+    },
+    {
+      "path": "output/phase2/d_road_A_balance_v2_recent_failures_review",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_road_A_corrections_v1/manifest.json",
+      "sha256": "10288a365bbb631c63e67522ca64b1c8b9a8697cd3a5db231183a3cb4db8e817"
+    },
+    {
+      "path": "output/phase2/d_road_A_corrections_v1_prepare/run.json",
+      "sha256": "1cc3029173ffc46f09ff812abafd55df92f8f328247c15a970cfba5e31f4b7e2"
+    },
+    {
+      "path": "output/phase2/d_road_A_corrections_v1_prepare_cuda_fix/run.json",
+      "sha256": "a0c7c7f9e46e2442b4a3ce2782b85b358e9df55eafb5944c293ad245ec0f44c6"
+    },
+    {
+      "path": "output/phase2/d_road_A_corrections_v1_prepare_r1/run.json",
+      "sha256": "87efcb09510b3917848d153c47f188043df96a2c8d94cfd4c55b8d9200ec64b0"
+    },
+    {
+      "path": "output/phase2/d_road_A_corrections_v1_prepare_r2/run.json",
+      "sha256": "e4f58de1e07f1a21e43811bdf26d7f573102c25853790c300c7ed2f032698993"
+    },
+    {
+      "path": "output/phase2/d_road_A_corrections_v1_r1/manifest.json",
+      "sha256": "0b612f512e8ec51c21083b6fb9cb78b7a5eff5ffcfcf7d125ecceec1da1436ee"
+    },
+    {
+      "path": "output/phase2/d_road_A_dppo_iter20_seed43_recheck_v1/run.json",
+      "sha256": "14e0cf57fcd82b62818fac33d4bbf926c8673fa9a3c00812ce07670403820538"
+    },
+    {
+      "path": "output/phase2/d_road_A_dppo_iter30_noisy_contact_recovery_v1/run.json",
+      "sha256": "fdb10d519a7270ab0fdb45ed67b530f1f5f5c99c83387966f5448990fbb5380d"
+    },
+    {
+      "path": "output/phase2/d_road_A_dppo_iter30_seed43_contact_recovery_v1/run.json",
+      "sha256": "fdb10d519a7270ab0fdb45ed67b530f1f5f5c99c83387966f5448990fbb5380d"
+    },
+    {
+      "path": "output/phase2/d_road_A_dppo_probability_cpu_v1/results.json",
+      "sha256": "6f98033f8841238462223fc7feffe8d7115f33dd8c5b4bda2fc02732a0c445bd"
+    },
+    {
+      "path": "output/phase2/d_road_A_dppo_probability_cpu_v2/results.json",
+      "sha256": "80a687bb8d10d405f9b78fd45b4c623346a71c625477027da1551af768956b47"
+    },
+    {
+      "path": "output/phase2/d_road_A_dppo_probability_gpu_v1/results.json",
+      "sha256": "8993404f5a851ad19bdea6c43a2f61d4fea37e8dcc90f4ffdd33c2a8fbce15ec"
+    },
+    {
+      "path": "output/phase2/d_road_A_promotion_v2_review",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_road_A_repeatability_review",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_road_A_speed_review_iter20",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_road_A_unassisted_direct_preflight",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_road_A_unassisted_failure_review",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_road_h32_e12_constraint_v1_seed2026/comparison.md",
+      "sha256": "6f225af77d7c7f5b77ce2f972d01ce2fa7c4083bf6decc4e37ce35381aeeef66"
+    },
+    {
+      "path": "output/phase2/d_road_h32_e12_constraint_v1_seed2026_prepare/comparison.md",
+      "sha256": "dc4040a37a8c9c0b48b12f12973bf688f313d253d14716d3113cd9582cc1e4d7"
+    },
+    {
+      "path": "output/phase2/d_road_load_gpu_hold/results.json",
+      "sha256": "82c72bf16dbacaf6c875a914fce9476e4f903ead34fa2b9f13ebbedb6f3e645c"
+    },
+    {
+      "path": "output/phase2/d_road_load_native_hold/run.json",
+      "sha256": "15c5750ed640cabdd83217caad7195fcded4b87968a53e39364425ffe3d53046"
+    },
+    {
+      "path": "output/phase2/d_stationary_trainer_b010_1m_analysis/summary.json",
+      "sha256": "61a7d22177d8cf23900db4e3fec648c3471b97826ffd4056fce9300ab439a47e"
+    },
+    {
+      "path": "output/phase2/d_steering_disturbance_native_smoke_v1/manifest.json",
+      "sha256": "2334cc289fd034f683e05173db68d9453a9ddb2c4ccbf18201ea515d689297c1"
+    },
+    {
+      "path": "output/phase2/d_steering_disturbance_prepare_v1/run.json",
+      "sha256": "860da7c963526168dfe8c2a35a2e93bcf05ee09a5d15598cd7a16ff3ce7afe4b"
+    },
+    {
+      "path": "output/phase2/d_supported_road_mpc_6h_seed2026/manifest.json",
+      "sha256": "bb0b895e3fa29d2141cde72faed1ee2b9553b13a2a7282564d260818a3a3b43a"
+    },
+    {
+      "path": "output/phase2/d_supported_road_mpc_sequential_1h_seed2026/comparison.md",
+      "sha256": "6b60232cd8062e42be927f4b9ab435782fb8e82b3128fcdbd888cfd5a5b73c98"
+    },
+    {
+      "path": "output/phase2/d_supported_steering_screen_1mps_v1/manifest.json",
+      "sha256": "325c49a044c070df66ef9a1c6ae626871d3e659c8063041322a9b539309aec6f"
+    },
+    {
+      "path": "output/phase2/d_supported_steering_screen_1mps_v1_r1/manifest.json",
+      "sha256": "e3944db6fff77c89206fa214bc4b014c22a18c9967a80f05602e0e005a747b89"
+    },
+    {
+      "path": "output/phase2/d_trainer_load_from_gpu_coast/results.json",
+      "sha256": "5843de9fc33481eba23d309489b70304eec7937bda791d2978d2f3e8a8ee8877"
+    },
+    {
+      "path": "output/phase2/d_trainer_load_from_gpu_road/results.json",
+      "sha256": "3c6b22061fe99458288335a1460b9184951bd9a1a2bbaab1e77431ac12437119"
+    },
+    {
+      "path": "output/phase2/d_trainer_load_from_native_road/results.json",
+      "sha256": "16bdb7ee7b889f659c47170f9606db6e7241027cc9659714d90558ac521c58b9"
+    },
+    {
+      "path": "output/phase2/d_transmission_constraint_v1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_mpc_v1/results.json",
+      "sha256": "b9e2d4c58d2f1e0b417f215b2a84dc5db6715c30518c69019f7afb2272ae1859"
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_mpc_v1_review",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_native_h32_v1/results.json",
+      "sha256": "5d7279494587ea73e19bf547246905bddeff7cd21cac21fd190914cdd45ee805"
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_native_h32_v2/results.json",
+      "sha256": "b3f00e3a0247f341ebd5f6fbc23ee879fd2ec3043c764fefe5f9242ca044daf8"
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_native_h32_v3/results.json",
+      "sha256": "652a3384cf7166bc9573b5cfcf1fa0270336c5d5b0daeb1263500561d86d2396"
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_native_h32_v4/results.json",
+      "sha256": "7269c693311f69a5d459030359912bc3b227cf4b199ec244e163101e7badeffd"
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_native_h32_v5/results.json",
+      "sha256": "9b1406adf2c2fd6b9d20b5112281eda1bbc6cc05034b0051a1476e39af820912"
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_native_smoke_v1/results.json",
+      "sha256": "24a54bb60b2e5af94be0dc112fbae8033c702ddf2bed53c953a24aa3fbbd27ea"
+    },
+    {
+      "path": "output/phase2/d_unassisted_balance_prepare_v1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_1mps_v1_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_1mps_v1_render_realtime",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_body_v2_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_body_v2_render_realtime",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_mpc_recovery075_v3_render_realtime",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_native_h64_v1/results.json",
+      "sha256": "89e7fc0f553bdb4366649520992dbdd8c2d1581562e607b1bec070f13f603dcd"
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_native_h64_v2/results.json",
+      "sha256": "7dab44abd5f77223b55160c007fff792ebf70865529bda9e85592628a0965cf7"
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_native_smoke_v1/results.json",
+      "sha256": "7ada9fd67cb2a33637c280851696311d65192f60a425ca6ce88e9ecc14f95455"
+    },
+    {
+      "path": "output/phase2/d_unassisted_joint_prepare_v1/run.json",
+      "sha256": "962ec384e83ba10f9b0c43974f7a105325fe5fe0e30eaaf31b1cd2ee603a89fd"
+    },
+    {
+      "path": "output/phase2/d_zero_start_8m_supported_eval/results.json",
+      "sha256": "c763e02c3c5f8c3ab38f89531bea9dbb7ad297a91e52ee6ac81e56c9bf631eff"
+    },
+    {
+      "path": "output/phase2/d_zero_start_8m_supported_render_env0",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/d_zero_start_8m_training_analysis/summary.json",
+      "sha256": "37aa5716bfe68bf0ec67f223fd5f0256c2de6d8e1b57755f93a77a15e102a134"
+    },
+    {
+      "path": "output/phase2/d_zero_start_setup_cpu/results.json",
+      "sha256": "276f644fad3ca5f3be38ca43c5c4df3c541af4bceb12896604ba0a3809d2d7e9"
+    },
+    {
+      "path": "output/phase2/hand_contact_probe/results.json",
+      "sha256": "5ff340a0fff98ddc0e437fc95cdb20c91eda9cfd6a1ea0bf716ac301ab5ce7d6"
+    },
+    {
+      "path": "output/phase2/hand_contact_probe_full/results.json",
+      "sha256": "ddabe755e68a35dfd4da4f46a31343fb893b0e66aa0fca9e7fc446324f5c7d18"
+    },
+    {
+      "path": "output/phase2/hand_contact_probe_pregrasp/results.json",
+      "sha256": "e01878ee7038f6dac335570a2f4b5d2954d32cb3cc25a9503b8c6e910db0803f"
+    },
+    {
+      "path": "output/phase2/hand_contact_probe_u90/results.json",
+      "sha256": "d7ed007cd4aaadcaf88bb73b0f3d3e40423ffd6634d49bd0f807820305b37a3f"
+    },
+    {
+      "path": "output/phase2/hand_contact_probe_u95/results.json",
+      "sha256": "6aa39f19c9baeaa5e2144c94be62cbb7392b3d1209edec4792e95eae3b59c79a"
+    },
+    {
+      "path": "output/phase2/hand_contact_steer_gpu_v1/results.json",
+      "sha256": "a782929c6638edd131e1599c798b267c733426c7a64f458580d99f78042f38b1"
+    },
+    {
+      "path": "output/phase2/hand_contact_steer_gpu_v2/results.json",
+      "sha256": "2e4e868425613e2e7a82c530163570c875a6e1d78a7ef5874b61abe718bb4d0a"
+    },
+    {
+      "path": "output/phase2/hand_contact_steer_probe/results.json",
+      "sha256": "2fb51801d50a5de43ffba300e9e1170b506dd1935b586417b78aba537bd3eee2"
+    },
+    {
+      "path": "output/phase2/hand_contact_steer_verified/results.json",
+      "sha256": "9e963d3543223244815a7eef3483f6338a7da59493c7e069f83f6ca3e406dd02"
+    },
+    {
+      "path": "output/phase2/pd_ik_cpu_render",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/ppo_diagnosis",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/resume_smoke/run.json",
+      "sha256": "930e502ee368fcc3635f9bfa287cfbb35bd734f739529ad3a653438661552b98"
+    },
+    {
+      "path": "output/phase2/rider_following_audit/results.json",
+      "sha256": "5bc7fa1bfce2b4f824c178d2a9492a26fa79dbf462213ee6820066b434046a00"
+    },
+    {
+      "path": "output/phase2/rider_following_continuous_sole/results.json",
+      "sha256": "6bfc8b5d5da4ac21e7074de366e1b41231a5c441c02cb1b4a4399ec6fac001fe"
+    },
+    {
+      "path": "output/phase2/rider_following_corner_spheres/results.json",
+      "sha256": "58c55ac01379f23a871885041275cdd0c5b41bb123bbb74c70403a54a8e3bf41"
+    },
+    {
+      "path": "output/phase2/rider_following_velocity_ff/results.json",
+      "sha256": "5bc7fa1bfce2b4f824c178d2a9492a26fa79dbf462213ee6820066b434046a00"
+    },
+    {
+      "path": "output/phase2/rolling_speed_reward_check/results.json",
+      "sha256": "4e0961d1f39d55d3465e979519d854af5a6c8c60987e111b7ae48a6eb43e56a0"
+    },
+    {
+      "path": "output/phase2/saddle_contact_audit_v1",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/saddle_contact_audit_v2",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/saddle_contact_audit_v3/results.json",
+      "sha256": "8e1a5a4a184b5e627c1bddd302fb025545fc570ccace18e7ee86b8902b367d8a"
+    },
+    {
+      "path": "output/phase2/saddle_contact_gpu_v1/results.json",
+      "sha256": "4c3cb7e1a3116e65b97f7c58fedaa3f09ef5dd6b5fd1371ee5a928154eff7233"
+    },
+    {
+      "path": "output/phase2/saddle_contact_push_v1/results.json",
+      "sha256": "e17507c4cd7ffa6b8690e11c0c48c447d2f567f8686b624b6ce0ac69431f9e80"
+    },
+    {
+      "path": "output/phase2/saddle_contact_raised_final_cpu/results.json",
+      "sha256": "c0afe025af5e5a5879a8efbae1a290452f8c8e49b24afcc687289b76b5f7f34c"
+    },
+    {
+      "path": "output/phase2/smoke_a/run.json",
+      "sha256": "d65f79440cd576fc115cf7d7450559c81b85eefe0f9d0076b9c733244b55e22d"
+    },
+    {
+      "path": "output/phase2/smoke_a_v2/run.json",
+      "sha256": "fcf51031dd0984cb8163213a9ac7789f23fc9f2c85c827feaffe842f08c1c57a"
+    },
+    {
+      "path": "output/phase2/tire_shape_comparison",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/whole_body_init_cpu_v1/results.json",
+      "sha256": "a69f52e84c59e32768619d445428293f9b454a7be387b8acfa56d4093ae2e1b7"
+    },
+    {
+      "path": "output/phase2/whole_body_init_cpu_v2/results.json",
+      "sha256": "30bbf8266894ebd396e7fb8fb4b5ab5c0e2616eb62ce19a0e8f45f69e65f6193"
+    },
+    {
+      "path": "output/phase2/whole_body_init_cpu_v3_ik",
+      "sha256": null
+    },
+    {
+      "path": "output/phase2/whole_body_init_cpu_v4_ik/results.json",
+      "sha256": "afe4a4e4330d607c5099808e0bccc4dae0896e3662223678e51da9cc5ce2a52f"
+    },
+    {
+      "path": "output/phase2/whole_body_init_cpu_v5_ik/results.json",
+      "sha256": "405e01b18933691fb89b717f24f1a7631ff1686639dc0abd39d5e5967be0ec62"
+    },
+    {
+      "path": "output/phase2/whole_body_init_gpu_v1/results.json",
+      "sha256": "80cb8784d0ded074e10ab23e0bb500c958e54e99646df5f9f2431412f6b42b3b"
+    },
+    {
+      "path": "output/phase2/whole_body_init_gpu_v2/results.json",
+      "sha256": "002b8a2c833ee54956b3108af17320339202ae428f098e452ec3412cf576575f"
+    },
+    {
+      "path": "output/phase2/whole_body_rolling_cpu_check/results.json",
+      "sha256": "fb1e4f6ef6103c599899e1e3ed149c4aa0c2b323d8c58d3275e5663e97e261b6"
+    },
+    {
+      "path": "output/phase2/whole_body_rolling_elliptic_init_cpu/results.json",
+      "sha256": "bd6e91b3994fe000005993d51a229b78fda7e74f68b737339ff3081de750ecc2"
+    },
+    {
+      "path": "output/phase2/whole_body_rolling_elliptic_init_gpu/results.json",
+      "sha256": "e32742fb59531ffcc86d9c7e6c4d7ecaddc9f0a0931371f2302814c12bda8f56"
+    },
+    {
+      "path": "output/phase2/whole_body_rolling_init_gpu/results.json",
+      "sha256": "dbe9b665b1fbf2f86ac922e5708b5c13631aa16080239ff0607737b6290cfd82"
+    },
+    {
+      "path": "output/phase3/tracker_reference_20s_v1",
+      "sha256": null
+    },
+    {
+      "path": "runs/b_contact_sac_pilot_seed42/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/b_contact_sac_pilot_seed42_tran16777216/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/b_contact_sac_pilot_seed42_tran8388608/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/b_ppo_v2_seed42/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/b_sac_ellipsoid_pilot_seed42/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/b_sac_v4_pilot_seed42/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/b_whole_body_direct_noassist_sac_seed42_16m/run.json",
+      "sha256": "49b75cf802f375915fcc014b3e23ada7a92b87e36bca0f21664b44f504dc36ea"
+    },
+    {
+      "path": "runs/b_whole_body_direct_sac_seed42_16m/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/b_whole_body_direct_sac_seed42_1m/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/b_whole_body_rolling_speed_sac_seed42_16m/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/b_whole_body_rolling_speed_sac_smoke_v1/completion.json",
+      "sha256": "2e0e8a049699724063f036f410b58f0d85d2c5727d7cf3b130fdb503933c4ac1"
+    },
+    {
+      "path": "runs/b_whole_body_sac_seed42_1m/completion.json",
+      "sha256": "43ffc1e1d95923fa1ab136fea840340b6f11e03226f6b43aa491804ba280fa5f"
+    },
+    {
+      "path": "runs/bicycle_a/run.json",
+      "sha256": "dee5d0fe389e1922b60e79ca6677e732dd09396e6132e06d67f5342bc40be38f"
+    },
+    {
+      "path": "runs/bicycle_a_goal_finetune/run.json",
+      "sha256": "b8bafd2c9241a22704540a9ed05958edd44148a7f216625079b6751118ff355e"
+    },
+    {
+      "path": "runs/bicycle_a_seed42/run.json",
+      "sha256": "17eb2bd55d1042309a87305fa5978e6837a683d0284a53e5e109e02f3a75bbe5"
+    },
+    {
+      "path": "runs/d_pedaling_dppo_supported_road_v1_seed42/completion.json",
+      "sha256": "532f8333c8c090bc2084a27596173745a25f5c309b63779e0ac4c92cb66dd16a"
+    },
+    {
+      "path": "runs/d_pedaling_dppo_v1_seed42/completion.json",
+      "sha256": "132ab34284ba314f82ad6b99b4b856e8b5d8a8784cc8f6b03e6b58f340cc0f57"
+    },
+    {
+      "path": "runs/d_pedaling_dppo_v1_seed42_smoke/completion.json",
+      "sha256": "bfa67efe8fb9c7fa31df44e8671077b434c1d9025512ac1f4f7bb223f30b88cd"
+    },
+    {
+      "path": "runs/d_pedaling_load_curriculum_phase000_from_il_full_v1_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_pedaling_load_curriculum_phase000_from_il_v1_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_pedaling_load_curriculum_phase000_v1_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_pedaling_load_curriculum_v1_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_road20s_dp_dppo_v1_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_road20s_dp_il_ab_v1_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_road_A_auto_il_v1_seed42/loop.json",
+      "sha256": "70d240d7d156dea236ec5663291f10a508616f852e25a9e9e392278bebea230d"
+    },
+    {
+      "path": "runs/d_road_A_auto_il_v2_seed42/loop.json",
+      "sha256": "e48e2e4532294150d06311cd209976ca6e8ecba1c07a4460e113206d8ee8ff6f"
+    },
+    {
+      "path": "runs/d_road_A_corrected_il_v1_seed42/results.json",
+      "sha256": "2139cd50447d4aac44b8f7a987bde7deb54f9b6eb253bc6d53307579c5a9d5cd"
+    },
+    {
+      "path": "runs/d_road_A_corrected_il_v1_seed42_eval_best/completion.json",
+      "sha256": "bdd9726472e40a6c65538bd597e8610a9b60f7310f1c850c357d3428e1082197"
+    },
+    {
+      "path": "runs/d_road_A_dppo_balance_progress_v2_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_road_A_dppo_balance_v1_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_road_A_dppo_grouped_balance_fp32_speed85_v1_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_road_A_dppo_grouped_balance_v1_seed42",
+      "sha256": null
+    },
+    {
+      "path": "runs/d_stationary_trainer_b010_seed42_1m/completion.json",
+      "sha256": "04d95337b7ef5304f3e252aefaac92403da816271c4357d9765c0ba9140a3b08"
+    },
+    {
+      "path": "runs/d_stationary_trainer_b010_smoke/completion.json",
+      "sha256": "d63f1aed6822abd57e259d7a4483280279199a97fc2297552175c4db2286547f"
+    },
+    {
+      "path": "runs/d_zero_start_contact_ppo_seed42_8m/completion.json",
+      "sha256": "ff6bf867ff5294130bdec7a6d30863f89ed796e2ea4fb79cf823397ad98ecc6f"
+    },
+    {
+      "path": "runs/d_zero_start_contact_ppo_smoke/completion.json",
+      "sha256": "d63f1aed6822abd57e259d7a4483280279199a97fc2297552175c4db2286547f"
+    },
+    {
+      "path": "runs/d_zero_start_ppo_seed42_8m/completion.json",
+      "sha256": "ff6bf867ff5294130bdec7a6d30863f89ed796e2ea4fb79cf823397ad98ecc6f"
+    },
+    {
+      "path": "runs/d_zero_start_ppo_smoke/completion.json",
+      "sha256": "d63f1aed6822abd57e259d7a4483280279199a97fc2297552175c4db2286547f"
+    },
+    {
+      "path": "docs/grouped_dppo_balance_curriculum.md",
+      "sha256": "01fb6527675b5675ab1d8d3ed8c884a7efd51a20820c18d791e3817b453d0a27"
+    },
+    {
+      "path": "docs/research.md",
+      "sha256": "89ceee2c88208ce416429deb8f7292a8ae187eeadca6a72a148acb3ecf1e0084"
+    },
+    {
+      "path": "docs/unassisted_failure_diagnostic.md",
+      "sha256": "c2f7af22b71ec2f6bcd5a070ad816e9faecda8d1c1c57877c13bd76dbda2a19e"
+    },
+    {
+      "path": "docs/阶段1-仿真平台搭建/11_17-11_29两周推进计划.md",
+      "sha256": "035fbdd4e8f5abf9043979a8fe0b8811c9db55bbe33b3dca9ff38cea4d0a2172"
+    },
+    {
+      "path": "docs/阶段1-仿真平台搭建/轮胎基准测试.md",
+      "sha256": "2c495fbbc8b154c0c6a4de6d87c8deb5b64cfd0d608da81279dd430a45da8f0c"
+    },
+    {
+      "path": "docs/阶段1-仿真平台搭建/阶段1实施计划.md",
+      "sha256": "2935c2517139ec9b52a2272a0a5938cb2b49d62db187af81272ef407a6177376"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/B-GPU训练说明.md",
+      "sha256": "d2e92f82bcc304cabbca790ec83ff43263bc0b4813384376c1be6f8fd0ba0263"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/GPU动力学差异排查.md",
+      "sha256": "9a98c7777908ff620ab366197f22de5abc60ca2ab3da6eabc90c679a5aa2a9a6"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/PPO首轮失败诊断.md",
+      "sha256": "827907e2629fa60d173f3201544340ab9f6b6ab1fccec69dc8bbc647e792497e"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/research.md",
+      "sha256": "ba4bc8b916e02fae3efa11e1ee4e86f53daf055dab513c2e8c9d14ca6898d4c3"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/侧倾反馈与双臂IK回放.md",
+      "sha256": "375b6056c5f733baa2fafbb902cb941d54f52af33d139d3621e7fc46e7f1f805"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/去除骨盆连接与车座接触检查.md",
+      "sha256": "212349a99595f725b415eeb294700a7b2341606796225bc999d793a134eab46e"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实施方案.md",
+      "sha256": "b6c940861c35661608b6c3c694fad03348232239cfe46630e0c3e752363d313b"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D接触点功率口径与多种子验证.md",
+      "sha256": "27e42925ab9e57d9d067d8e284dc26ee9bc86cbcc68588886331b7f43c7ad300"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验D零速起步课程.md",
+      "sha256": "44cc81b742a7b51d8cf5a7a7cb1b8d9280338c261f04dd4e6a161346464c0e51"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/实验划分与结果索引.md",
+      "sha256": "182fd9e9a2f9c6a0ef7958e0c31bb3957814862c0e0f4cd1ece1105d888d633e"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/手腰与脚踏控制检查.md",
+      "sha256": "672acaea5de74f0e8a469bf228a926723095560edb261d0cf6552946beeb4656"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/椭球SAC策略失败与视频.md",
+      "sha256": "02cba6cf88a066001f58a873233e3aed16e6893f88c57ea393834a97a8268c8d"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/自然抓握SAC训练.md",
+      "sha256": "99f05f55c4cf44062c0907a69f1462cc2efb82f04bf183d06456cbec90095a5f"
+    },
+    {
+      "path": "docs/阶段2-算法实现g1骑车/轮地滚阻与无动力滑行检查.md",
+      "sha256": "0a0ac0a5af0dfd9ec477bf914f89fca4ed3fd20cf802d73ef981499bb83da05c"
+    }
+  ],
+  "joint_comparison": {
+    "versions": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "turns": [
+      3.0613332849545505,
+      2.601296973492995,
+      2.4882951364426917
+    ],
+    "lean_peak": [
+      19.720343748828714,
+      7.3062242663231,
+      17.257480266734454
+    ],
+    "tail_rms": [
+      15.111831189785388,
+      3.5470981308340224,
+      11.292987283660326
+    ],
+    "mean_speed": [
+      1.4193093267083168,
+      1.212814677208662,
+      1.25294330611825
+    ]
+  },
+  "source_documents": 66,
+  "indexed_directories": 324
+}

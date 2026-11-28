@@ -93,6 +93,8 @@ def test_invalid_speed_objectives_fail_before_simulation():
         ("reward_sigma_mps", 0),
         ("success_tail_seconds", 25),
         ("success_fraction", 1.1),
+        ("success_fraction_after_grace", 1.1),
+        ("success_fraction_after_grace", float("nan")),
         ("target_mps", float("nan")),
     ]:
         with pytest.raises(ValueError):

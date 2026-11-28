@@ -39,9 +39,19 @@ class Policy(GaussianMixin, Model):
 class SquashedPolicy(Policy):
     """Reparameterized tanh Gaussian with the Jacobian required by SAC."""
 
+    def action_mean(self, states):
+        mean = self.net(states)
+        return (
+            mean.clamp(-1 + 1e-6, 1 - 1e-6)
+            if getattr(self, "position_mean", False)
+            else torch.tanh(mean)
+        )
+
     def act(self, inputs, role=""):
         mean = self.net(inputs["states"])
-        std = self.log_std.clamp(-5, 1).exp()
+        if getattr(self, "position_mean", False):
+            mean = torch.atanh(mean.clamp(-1 + 1e-6, 1 - 1e-6))
+        std = self.log_std.clamp(getattr(self, "minimum_log_std", -5), 1).exp()
         distribution = torch.distributions.Normal(mean, std)
         raw = distribution.rsample()
         action = torch.tanh(raw)
@@ -54,7 +64,7 @@ class SquashedPolicy(Policy):
 def deterministic_actions(policy, states, algorithm):
     """Match the mean-action path used by the GPU evaluator, without sampling."""
     if algorithm == "sac":
-        return torch.tanh(policy.net(states))
+        return policy.action_mean(states)
     if algorithm == "ppo":
         return policy.compute({"states": states}, "policy")[0]
     raise ValueError(f"Unknown algorithm: {algorithm}")
@@ -114,19 +124,31 @@ def make_agent(algorithm, env, cfg, output, *, smoke=False, evaluation=False):
         warmup = max(1, math.ceil(cfg["sac_learning_starts_transitions"] / env.num_envs))
         settings.update(
             batch_size=32 if smoke else cfg["sac_batch_size"],
-            actor_learning_rate=cfg["learning_rate"],
+            actor_learning_rate=cfg.get("sac_actor_learning_rate", cfg["learning_rate"]),
             critic_learning_rate=cfg["learning_rate"],
             entropy_learning_rate=cfg["learning_rate"],
             gradient_steps=1,
-            random_timesteps=1 if smoke else warmup,
+            random_timesteps=0 if cfg.get("sac_position_mean", False) else (1 if smoke else warmup),
             learning_starts=1 if smoke else warmup,
+            grad_norm_clip=cfg.get("sac_grad_norm_clip", 0.0),
+            learn_entropy=cfg.get("sac_learn_entropy", True),
+            initial_entropy_value=cfg.get("sac_initial_entropy", 0.2),
         )
         rows = 128 if smoke else max(1, math.ceil(cfg["sac_replay_transitions"] / env.num_envs))
         memory = RandomMemory(memory_size=rows, num_envs=env.num_envs, device=env.device)
         models = {"policy": SquashedPolicy(*common)}
+        models["policy"].position_mean = cfg.get("sac_position_mean", False)
+        models["policy"].minimum_log_std = cfg.get("sac_minimum_log_std", -5)
+        if "sac_initial_log_std" in cfg:
+            models["policy"].log_std.data.fill_(cfg["sac_initial_log_std"])
         for name in ("critic_1", "critic_2", "target_critic_1", "target_critic_2"):
             models[name] = Critic(*common, q_value=True)
         cls = SAC
+    if "discount_factor" in cfg:
+        discount = cfg["discount_factor"]
+        if not 0 < discount < 1:
+            raise ValueError("discount_factor must be in (0, 1)")
+        settings["discount_factor"] = discount
     if evaluation:
         settings["random_timesteps"] = 0
     settings["experiment"] = experiment

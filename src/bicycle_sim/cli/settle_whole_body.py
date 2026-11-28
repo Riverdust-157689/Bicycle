@@ -167,7 +167,9 @@ def generate(args, cfg, target):
         from bicycle_sim.rl.warp_capacity import configure_epa_horizon
 
         configure_epa_horizon(cfg.get("epa_horizon_capacity", 24))
-        settings.mujoco.timestep, settings.mujoco.iterations = m.opt.timestep, m.opt.iterations
+        from bicycle_sim.models.contact_solver import copy_contact_options
+
+        copy_contact_options(m, settings)
         sim = Simulation(1, settings, m, device=args.device)
         sim.reset()
         dtype = sim.data.qpos[:].dtype

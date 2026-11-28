@@ -1,0 +1,29 @@
+{
+  "phases_deg": [
+    45,
+    225,
+    0,
+    90,
+    135,
+    180,
+    270,
+    315
+  ],
+  "pitch_offsets_rad": [
+    0.0,
+    0.02
+  ],
+  "min_post_recovery_turns": 1.5,
+  "preparation_seconds": 1.0,
+  "recovery_categories": [
+    "neighborhood",
+    "low_speed",
+    "reverse"
+  ],
+  "category_weights": {
+    "startup": 0.5,
+    "neighborhood": 0.3,
+    "low_speed": 0.15,
+    "reverse": 0.05
+  }
+}

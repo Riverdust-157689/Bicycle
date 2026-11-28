@@ -1,0 +1,10 @@
+{
+  "horizon_steps": 32,
+  "execute_steps": 4,
+  "lower_update_steps": 16,
+  "lower_min_update_steps": 4,
+  "candidates": 64,
+  "iterations": 3,
+  "knots": 4,
+  "max_waist_roll_correction_rad": 0.08
+}

@@ -1,4 +1,4 @@
-"""B: batched GPU physics via mjlab Simulation / MuJoCo Warp.
+"""B/D: batched GPU physics via mjlab Simulation / MuJoCo Warp.
 
 Tensor task math also runs on CPU in tests. Training explicitly requires CUDA.
 Construct and use this environment inside shared_cuda_stream().
@@ -71,7 +71,7 @@ def quaternion_product(q, p):
 class RiderGpuEnv:
     num_actions = 14
 
-    def __init__(self, cfg, *, device="cuda:0", reference_path=None):
+    def __init__(self, cfg, *, device="cuda:0", reference_path=None, arm_servo_settings=None):
         import warp as wp
         from mjlab.sim import Simulation, SimulationCfg
 
@@ -89,16 +89,25 @@ class RiderGpuEnv:
         self.natural_grasp = cfg.get("hand_control_enabled", False)
         self.whole_body = cfg.get("whole_body_control", False)
         self.leg_control_mode = cfg.get("leg_control_mode", "phase_residual")
-        if self.leg_control_mode not in ("phase_residual", "direct_position"):
+        if self.leg_control_mode not in ("phase_residual", "direct_position", "rate_position"):
             raise ValueError("Unknown leg control mode")
-        self.direct_legs = self.leg_control_mode == "direct_position"
+        self.direct_legs = self.leg_control_mode in ("direct_position", "rate_position")
         self.observe_pedal_joints = cfg.get("observe_pedal_joints", False)
         if (self.direct_legs or self.observe_pedal_joints) and not self.whole_body:
             raise ValueError("Direct leg targets/pedal observations require the whole-body task")
         self.num_actions = 35 if self.whole_body else 20 if self.natural_grasp else 14
-        self.training_transitions = 0
+        self.d_curriculum = cfg.get("d_curriculum")
+        self.stationary_trainer = cfg.get("d_stationary_trainer") is not None
+        self.training_transitions = cfg.get("d_curriculum_start_transitions", 0)
         kwargs = {} if reference_path is None else {"reference_path": reference_path}
         self.m, q0, ctrl0, maps = build_rider_model(cfg, **kwargs)
+        # Explicit diagnostic override only, after the original reference has
+        # passed validation and before Warp compiles the simulation model.
+        self.arm_servo_override = None
+        if arm_servo_settings is not None:
+            from bicycle_sim.control.arm_compliance import apply_arm_servo_settings
+
+            self.arm_servo_override = apply_arm_servo_settings(self.m, maps, arm_servo_settings)
         self.q0 = torch.tensor(q0, dtype=torch.float32, device=device)
         self.ctrl0 = torch.tensor(ctrl0, dtype=torch.float32, device=device)
         self.maps = {
@@ -133,13 +142,19 @@ class RiderGpuEnv:
             device=device,
         )
         sim_cfg = SimulationCfg(nconmax=cfg["nconmax"], njmax=cfg["njmax"])
-        sim_cfg.mujoco.timestep = self.m.opt.timestep
-        sim_cfg.mujoco.iterations = self.m.opt.iterations
+        from bicycle_sim.models.contact_solver import copy_contact_options
+
+        copy_contact_options(self.m, sim_cfg)
         from bicycle_sim.rl.warp_capacity import configure_epa_horizon
 
         self.epa_horizon_capacity = configure_epa_horizon(cfg.get("epa_horizon_capacity", 24))
         self.sim = Simulation(self.num_envs, sim_cfg, self.m, device=device)
         self.dt = self.m.opt.timestep * cfg["control_decimation"]
+        self.contact_geometry = None
+        if cfg.get("d_reward_version", 1) in (2, 3):
+            from bicycle_sim.rl.d_contact_reward import ContactGeometry
+
+            self.contact_geometry = ContactGeometry(self.m, q0, cfg["d_contact_reward"], device)
         self.max_steps = round(cfg["episode_seconds"] / self.dt)
         self.length = torch.zeros(self.num_envs, dtype=torch.long, device=device)
         from bicycle_sim.rl.riding_speed import EpisodeSpeedMetrics
@@ -214,6 +229,11 @@ class RiderGpuEnv:
             [self.m.geom(f"{s}_wheel_tire").id for s in ("rear", "front")], device=device
         )
         self.floor = self.m.geom("ground").id
+        if self.whole_body:
+            self.wheel_ground_normal = torch.zeros(self.num_envs, 2, device=device)
+            self.wheel_ground_torque = torch.zeros_like(self.wheel_ground_normal)
+            self.wheel_ground_rolling_torque = torch.zeros_like(self.wheel_ground_normal)
+            self.wheel_bodies = [self.m.body(f"{s}_wheel").id for s in ("rear", "front")]
         gyro = self.m.sensor("bike_gyro")
         self.gyro_slice = slice(int(gyro.adr[0]), int(gyro.adr[0]) + 3)
         if self.natural_grasp:
@@ -239,8 +259,15 @@ class RiderGpuEnv:
             self._contact_slots = self._contact_ids_tensor.long()
             self._forces_wp = wp.zeros(capacity, dtype=wp.spatial_vector, device=device)
             self._forces = wp.to_torch(self._forces_wp)
+        if self.d_curriculum is not None:
+            self.d_start_phase = torch.zeros(self.num_envs, device=device)
+            self.d_max_support = torch.zeros(self.num_envs, device=device)
+            self.d_max_auxiliary = torch.zeros(self.num_envs, device=device)
         self.reset(torch.arange(self.num_envs, device=device))
         self.num_observations = self.observe().shape[-1]
+        from bicycle_sim.rl.contact_power import initialize_power_monitor
+
+        initialize_power_monitor(self)
 
     @property
     def model(self):
@@ -289,12 +316,17 @@ class RiderGpuEnv:
             if self.natural_grasp
             else quat
         )
+        if getattr(self, "stationary_trainer", False):
+            # A world-fixed stand must reset at its anchor, without random yaw/roll.
+            q = self.q0.expand(count, -1).clone()
         v = torch.zeros(count, self.m.nv, device=self.device)
         speed = self.cfg["initial_speed_mps"]
         v[:, 0], v[:, 1] = speed * torch.cos(yaw), speed * torch.sin(yaw)
         v[:, self.pelvis_v : self.pelvis_v + 3] = v[:, :3]
         v[:, self.wheel_v] = speed / 0.27
-        v[:, self.spins[0]] = self.cfg["crank_speed_rad_s"]
+        v[:, self.spins[0]] = self.cfg.get(
+            "initial_crank_speed_rad_s", self.cfg["crank_speed_rad_s"]
+        )
         if self.whole_body:
             if not self.direct_legs:
                 v[:, self.maps["leg_v"]] = phase_velocity(
@@ -303,6 +335,10 @@ class RiderGpuEnv:
             # Match a stationary pedal platform orientation while the crank
             # already rotates; the pedal hinges stay passive after reset.
             v[:, self.maps["pedal_v"]] = -v[:, self.spins[0], None]
+        if self.d_curriculum is not None:
+            self.d_start_phase[ids] = q[:, self.crank_q]
+            self.d_max_support[ids], self.d_max_auxiliary[ids] = 0, 0
+            self.sim.data.xfrc_applied[ids] = 0
         self.sim.data.qpos[ids] = q
         self.sim.data.qvel[ids] = v
         self.sim.data.ctrl[ids] = self.ctrl0.expand(count, -1)
@@ -321,6 +357,8 @@ class RiderGpuEnv:
         self.sim.forward()
         if self.natural_grasp:
             self.update_finger_contacts()
+        if getattr(self, "contact_power_monitor", None) is not None:
+            self.contact_power_monitor.reset_worlds(ids)
         return self.observe()
 
     def state(self):
@@ -388,7 +426,8 @@ class RiderGpuEnv:
                 )
         return torch.cat(pieces, -1).clone()
 
-    def update_finger_contacts(self):
+    def update_finger_contacts(self, *, include_support_metrics=True):
+        """Read forces/grips; full boundary metrics are optional for substep monitors."""
         import mujoco_warp as mjwarp
 
         self._forces.zero_()
@@ -416,8 +455,9 @@ class RiderGpuEnv:
         self.finger_forces.flatten().scatter_add_(
             0, target, torch.where(valid, self._forces[:, 0].clamp_min(0), 0)
         )
-        if self.whole_body:
+        if self.whole_body and include_support_metrics:
             self.update_support_contacts(geom, world)
+            self.update_wheel_contacts(geom, world)
 
     def update_support_contacts(self, geom, world):
         """Seat/foot normal loads and robot-to-pedal generalized crank torque."""
@@ -460,6 +500,38 @@ class RiderGpuEnv:
             0, slots, torch.where(valid & (foot_masks[0] | foot_masks[1]), torque, 0)
         )
 
+    def update_wheel_contacts(self, geom, world):
+        from bicycle_sim.rl.pedaling_load import axle_contact_moments
+
+        contact = self.sim.data.contact
+        valid = (
+            (self._contact_slots < self.sim.data.nacon[0]) & (world >= 0) & (world < self.num_envs)
+        )
+        slots = world.clamp(0, self.num_envs - 1)
+        g1, g2 = geom[:, 0], geom[:, 1]
+        frame = contact.frame[:].reshape(-1, 3, 3)
+        for side, body in enumerate(self.wheel_bodies):
+            mask = valid & (
+                ((g1 == self.floor) & (g2 == self.tires[side]))
+                | ((g2 == self.floor) & (g1 == self.tires[side]))
+            )
+            axis = self.sim.data.xmat[slots, body].reshape(-1, 3, 3)[:, :, 1]
+            total, rolling = axle_contact_moments(
+                self._forces,
+                frame,
+                contact.pos[:],
+                self.sim.data.xpos[slots, body],
+                axis,
+                g2 == self.tires[side],
+            )
+            for target, value in (
+                (self.wheel_ground_normal, self._forces[:, 0].clamp_min(0)),
+                (self.wheel_ground_torque, total),
+                (self.wheel_ground_rolling_torque, rolling),
+            ):
+                target[:, side].zero_()
+                target[:, side].scatter_add_(0, slots, torch.where(mask, value, 0))
+
     def bad_ground_contact(self):
         contacts = self.sim.data.contact
         geom = contacts.geom[:]
@@ -473,10 +545,31 @@ class RiderGpuEnv:
         return out > 0
 
     def set_leg_actions(self, action):
-        from bicycle_sim.rl.whole_body import LEG, advance_offset, direct_joint_targets
+        from bicycle_sim.rl.whole_body import (
+            LEG,
+            absolute_leg_targets,
+            advance_offset,
+            direct_joint_targets,
+        )
 
-        if self.direct_legs:
-            self.leg_target = direct_joint_targets(action[:, LEG], self.leg_limits)
+        if getattr(self, "leg_control_mode", None) == "rate_position":
+            from bicycle_sim.rl.d_curriculum import rate_position_targets
+
+            self.leg_target = rate_position_targets(
+                self.leg_target,
+                action[:, LEG],
+                self.leg_limits,
+                self.cfg["leg_target_rate_rad_s"],
+                self.dt,
+            )
+        elif self.direct_legs:
+            rate = getattr(self, "cfg", {}).get("direct_leg_target_rate_rad_s")
+            if rate is None:
+                self.leg_target = direct_joint_targets(action[:, LEG], self.leg_limits)
+            else:
+                self.leg_target = absolute_leg_targets(
+                    action[:, LEG], self.leg_target, self.leg_limits, rate, self.dt
+                )
         else:
             self.leg_offset = advance_offset(
                 self.leg_offset,
@@ -504,7 +597,10 @@ class RiderGpuEnv:
             self.leg_limits[:, 0], self.leg_limits[:, 1]
         )
 
-    def step(self, actions):
+    def step(self, actions, *, substep_callback=None):
+        crank_before = (
+            self.q[:, self.crank_q].clone() if self.cfg.get("d_reward_version") == 3 else None
+        )
         if actions.shape != (self.num_envs, self.num_actions) or not torch.isfinite(actions).all():
             raise ValueError(f"Expected finite (num_envs,{self.num_actions}) actions")
         # Retain the last valid control boundary for rare physics failures.
@@ -553,8 +649,34 @@ class RiderGpuEnv:
         bad_contact = torch.zeros(self.num_envs, device=self.device, dtype=torch.bool)
         external_work = torch.zeros(self.num_envs, device=self.device)
         leg_work = torch.zeros_like(external_work)
+        if self.d_curriculum is not None:
+            from bicycle_sim.rl.d_curriculum import curriculum_scales, roll_support
+
+            support_scale, auxiliary_scale = curriculum_scales(self.training_transitions, self.cfg)
+            self.d_max_support.clamp_min_(support_scale)
+            self.d_max_auxiliary.clamp_min_(auxiliary_scale)
+            support_work = torch.zeros_like(external_work)
+            support_positive_work = torch.zeros_like(external_work)
+            support_torque_sum = torch.zeros_like(external_work)
+        power_monitor = getattr(self, "contact_power_monitor", None)
+        if power_monitor is not None:
+            power_monitor.begin_step()
         for _ in range(self.cfg["control_decimation"]):
             self.apply_leg_control()
+            if self.d_curriculum is not None:
+                rotation, _, omega_body = self.state()
+                support_torque, omega_world = roll_support(
+                    rotation, omega_body, support_scale, self.d_curriculum
+                )
+                if self.stationary_trainer:
+                    support_torque.zero_()
+                # MuJoCo Cartesian wrench layout is force, then world torque.
+                self.sim.data.xfrc_applied[:, self.frame, :3] = 0
+                self.sim.data.xfrc_applied[:, self.frame, 3:] = support_torque
+                power = (support_torque * omega_world).sum(-1)
+                support_work += power * self.m.opt.timestep
+                support_positive_work += power.clamp_min(0) * self.m.opt.timestep
+                support_torque_sum += torch.linalg.vector_norm(support_torque, dim=-1)
             if self.whole_body:
                 from bicycle_sim.rl.whole_body import assistance_torque
 
@@ -563,7 +685,16 @@ class RiderGpuEnv:
                 )
             else:
                 self.sim.data.ctrl[:, self.crank_act] = self.cfg["crank_speed_rad_s"]
+            callback_speed = (
+                self.v[:, self.spins[0]].clone()
+                if substep_callback is not None or power_monitor is not None
+                else None
+            )
             self.sim.step()
+            if substep_callback is not None or power_monitor is not None:
+                from bicycle_sim.rl.contact_power import sample_power_substep
+
+                sample_power_substep(self, callback_speed, substep_callback)
             if self.whole_body:
                 external_work += (
                     self.sim.data.actuator_force[:, self.crank_act] * self.v[:, self.spins[0]]
@@ -574,11 +705,14 @@ class RiderGpuEnv:
                 ).clamp_min(0).sum(-1) * self.m.opt.timestep
             bad_contact |= self.bad_ground_contact()
         self.sim.forward()
-        if (
-            not torch.isfinite(self.q).all()
-            or not torch.isfinite(self.v).all()
-            or torch.any(self.sim.data.overflow[:] != 0)
-        ):
+        physics_invalid = torch.stack(
+            (
+                ~torch.isfinite(self.q).all(),
+                ~torch.isfinite(self.v).all(),
+                torch.any(self.sim.data.overflow[:] != 0),
+            )
+        ).any()
+        if physics_invalid:
             from bicycle_sim.rl.physics_diagnostics import RiderPhysicsError, physics_failure_report
 
             report = physics_failure_report(self.q, self.v, self.sim.data.overflow[:])
@@ -624,7 +758,37 @@ class RiderGpuEnv:
                 self.v[:, self.spins[0]] / self.cfg["crank_speed_rad_s"]
             ).clamp(0, 1)
         truncated = (self.length >= self.max_steps) & ~terminated
-        reward = rate * self.dt - 5 * terminated.float()
+        contact_terms = {}
+        if self.d_curriculum is not None:
+            from bicycle_sim.rl.d_curriculum import riding_reward
+
+            contact_state = None
+            if self.contact_geometry is not None:
+                contact_state = self.contact_geometry.measure(
+                    self.sim.data, self.leg_target, self.q[:, self.maps["leg_q"]], self.leg_limits
+                )
+            rate, tilt, main_rate, auxiliary_rate = riding_reward(
+                R,
+                velocity,
+                omega,
+                action,
+                self.previous,
+                self.support_forces[:, 1:],
+                self.finger_forces,
+                self.v[:, self.spins[0]],
+                None,  # Retired power argument, accepted only for API compatibility.
+                auxiliary_scale,
+                self.cfg,
+                contact_state=contact_state,
+                terms=contact_terms,
+                motion_state={
+                    "crank_delta_rad": self.q[:, self.crank_q] - crank_before,
+                    "dt": self.dt,
+                }
+                if crank_before is not None
+                else None,
+            )
+        reward = rate * self.dt - self.cfg.get("failure_penalty", 5.0) * terminated.float()
         self.returns += reward
         self.previous.copy_(action)
         info = {
@@ -642,6 +806,22 @@ class RiderGpuEnv:
 
             score, penalty = speed_reward_terms(velocity[:, 0], self.speed_objective)
             info.update(speed_target_score=score, low_speed_penalty_rate=penalty)
+        if self.d_curriculum is not None:
+            turns = (self.q[:, self.crank_q] - self.d_start_phase) / (2 * math.pi)
+            info.update(
+                d_support_scale=torch.full_like(tilt, support_scale),
+                d_auxiliary_scale=torch.full_like(tilt, auxiliary_scale),
+                d_support_torque_Nm=support_torque_sum / self.cfg["control_decimation"],
+                d_support_power_W=support_work / self.dt,
+                d_support_positive_power_W=support_positive_work / self.dt,
+                d_main_reward_rate=main_rate,
+                d_auxiliary_reward_rate=auxiliary_rate,
+                d_net_crank_turns=turns,
+                d_free_riding_success=info["speed_qualified_success"]
+                & (self.d_max_support == 0)
+                & (self.d_max_auxiliary == 0),
+            )
+        info.update(contact_terms)
         if self.natural_grasp:
             loaded = self.finger_forces > 0.5
             info.update(
@@ -660,8 +840,9 @@ class RiderGpuEnv:
                 external_crank_power_W=external_work / self.dt,
                 leg_positive_power_W=leg_work / self.dt,
                 foot_to_crank_torque_Nm=self.pedal_torque.clone(),
-                foot_to_crank_power_W=self.pedal_torque * self.v[:, self.spins[0]],
             )
+            if self.d_curriculum is None:
+                info["foot_to_crank_power_W"] = self.pedal_torque * self.v[:, self.spins[0]]
             self.training_transitions += self.num_envs
         return (
             self.observe(),

@@ -12,6 +12,24 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 
+def recorded_contact_warning(track, index, meta):
+    """New recordings distinguish calibrated-pose errors from real contact loss."""
+    for key in ("hard_contact_failure", "contact_constraint_failure"):
+        if key in track:
+            return bool(track[key][index])
+    limits = meta.get("planner", {})
+    for key, limit in (
+        ("max_both_unloaded_s", limits.get("max_both_unloaded_s", 0.04)),
+        ("max_each_unloaded_s", limits.get("max_each_unloaded_s", 0.30)),
+        ("max_hand_ungrasped_s", limits.get("max_hand_ungrasped_s", 0.15)),
+    ):
+        if key in track and np.max(track[key][index]) > limit + 1e-7:
+            return True
+    return bool(
+        "d_hand_region_score" in track and np.min(track["d_hand_region_score"][index]) < 1 - 1e-6
+    )
+
+
 def visual_model(scene):
     root = ET.parse(scene).getroot()
     compiler = root.find("compiler")
@@ -70,6 +88,7 @@ def main():
     )
     p.add_argument("--checkpoint", default="final.pt")
     p.add_argument("--slow-motion", type=float, default=1, help="Playback slowdown factor, e.g. 4")
+    p.add_argument("--frame-stride", type=int, default=5, help="Render every N saved frames")
     p.add_argument("--seed", type=int, default=20000)
     p.add_argument("--episode", type=int, default=0)
     selection = p.add_mutually_exclusive_group()
@@ -85,6 +104,8 @@ def main():
     args = p.parse_args()
     if not np.isfinite(args.slow_motion) or args.slow_motion < 1:
         p.error("slow-motion must be finite and at least 1")
+    if args.frame_stride < 1:
+        p.error("frame-stride must be positive")
     if bool(args.recording) == bool(args.cpu_source_run):
         p.error("Choose a recorded probe directory OR --cpu-source-run")
     args.output.mkdir(parents=True, exist_ok=True)
@@ -132,10 +153,27 @@ def main():
     indices = np.flatnonzero(track["episode_id"] == args.episode)
     if not len(indices):
         p.error("Requested episode is not present")
-    is_cpu = meta["backend"] == "native_cpu_replay"
+    is_cpu = meta["backend"].startswith("native_cpu")
     label = (
-        "CPU 原生对照回放 · 非本次 GPU 轨迹" if is_cpu else "GPU 实测轨迹回放 · 仅渲染保存的姿态"
+        "CPU 原生 IL 实测回放 · 非 GPU 验证"
+        if meta["backend"] == "native_cpu_il_rollout"
+        else "CPU 原生对照回放 · 非本次 GPU 轨迹"
+        if is_cpu
+        else "GPU 实测轨迹回放 · 仅渲染保存的姿态"
     )
+    lookup_protocol = meta.get("protocol") == "roll_feedback_arm_lookup_il_v1"
+    if lookup_protocol:
+        label = ("CPU 实测" if is_cpu else "GPU 实测") + (
+            " · 完整IL" if meta.get("mode") == "il" else " · 倾角反馈查表双臂＋IL"
+        )
+        if meta.get("arm_servo_override"):
+            label += " · 软关节/限力矩"
+    if meta.get("protocol") == "supported_road_arm_disturbance_v1":
+        label = ("CPU 接口检查" if is_cpu else "GPU 实测") + (
+            " · 侧倾辅助＋上肢转向扰动 MPC"
+        )
+    if meta.get("protocol") == "unassisted_joint_expert_cem_v1":
+        label = ("CPU 诊断" if is_cpu else "GPU 实测") + " · 零辅助全身联合 MPC"
     m = visual_model(recording / "scene.xml")
     d = mujoco.MjData(m)
     if track["qpos"].shape[1] != m.nq:
@@ -145,7 +183,12 @@ def main():
         from bicycle_sim.cli.analyze_rider_feet import audit_feet
 
         episode_track = {k: v[indices] for k, v in track.items()}
-        feet_report, episode_gaps = audit_feet(m, episode_track)
+        threshold = (
+            meta.get("environment", {})
+            .get("d_contact_reward", {})
+            .get("foot_load_threshold_N", 0.5)
+        )
+        feet_report, episode_gaps = audit_feet(m, episode_track, loaded_threshold_N=threshold)
         foot_gaps = np.full((len(track["time_s"]), 2), np.nan)
         foot_gaps[indices] = episode_gaps
         feet_report["record_env"] = meta.get("record_env", 0)
@@ -154,12 +197,13 @@ def main():
     fontpath = Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
     font = ImageFont.truetype(str(fontpath), 22) if fontpath.exists() else ImageFont.load_default()
     small = ImageFont.truetype(str(fontpath), 18) if fontpath.exists() else font
-    stride = 5
+    stride = args.frame_stride
     selected = indices[::stride]
     if selected[-1] != indices[-1]:
         selected = np.r_[selected, indices[-1]]
     width, height = 1120, 630
-    fps = 10 / args.slow_motion
+    sample_dt = float(np.median(np.diff(track["time_s"][indices]))) if len(indices) > 1 else 0.02
+    fps = 1 / (sample_dt * stride * args.slow_motion)
     cmd = [
         "ffmpeg",
         "-loglevel",
@@ -209,7 +253,12 @@ def main():
             )
             desired = track["desired_steer_rad"][index]
             desired_text = f"{np.degrees(desired):+.2f}°" if np.isfinite(desired) else "—"
-            is_policy = meta.get("controller", "").endswith("_mean_policy")
+            is_policy = (
+                meta.get("controller", "").endswith("_mean_policy")
+                or meta.get("controller") == "actor"
+                or meta.get("controller") == "diffusion_ddim_receding_horizon"
+                or (lookup_protocol and meta.get("mode") == "il")
+            )
             steering_text = f"转向目标={desired_text}"
             if is_policy:
                 steering_text = (
@@ -217,6 +266,14 @@ def main():
                     if meta.get("whole_body_control")
                     else "策略直接控制双臂，无显式转角目标"
                 )
+            if is_policy and meta.get("training_method") == "behavior_cloning":
+                steering_text = f"IL {Path(meta.get('checkpoint', 'best.pt')).name}，全身35维目标"
+                if meta.get("controller") == "diffusion_ddim_receding_horizon":
+                    steering_text = (
+                        f"DP {Path(meta.get('checkpoint', 'final.pt')).name}，全身35维绝对目标"
+                    )
+            if meta.get("controller") == "cem_sampling_mpc":
+                steering_text = "采样规划教师，35维全身关节动作"
             draw.text(
                 (18, 47),
                 f"t={track['time_s'][index]:.2f}s   侧倾={np.degrees(track['roll_rad'][index]):+.2f}°   侧倾角速度={track['roll_rate_rad_s'][index]:+.3f} rad/s",
@@ -230,11 +287,16 @@ def main():
                 fill="#263445",
             )
             if foot_gaps is not None:
-                force = track["support_normal_force_N"][index, 1:]
+                if "correct_foot_mean_normal_N" in track:
+                    force = track["correct_foot_mean_normal_N"][index]
+                    force_label = "上表面平均载荷"
+                else:
+                    force = track["support_normal_force_N"][index, 1:]
+                    force_label = "脚踏法向力"
                 gap = foot_gaps[index] * 100
                 draw.text(
                     (18, 99),
-                    f"脚踏法向力 左{force[0]:.1f}/右{force[1]:.1f} N；鞋底—踏板几何间距 左{gap[0]:+.1f}/右{gap[1]:+.1f} cm",
+                    f"{force_label} 左{force[0]:.1f}/右{force[1]:.1f} N；鞋底—踏板几何间距 左{gap[0]:+.1f}/右{gap[1]:+.1f} cm",
                     font=small,
                     fill="#263445",
                 )
@@ -253,9 +315,46 @@ def main():
                     view = view.crop((80, 0, 560, 480))
                 sheet.paste(view, (left, 120))
                 draw.text((left + 14, 121), title, font=small, fill="#263445")
+            if "max_each_unloaded_s" in track:
+                error = track["max_foot_position_error_m"][index] * 100
+                unloaded = track["max_each_unloaded_s"][index]
+                speed = track["crank_speed_rad_s"][index]
+                failed = recorded_contact_warning(track, index, meta)
+                draw.rectangle((0, 570, width, 600), fill="#f3f5f8")
+                draw.text(
+                    (18, 573),
+                    f"曲柄{speed:+.2f} rad/s；脚位置误差 左{error[0]:.2f}/右{error[1]:.2f} cm；"
+                    f"连续失载 左{unloaded[0]:.3f}/右{unloaded[1]:.3f} s"
+                    + ("；接触约束告警" if failed else ""),
+                    font=small,
+                    fill="#a62f32" if failed else "#263445",
+                )
+            d_caption = None
+            if meta.get("environment", {}).get("experiment") == "D":
+                from bicycle_sim.rl.d_curriculum import curriculum_scales
+
+                support, _ = curriculum_scales(0, meta["environment"])
+                d_caption = (
+                    f"实验D：腿部目标增量控制；侧倾支撑比例{support:.2f}；曲柄辅助0"
+                    if is_policy
+                    else f"实验D：零动作保持当前关节目标；侧倾支撑比例{support:.2f}；曲柄辅助0"
+                )
+            if d_caption is not None and "d_hand_region_score" in track:
+                region = track["d_hand_region_score"][index]
+                d_caption = (
+                    f"实验D v2：侧倾支撑{support:.2f}；曲柄辅助0；"
+                    f"抓握区域 左{region[0]:.2f}/右{region[1]:.2f}（1为区域内）"
+                )
+            trainer = meta.get("environment", {}).get("d_stationary_trainer")
+            if trainer is not None:
+                damping = trainer["crank_damping_Nm_s_rad"]
+                d_caption = (
+                    f"实验D固定车架台架：曲柄附加阻尼{damping:.2f} N·m·s/rad；无轮地接触；曲柄辅助0"
+                )
             draw.text(
                 (18, 604),
-                (
+                d_caption
+                or (
                     (
                         "全身35维策略 → 腿部直接关节目标；无座位／掌把连接"
                         if meta.get("leg_control_mode") == "direct_position"
@@ -291,7 +390,7 @@ def main():
         args.output / "replay.gif",
         save_all=True,
         append_images=frames[1:],
-        duration=round(100 * args.slow_motion),
+        duration=max(10, round(1000 / fps)),
         loop=0,
     )
     frames[min(30, len(frames) - 1)].save(args.output / "preview.png")
@@ -306,8 +405,11 @@ def main():
                 "cohort_selection": meta.get("cohort_selection"),
                 "duration_s": float(track["time_s"][indices[-1]]),
                 "render_only_no_physics_steps": True,
-                "controller": meta.get("controller"),
+                "controller": meta.get("controller") or meta.get("mode"),
                 "slow_motion": args.slow_motion,
+                "frame_stride": stride,
+                "rendered_frames": len(selected),
+                "video_fps": fps,
             },
             indent=2,
         )

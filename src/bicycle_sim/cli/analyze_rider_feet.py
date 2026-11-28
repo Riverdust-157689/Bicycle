@@ -29,7 +29,7 @@ def box_axis_gap(d, m, first, second):
     return float(np.max(np.abs(axes @ (d.geom_xpos[second] - d.geom_xpos[first])) - radius))
 
 
-def audit_feet(m, track):
+def audit_feet(m, track, *, loaded_threshold_N=0.5):
     """Geometry is evaluated at GPU-recorded poses; forces stay GPU measured."""
     d = mujoco.MjData(m)
     feet = [m.geom(f"{s}_riding_sole").id for s in ("left", "right")]
@@ -62,6 +62,7 @@ def audit_feet(m, track):
 
     report = {
         "duration_s": duration,
+        "loaded_contact_threshold_N": loaded_threshold_N,
         "samples": len(gap),
         "sample_interval_s": float(np.median(dt)) if len(dt) else None,
         "geometry_source": "box SAT penetration / native separation lower-bounded by SAT, at recorded poses; no dynamics steps",
@@ -80,8 +81,14 @@ def audit_feet(m, track):
         }
         if forces is not None:
             values.update(
-                loaded_contact_fraction=fraction(forces[:, side + 1] > 0.5),
-                longest_unloaded_sampled_time_s=longest_sampled_run(forces[:, side + 1] <= 0.5, dt),
+                loaded_contact_fraction=fraction(forces[:, side + 1] > loaded_threshold_N),
+                longest_unloaded_sampled_time_s=longest_sampled_run(
+                    forces[:, side + 1] <= loaded_threshold_N, dt
+                ),
+            )
+        if "correct_foot_loaded_fraction" in track:
+            values["correct_surface_loaded_fraction"] = fraction(
+                track["correct_foot_loaded_fraction"][:, side]
             )
         report[name] = values
     cq = m.joint("crank_spin").qposadr[0]
@@ -91,9 +98,6 @@ def audit_feet(m, track):
     speed = track.get("crank_speed_rad_s")
     if speed is not None:
         report["crank_reverse_fraction"] = fraction(speed < -0.1)
-    if speed is not None and "foot_to_crank_torque_Nm" in track and duration > 0:
-        power = track["foot_to_crank_torque_Nm"] * speed
-        report["sampled_mean_foot_to_crank_power_W"] = float(np.sum(power[1:] * dt) / duration)
     return report, gap
 
 
@@ -113,10 +117,14 @@ def main():
     m = mujoco.MjModel.from_xml_path(str((args.recording / "scene.xml").resolve()))
     with np.load(args.recording / "cohort_trajectory.npz") as data:
         cohort = {k: data[k] for k in data.files}
+    meta = json.loads((args.recording / "run.json").read_text())
+    threshold = (
+        meta.get("environment", {}).get("d_contact_reward", {}).get("foot_load_threshold_N", 0.5)
+    )
     records = []
     for env_id in ids:
         track = extract_cohort_episode(cohort, env_id)
-        report, _ = audit_feet(m, track)
+        report, _ = audit_feet(m, track, loaded_threshold_N=threshold)
         records.append(dict(env=env_id, **report))
     path = args.output or args.recording / "successful_feet_audit.json"
     path.write_text(

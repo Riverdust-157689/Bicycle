@@ -15,6 +15,7 @@ import numpy as np
 from bicycle_sim.cli.check_rider_steering import build_rig
 from bicycle_sim.control.hand_synergy import FingerSynergy, remove_palm_connections
 from bicycle_sim.models.bicycle import numbers, sub
+from bicycle_sim.models.contact_solver import configure_contact_solver
 from bicycle_sim.models.tire import set_ellipsoid_tire_geoms, set_wheel_ground_rolling_contact
 
 ARM_PARTS = (
@@ -85,6 +86,11 @@ def model_fingerprint(m):
             ]
         ).tobytes()
     )
+    # Nondefault impedance ratios must invalidate the initialization too.
+    # Omitting the default preserves existing accepted reference hashes.
+    if m.opt.impratio != 1.0:
+        digest.update(b"impratio")
+        digest.update(np.asarray(m.opt.impratio, dtype=np.float64).tobytes())
     # Preserve historical hashes for pair-free models, but never accept an
     # initialization from a different explicit wheel/ground contact model.
     if m.npair:
@@ -100,14 +106,31 @@ def model_fingerprint(m):
             "pair_gap",
         ):
             digest.update(np.asarray(getattr(m, name)).tobytes())
+    # Preserve legacy pose fingerprints, but identify the revised freewheel and
+    # all of its constraint parameters in recordings and new references.
+    tendon = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_TENDON, "chain_slip")
+    if tendon >= 0 and m.tendon_limited[tendon]:
+        digest.update(b"one-way-constraint-freewheel-v1")
+        for name in (
+            "tendon_limited",
+            "tendon_range",
+            "tendon_solref_lim",
+            "tendon_solimp_lim",
+            "tendon_margin",
+            "wrap_prm",
+        ):
+            digest.update(np.asarray(getattr(m, name)).tobytes())
     return digest.hexdigest()
 
 
 def build_rider_model(
     cfg, reference_path=Path("output/phase1/rider_kinematic_reference.npz"), *, load_settled=True
 ):
-    if cfg["experiment"] != "B":
-        raise ValueError("Expected experiment B configuration")
+    if cfg["experiment"] not in ("B", "D"):
+        raise ValueError("Expected experiment B or D configuration")
+    from bicycle_sim.rl.d_curriculum import validate_d_config
+
+    validate_d_config(cfg)
     tire_collision = cfg.get("tire_collision_model", "mesh")
     if tire_collision not in ("mesh", "ellipsoid"):
         raise ValueError("tire_collision_model must be mesh or ellipsoid")
@@ -158,7 +181,13 @@ def build_rider_model(
         remove_palm_connections(root)
     if tire_collision == "ellipsoid":
         set_ellipsoid_tire_geoms(root, m)
-    set_wheel_ground_rolling_contact(root, m, cfg.get("wheel_ground_rolling_friction_m", 0.0))
+    configure_contact_solver(root, cfg)
+    set_wheel_ground_rolling_contact(
+        root,
+        m,
+        cfg.get("wheel_ground_rolling_friction_m", 0.0),
+        solreffriction=cfg.get("wheel_ground_solreffriction"),
+    )
     # The locomotion asset has four corner spheres only. A pedal centered at
     # the sole reference can sit between all four, so add the missing sole
     # surface in this task adapter. Explicit body inertias stay unchanged.
@@ -309,4 +338,14 @@ def build_rider_model(
                     raise ValueError("Nonfinite settled control")
                 ctrl0[m.actuator(name).id] = value
             ctrl0[m.actuator("crank_drive").id] = 0
+    from bicycle_sim.models.transmission import apply_transmission
+
+    m = apply_transmission(m, cfg)
+    if cfg.get("d_stationary_trainer") is not None:
+        from bicycle_sim.rl.d_trainer import build_trainer
+
+        m = build_trainer(m, q0, cfg)
+    from bicycle_sim.rl.pedaling_load_curriculum import apply_load
+
+    m = apply_load(m, cfg)
     return m, q0, ctrl0, maps

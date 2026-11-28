@@ -1,0 +1,250 @@
+{
+  "scope": "source read + safe checkpoint inspection + saved-state kinematics only; no mj_step or GPU replay",
+  "package": "/home/firedust/Downloads/bicycle_riding_demo(1)/zero_support_riding",
+  "integrity": {
+    "files": 174,
+    "mismatches": []
+  },
+  "models": {
+    "demo_saved_xml": {
+      "dimensions": [
+        63,
+        61,
+        45
+      ],
+      "equalities": 0,
+      "mass_kg": 43.394235200000004,
+      "physics_dt_s": 0.002,
+      "cone": "pyramidal",
+      "impratio": 1.0,
+      "wheel_pairs": [
+        {
+          "name": "rear_wheel_tire_ground_rolling",
+          "friction": [
+            0.8,
+            0.8,
+            1e-05,
+            0.00405,
+            0.00405
+          ],
+          "solreffriction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "front_wheel_tire_ground_rolling",
+          "friction": [
+            0.8,
+            0.8,
+            1e-05,
+            0.00405,
+            0.00405
+          ],
+          "solreffriction": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "chain_slip_limited": false,
+      "freewheel_velocity_bias": [
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steer_actuators": [],
+      "leg_and_arm_kp": {
+        "left_hip_pitch_joint": 500.0,
+        "left_shoulder_pitch_joint": 500.0
+      }
+    },
+    "ours_v2_saved_model": {
+      "dimensions": [
+        63,
+        61,
+        45
+      ],
+      "equalities": 0,
+      "mass_kg": 43.394235200000004,
+      "physics_dt_s": 0.002,
+      "cone": "elliptic",
+      "impratio": 1.0,
+      "wheel_pairs": [
+        {
+          "name": "rear_wheel_tire_ground_rolling",
+          "friction": [
+            0.8,
+            0.8,
+            1e-05,
+            0.00405,
+            0.00405
+          ],
+          "solreffriction": [
+            0.005,
+            1.0
+          ]
+        },
+        {
+          "name": "front_wheel_tire_ground_rolling",
+          "friction": [
+            0.8,
+            0.8,
+            1e-05,
+            0.00405,
+            0.00405
+          ],
+          "solreffriction": [
+            0.005,
+            1.0
+          ]
+        }
+      ],
+      "chain_slip_limited": true,
+      "freewheel_velocity_bias": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steer_actuators": [],
+      "leg_and_arm_kp": {
+        "left_hip_pitch_joint": 500.0,
+        "left_shoulder_pitch_joint": 500.0
+      }
+    }
+  },
+  "normal_groups_recomputed": [
+    {
+      "group": "initial_normal",
+      "net_crank_turns_mean": 18.678438186645508,
+      "net_crank_turns_range": [
+        18.67615509033203,
+        18.681283950805664
+      ],
+      "tail_crank_speed_rad_s": 3.901359796524048,
+      "tail_rear_speed_rad_s": 6.8436970710754395,
+      "tail_drive_slip_2crank_minus_rear_rad_s": 0.9590224623680115
+    },
+    {
+      "group": "sac_normal",
+      "net_crank_turns_mean": 20.748825073242188,
+      "net_crank_turns_range": [
+        20.388893127441406,
+        20.853273391723633
+      ],
+      "tail_crank_speed_rad_s": 4.375275135040283,
+      "tail_rear_speed_rad_s": 7.869443893432617,
+      "tail_drive_slip_2crank_minus_rear_rad_s": 0.8811063170433044
+    }
+  ],
+  "initial_body_forward_speed_mps": [
+    2.0000000320801807,
+    2.000000036324525,
+    2.0000000198103702,
+    1.9999999784678222,
+    1.9999999834012967,
+    2.0000000108187352,
+    2.00000000427746,
+    1.9999999480781692
+  ],
+  "normal_command_measurements": {
+    "max_arm_offset_from_initial_rad": 0.10311919450759888,
+    "max_waist_offset_from_initial_rad": 0.0,
+    "leg_target_rate_max_rad_s": 4.587608814239502,
+    "leg_target_rate_p99_rad_s": 2.112657308578491,
+    "fraction_leg_coordinates_over_2_5_rad_s": 0.00016666666666666666,
+    "fraction_control_steps_any_leg_over_2_5_rad_s": 0.0006666666666666666
+  },
+  "leg_student_vs_sac_changed_state_keys": {
+    "net.4.weight": 0.025446750223636627,
+    "net.4.bias": 0.022854899987578392
+  },
+  "upper_neural_no_simulation_probe": {
+    "roll_rad": [
+      -0.02,
+      -0.01,
+      0,
+      0.01,
+      0.02
+    ],
+    "roll_rate_rad_s": 0,
+    "normalized_command": [
+      0.716239869594574,
+      0.380705326795578,
+      0.0,
+      -0.380705326795578,
+      -0.716239869594574
+    ]
+  },
+  "groups_reported": [
+    {
+      "group": "initial_normal",
+      "episodes": 8,
+      "completed": 8,
+      "strict_contact": 0,
+      "mean_end_speed_mps": 1.832316666841507,
+      "mean_max_roll_deg": 0.8418784049045539,
+      "mean_left_contact": 0.7799336984753609,
+      "mean_right_contact": 0.7782255560159683,
+      "stall_detected": 0
+    },
+    {
+      "group": "sac_normal",
+      "episodes": 8,
+      "completed": 8,
+      "strict_contact": 0,
+      "mean_end_speed_mps": 2.1187072694301605,
+      "mean_max_roll_deg": 0.900262895280356,
+      "mean_left_contact": 0.7545920684933662,
+      "mean_right_contact": 0.7389337122440338,
+      "stall_detected": 0
+    },
+    {
+      "group": "initial_load",
+      "episodes": 8,
+      "completed": 8,
+      "strict_contact": 0,
+      "mean_end_speed_mps": 1.8321678936481476,
+      "mean_max_roll_deg": 1.0715554285566404,
+      "mean_left_contact": 0.7805756255984306,
+      "mean_right_contact": 0.7811588421463966,
+      "stall_detected": 0
+    },
+    {
+      "group": "sac_load",
+      "episodes": 8,
+      "completed": 6,
+      "strict_contact": 0,
+      "mean_end_speed_mps": 1.8305373936891556,
+      "mean_max_roll_deg": 10.264785305801263,
+      "mean_left_contact": 0.6141169127076864,
+      "mean_right_contact": 0.5946454741060734,
+      "stall_detected": 2
+    }
+  ],
+  "reported_acceptance": {
+    "overall_passed": false,
+    "formal_demo_promoted": false,
+    "stall_recovery_validated": false
+  },
+  "notes": [
+    "No foot-contact work/power metric was recomputed for this audit.",
+    "Normal groups are 8 selected moving starts, not zero-speed starts or broad robustness tests.",
+    "Full training history and raw arm-identification experiments are not in the demonstration bundle.",
+    "Current code separates force-free physical support from structural control priors; these are different concepts."
+  ]
+}

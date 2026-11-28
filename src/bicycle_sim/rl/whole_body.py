@@ -13,6 +13,18 @@ def direct_joint_targets(action, limits):
     return limits[:, 0] + (action.clamp(-1, 1) + 1) * 0.5 * (limits[:, 1] - limits[:, 0])
 
 
+def absolute_leg_targets(action, previous_target, limits, rate, dt):
+    """Absolute position command, optionally slew limited just like the arms.
+
+    Holding an action holds its requested position; it never integrates the
+    action into a new target. The rate bound only limits movement toward it.
+    """
+    target = direct_joint_targets(action, limits)
+    if rate is not None:
+        target = previous_target + (target - previous_target).clamp(-rate * dt, rate * dt)
+    return target
+
+
 def normalized_joint_targets(target, limits):
     return (2 * (target - limits[:, 0]) / (limits[:, 1] - limits[:, 0]) - 1).clamp(-1, 1)
 

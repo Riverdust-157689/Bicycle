@@ -13,7 +13,22 @@ from bicycle_sim.models.bicycle import build_bicycle, numbers, sub
 from bicycle_sim.models.tire import set_ellipsoid_tire_geoms, set_wheel_ground_rolling_contact
 
 
-def build_coast_bench(*, mass_kg, rolling_m=0.0, sliding_mu=0.8, dt=0.002, airborne=False):
+def build_coast_bench(
+    *,
+    mass_kg,
+    rolling_m=0.0,
+    sliding_mu=0.8,
+    dt=0.002,
+    airborne=False,
+    guided=True,
+    separate_ballast=False,
+):
+    """Build a passive bench; defaults preserve the historical rigid guided test.
+
+    Separate ballast slides freely in world x/z and loads the saddle through
+    contact. Its guides prevent rotation/lateral motion but do no x/z work.
+    An unguided bike retains its free root; steering remains locked in all cases.
+    """
     cfg = json.loads(Path("configs/bicycle_v0.json").read_text())
     cfg["contact_parameters"]["tire"]["friction"][0] = sliding_mu
     root = build_bicycle(cfg)
@@ -21,20 +36,21 @@ def build_coast_bench(*, mass_kg, rolling_m=0.0, sliding_mu=0.8, dt=0.002, airbo
     set_ellipsoid_tire_geoms(root, initial)
     set_wheel_ground_rolling_contact(root, initial, rolling_m)
     frame = root.find("./worldbody/body[@name='bike_frame']")
-    frame.remove(frame.find("freejoint"))
-    # Bench guides constrain lateral displacement and orientation, leaving actual
-    # forward/vertical dynamics and tire normal loads. They supply no forward work.
-    for name, axis in (("coast_x", "1 0 0"), ("coast_z", "0 0 1")):
-        sub(
-            frame,
-            "joint",
-            name=name,
-            type="slide",
-            axis=axis,
-            damping="0",
-            armature="0",
-            frictionloss="0",
-        )
+    if guided:
+        frame.remove(frame.find("freejoint"))
+        # Guides constrain lateral displacement and orientation, leaving actual
+        # forward/vertical dynamics. They supply no forward work.
+        for name, axis in (("coast_x", "1 0 0"), ("coast_z", "0 0 1")):
+            sub(
+                frame,
+                "joint",
+                name=name,
+                type="slide",
+                axis=axis,
+                damping="0",
+                armature="0",
+                frictionloss="0",
+            )
     steering = root.find(".//body[@name='steering']")
     steering.remove(steering.find("joint[@name='steer']"))
     root.remove(root.find("sensor"))
@@ -42,8 +58,34 @@ def build_coast_bench(*, mass_kg, rolling_m=0.0, sliding_mu=0.8, dt=0.002, airbo
     if extra < 0:
         raise ValueError("Total bench mass must be at least the bicycle mass")
     if extra > 0:
-        ballast = sub(frame, "body", name="rider_ballast", pos=".24 0 .9")
+        ballast = sub(
+            root.find("worldbody") if separate_ballast else frame,
+            "body",
+            name="rider_ballast",
+            pos=".24 0 .87" if separate_ballast else ".24 0 .9",
+        )
         sub(ballast, "inertial", mass=extra, pos="0 0 0", diaginertia=numbers([extra * 0.05] * 3))
+        if separate_ballast:
+            for name, axis in (("ballast_x", "1 0 0"), ("ballast_z", "0 0 1")):
+                sub(
+                    ballast,
+                    "joint",
+                    name=name,
+                    type="slide",
+                    axis=axis,
+                    damping="0",
+                    armature="0",
+                    frictionloss="0",
+                )
+            sub(
+                ballast,
+                "geom",
+                name="ballast_saddle_contact",
+                type="box",
+                size=".08 .06 .1",
+                friction=".8 .005 .0001",
+                condim="3",
+            )
     if airborne:
         root.find("option").set("gravity", "0 0 0")
         root.find("worldbody").remove(root.find("./worldbody/geom[@name='ground']"))

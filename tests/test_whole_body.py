@@ -536,3 +536,74 @@ def test_rolling_contact_is_pair_specific_and_invalidates_old_reference(whole_so
     assert model_fingerprint(model) != fingerprint
     with pytest.raises(ValueError, match="physical model"):
         build_rider_model(rolling_cfg, phase)
+
+
+def test_elliptic_candidate_preserves_contact_parameters_and_rejects_old_reference(
+    whole_source, tmp_path
+):
+    from mjlab.sim import SimulationCfg
+
+    from bicycle_sim.models.contact_solver import copy_contact_options
+
+    cfg, phase, _ = whole_source
+    cfg.update(tire_collision_model="ellipsoid", wheel_ground_rolling_friction_m=0.00405)
+    old = build_rider_model(cfg, phase, load_settled=False)
+    structural_reference(cfg, phase, old, tmp_path / "settled.json")
+    candidate = dict(
+        cfg,
+        contact_solver={"cone": "elliptic", "impratio": 1.0},
+        wheel_ground_solreffriction=[0.005, 1.0],
+    )
+    m, _, _, _ = build_rider_model(candidate, phase, load_settled=False)
+    assert m.opt.cone == mujoco.mjtCone.mjCONE_ELLIPTIC
+    assert m.opt.impratio == 1
+    np.testing.assert_allclose(m.pair_solreffriction, [[0.005, 1], [0.005, 1]])
+    for name in ("geom_solref", "geom_solimp", "pair_solref", "pair_solimp", "pair_friction"):
+        np.testing.assert_array_equal(getattr(m, name), getattr(old[0], name))
+    with pytest.raises(ValueError, match="physical model"):
+        build_rider_model(candidate, phase)
+    settings = SimulationCfg()
+    copy_contact_options(m, settings)
+    assert settings.mujoco.cone == "elliptic"
+    assert settings.mujoco.impratio == m.opt.impratio
+    assert settings.mujoco.timestep == m.opt.timestep
+    fingerprint = model_fingerprint(m)
+    m.opt.impratio = 10
+    assert model_fingerprint(m) != fingerprint
+    copy_contact_options(m, settings)
+    assert settings.mujoco.impratio == 10
+
+
+@pytest.mark.parametrize(
+    "change, message",
+    [
+        ({"contact_solver": {"cone": "unknown"}}, "cone"),
+        ({"contact_solver": {"impratio": 0}}, "impratio"),
+        ({"contact_solver": {"impratio": float("nan")}}, "impratio"),
+        ({"contact_solver": {"unused": 1}}, "accepts only"),
+        ({"contact_solver": {"cone": "pyramidal"}}, "elliptic friction cone"),
+        ({"wheel_ground_solreffriction": [0.002, 1]}, "time >= 2"),
+        ({"wheel_ground_rolling_friction_m": 0}, "explicit rolling contact"),
+    ],
+)
+def test_invalid_wheel_friction_settings_are_rejected(whole_source, change, message):
+    cfg, phase, _ = whole_source
+    candidate = dict(
+        cfg,
+        wheel_ground_rolling_friction_m=0.00405,
+        contact_solver={"cone": "elliptic", "impratio": 1.0},
+        wheel_ground_solreffriction=[0.005, 1.0],
+    )
+    candidate.update(change)
+    with pytest.raises(ValueError, match=message):
+        build_rider_model(candidate, phase, load_settled=False)
+
+
+def test_accepted_original_rolling_reference_remains_compatible():
+    cfg = json.loads(
+        Path("configs/rl/bicycle_b_whole_body_direct_noassist_rolling_speed_sac.json").read_text()
+    )
+    m, _, _, _ = build_rider_model(cfg)
+    assert m.opt.cone == mujoco.mjtCone.mjCONE_PYRAMIDAL
+    assert m.opt.impratio == 1
+    np.testing.assert_array_equal(m.pair_solreffriction, 0)

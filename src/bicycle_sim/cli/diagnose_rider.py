@@ -81,6 +81,8 @@ class NativeProbe:
             self.cfg["hidden_dims"],
             raw_gaussian=self.cfg.get("ppo_raw_gaussian", False),
         )
+        self.policy.position_mean = self.cfg.get("sac_position_mean", False)
+        self.policy.minimum_log_std = self.cfg.get("sac_minimum_log_std", -5)
         saved = torch.load(run / checkpoint, map_location="cpu", weights_only=False)
         self.policy.load_state_dict(saved["policy"])
         self.policy.eval()

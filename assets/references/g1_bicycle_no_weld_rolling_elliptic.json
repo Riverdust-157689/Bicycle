@@ -1,0 +1,746 @@
+{
+  "backend": "mjlab/MuJoCo-Warp",
+  "passed": true,
+  "model_fingerprint": "e31f143348c9776a67ec3d70e0b9ade191d9b72b983cf131a98360387534f5dd",
+  "phase_reference_sha256": "2841e704ea70a69656f6e78e85e42cd7859d21fd9a0f50f49ad6ea4ca43eb174",
+  "config": {
+    "experiment": "B",
+    "seed": 42,
+    "num_envs": 128,
+    "episode_seconds": 20.0,
+    "initial_speed_mps": 2.0,
+    "initial_roll_rad": 0.02,
+    "control_decimation": 10,
+    "arm_offset_limit_rad": 0.5,
+    "arm_target_rate_rad_s": 4.0,
+    "steering_reference_limit_rad": 0.35,
+    "controller_roll_gain": 3.0,
+    "controller_roll_rate_gain": 0.7,
+    "crank_speed_rad_s": 3.7037037037,
+    "leg_velocity_feedforward": false,
+    "crank_servo_kv": 2.0,
+    "max_crank_torque_Nm": 8.0,
+    "fall_angle_rad": 0.65,
+    "nconmax": 192,
+    "njmax": 1536,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "learning_rate": 0.0003,
+    "ppo_rollouts": 64,
+    "ppo_raw_gaussian": true,
+    "sac_replay_transitions": 262144,
+    "sac_batch_size": 1024,
+    "sac_learning_starts_transitions": 8192,
+    "tire_collision_model": "ellipsoid",
+    "hand_control_enabled": true,
+    "grasp_reference_path": "assets/references/dex3_handlebar_grasp.json",
+    "hand_kp": 5.0,
+    "hand_kv": 0.15,
+    "hand_nominal_closure": 0.9,
+    "hand_closure_action_scale": 0.1,
+    "hand_closure_rate_per_s": 0.5,
+    "finger_force_scale_N": 50.0,
+    "finger_contact_reward_weight": 0.1,
+    "whole_body_control": true,
+    "saddle_raise_m": 0.01712795129573247,
+    "whole_body_reference_path": "assets/references/g1_bicycle_no_weld_rolling_elliptic.json",
+    "waist_offset_limit_rad": [
+      0.35,
+      0.25,
+      0.35
+    ],
+    "waist_target_rate_rad_s": 2.0,
+    "rider_fall_angle_rad": 1.0,
+    "rider_separation_limit_m": 0.4,
+    "pedaling_reward_weight": 0.1,
+    "crank_assist_full_until_transitions": 16777216,
+    "crank_assist_zero_after_transitions": 25165824,
+    "contact_force_scale_N": 350.0,
+    "initial_foot_clearance_m": 0.0002,
+    "pedal_reference_pitch_rad": 0.08,
+    "leg_control_mode": "direct_position",
+    "observe_pedal_joints": true,
+    "crank_assistance_override": 0.0,
+    "wheel_ground_rolling_friction_m": 0.00405,
+    "epa_horizon_capacity": 128,
+    "speed_objective": {
+      "target_mps": 2.0,
+      "reward_sigma_mps": 0.75,
+      "minimum_mps": 1.5,
+      "maximum_mps": 2.5,
+      "low_speed_penalty_weight": 1.0,
+      "success_fraction": 0.9,
+      "success_tail_seconds": 5.0
+    },
+    "contact_solver": {
+      "cone": "elliptic",
+      "impratio": 1.0
+    },
+    "wheel_ground_solreffriction": [
+      0.005,
+      1.0
+    ]
+  },
+  "diagnostics": {
+    "support_fraction": 1.0,
+    "both_hands_fraction": 1.0,
+    "max_penetration_m": 0.0007129645091481507,
+    "max_pelvis_tilt_rad": 0.018989969403057076,
+    "max_pelvis_shift_m": 0.0014326117067376594,
+    "max_pelvis_speed_mps": 0.0007578755059045377,
+    "max_pelvis_angular_speed_rad_s": 0.008883679847918944,
+    "max_penetration_by_group_m": {
+      "seat": 0.00046771764755249023,
+      "left_foot": 0.0004171050968579948,
+      "right_foot": 0.0007129645091481507,
+      "hands": 0.0006178487092256546
+    },
+    "max_leg_ik_position_error_m": 5.113337161244809e-14,
+    "max_leg_ik_angle_error_rad": 4.54897150319549e-13,
+    "leg_reference_fit": {
+      "max_position_error_m": 3.416350825329168e-10,
+      "max_angle_error_rad": 4.7968549836344805e-09,
+      "closure_error_rad": 2.322148362488008e-09
+    }
+  },
+  "source_run": "output/phase2/whole_body_rolling_elliptic_init_gpu",
+  "source_sha256": {
+    "src/bicycle_sim/__init__.py": "9982a3af03059a9e6da7a59398d27c9cb08d8c303cbb1cd41176749ce4243282",
+    "src/bicycle_sim/cli/__init__.py": "d5fdac1f79abd5d126703cbea986e2fe65ac5bf43ad38e518fd7cebec212e592",
+    "src/bicycle_sim/cli/analyze_rider_feet.py": "b0ddae9e306ab532d79fdb8eb196a99cf3f255cd15aa8084d875a7b0a84d1bc7",
+    "src/bicycle_sim/cli/analyze_rider_probe.py": "9ad28e5d9aa3a98ad1d153fc3d7b53d6d39b3510118bd8c1fb8dec107ee0eaeb",
+    "src/bicycle_sim/cli/audit_balance.py": "0eab0732871727ec6100d96514c2ad1704a4f5ba9304527ed02a924835c85bb7",
+    "src/bicycle_sim/cli/audit_coasting.py": "18f911f8472529b162719e35594d8b8fa35d1df437865f854735482b9e1a098f",
+    "src/bicycle_sim/cli/audit_coasting_gap.py": "3481adec774876a5a3bd75e2592b6a29b281eaeff5ff7e145139983961a0051d",
+    "src/bicycle_sim/cli/audit_controller_limits.py": "6a0ce99baa5169945c7c2dda0ea754f6d96224d4c4e66f7e1bcb7f61ef202914",
+    "src/bicycle_sim/cli/audit_freewheel.py": "aff888e3bb476d1af2cb16a9d156c597cd9b30e38bd4b294440acb540826d39a",
+    "src/bicycle_sim/cli/audit_physics.py": "c0a22217622b261f198670add1fae1b19ba058e229f12f38bc89983f147dd572",
+    "src/bicycle_sim/cli/audit_rider_backend.py": "5107eda4b53daf6a75b54f1084f97f3e37501b434b9dfaca9ec331ab17e96731",
+    "src/bicycle_sim/cli/audit_rider_following.py": "eb34e552f9c9cb621f902d6dfe07e9f8bee20e301869743ef5877a98b5a777a9",
+    "src/bicycle_sim/cli/audit_saddle_contact.py": "a340a664f6408cc4a84577c7fc5b04ea2063b0bac1c4643ab886d4479ffb94a0",
+    "src/bicycle_sim/cli/benchmark_tires.py": "59bdbf053547e4cb4deac564de96a374cf49f5f91d4a7f5d7032f4a048f3008c",
+    "src/bicycle_sim/cli/check_front_clearance.py": "b829f2bea1a3803d24cc07a3b9468dbb29983e22c5e4c18b6e82c87a3fcd594c",
+    "src/bicycle_sim/cli/check_rider_steering.py": "ff14a495c6637b5d01ad86e93d0bcb22dce0ef47b18e7c549096be7e831700c4",
+    "src/bicycle_sim/cli/compare_rider_controls.py": "3bd7ddb81e50fea4337a69a22bafb3885ffec8a4c152c6fe664599e30d16553b",
+    "src/bicycle_sim/cli/diagnose_rider.py": "2d2ab94d96f1e9cd764ec80dcd1c6893d831488ce20a7b4a7424bd7a456928bd",
+    "src/bicycle_sim/cli/evaluate_bicycle.py": "7c5380b74ba527c2e0cf596ef42b9d1fa5de2e7f3f26280434d236d9884fbb70",
+    "src/bicycle_sim/cli/generate_bicycle.py": "d3f8891aabf7bfd6dbf1b77dabc56b1aa38bbab2c9dc0fad2cfbe8ef21a35344",
+    "src/bicycle_sim/cli/inspect_platform.py": "490cd34f5ab35765f1121af4979847424a5738a7e3d72a3c6b604cb04b7b5604",
+    "src/bicycle_sim/cli/play_bicycle.py": "d6913015a60488941abd530c13daebc27975d08c91527a96f163ad1bb7d10c90",
+    "src/bicycle_sim/cli/probe_hand_grasp.py": "31c7bcd90c40182ab0b633f60bb772160f012c8b516271837bbad1f243a97d54",
+    "src/bicycle_sim/cli/probe_rider_gpu.py": "ce0fdfdef664c4b44f83796fa2f6f1950e8474f6909d39bfbcbc7ab0d7f0bd46",
+    "src/bicycle_sim/cli/render_rider_probe.py": "261ec12796f2f9bfe122c5e6e7640fac18f5dd7d847b8921d425668da10e8b27",
+    "src/bicycle_sim/cli/render_three_views.py": "7470f0d5a446f7deda5c6bed64c4054c77d2ba3e84f3f0bc88cec2071fa80cc8",
+    "src/bicycle_sim/cli/settle_whole_body.py": "ab3abc07ee9488b2b8d0865b1516a6bb42122fd500679c747c93746785877873",
+    "src/bicycle_sim/cli/train_bicycle.py": "6df7aad3a5f2f8b41128f7ad996e948ffe231794ea218a90f4fd843925213d19",
+    "src/bicycle_sim/cli/train_rider.py": "a2781e0f871337a4c69c32131240199a77dd99f025b50b9e8bdc149ea0a80e2d",
+    "src/bicycle_sim/control/__init__.py": "ebc011b4614a7ea765177b84b89b69a03649a8197036be37af557dce664767ef",
+    "src/bicycle_sim/control/hand_contact.py": "c8223f7f8179580ce847eb0f9717d0c101e8d8db2bdbf9862a01f9474688401b",
+    "src/bicycle_sim/control/hand_synergy.py": "9c634c48dd98f421ace8f47018f11b8f8150de810ac2919ba64fc5172d8e553c",
+    "src/bicycle_sim/control/rider_fit.py": "1842852728674148511d156e5bbb9317d1698ea68286a534c87cbd7042b1ba56",
+    "src/bicycle_sim/control/seated_leg_reference.py": "7344852b09d6c3aa2c47bd7b6d09faa25cd1dbd10a7e94f45bd490e2701accaf",
+    "src/bicycle_sim/models/__init__.py": "99b8772dc004fc1291f2ea913b6f8436c8f269366f762ee582c3cc581a1a3a5c",
+    "src/bicycle_sim/models/bicycle.py": "c4136171a6543b71bd58e6c9a4296ed622b07778bb7643de663876967cb92311",
+    "src/bicycle_sim/models/contact_solver.py": "167ebf601cd08e5987906398774cd42990b8e18a26e510c148f2fdace47f42c7",
+    "src/bicycle_sim/models/tire.py": "e0ba1446f944f749f758f523cdf816f460cb4f476baa6ed82a06ea5656114d37",
+    "src/bicycle_sim/rl/__init__.py": "629aa6d0aa60d2740253b2b1c4c5b3017afd69620ca52070a9966e492ce9d5c6",
+    "src/bicycle_sim/rl/bicycle_env.py": "d5f5221bbd3fd4ae9c45605907facbe91bbd59ac53dc0e5ddd6a56c137e00ac4",
+    "src/bicycle_sim/rl/cuda_context.py": "c08a6d73c671be43e3c985919f555dbf89ae0535647a040c7ff8ed5e8bc13a2b",
+    "src/bicycle_sim/rl/physics_diagnostics.py": "dcdb4db71ba9d7843ffb4ed68c027285ecbda3a9b1a9d73cf49741f24865241e",
+    "src/bicycle_sim/rl/rider_gpu_env.py": "b1919934f1dcf6743360f74dc147af0755986fd645051a9ab07d1b91332d759a",
+    "src/bicycle_sim/rl/rider_model.py": "20c16dd44ba28840d61d93684d5c4e33afed592a7edaa507469e031ec12f757f",
+    "src/bicycle_sim/rl/rider_recording.py": "fd758aea81d5f7308942e92d28df2868b734bb397d9358c8c90f59b96458c704",
+    "src/bicycle_sim/rl/riding_speed.py": "19a58bf360d2b65eec68bfb0b1f9b74bf79bde43c2234bdf97e7ce72da5d717e",
+    "src/bicycle_sim/rl/skrl_agents.py": "e1fe67c901673c7627909459326670228c70e0b4cd5c21551daf7ef34aa247c7",
+    "src/bicycle_sim/rl/vector_env.py": "ec89dfa7038bb366c1c5e049e1622eed0fba019b90ca59fa31e512248b4bfcba",
+    "src/bicycle_sim/rl/warp_capacity.py": "a0eb4f9c181cb9cf0b27bebceb01e20494dccc53feb4d8f8395fc3174a46ddff",
+    "src/bicycle_sim/rl/whole_body.py": "996f76ce33890eb3f2676cafb4c717c4d4798dbb02a982ea04cc28681a9928ca",
+    "configs/rl/bicycle_b_whole_body_direct_noassist_rolling_speed_elliptic_sac.json": "26957ff5dd05fece48cd27f435079528b7e039a2ee9fb7238cb5a6d276f67a16",
+    "output/phase1/rider_kinematic_reference.npz": "2841e704ea70a69656f6e78e85e42cd7859d21fd9a0f50f49ad6ea4ca43eb174",
+    "assets/references/dex3_handlebar_grasp.json": "0a2cdf3831aab8d40cafdba12bba121f27552efff2cca96ae8c80c11a5855cca",
+    "assets/scenes/rider_fit_diagnostic.xml": "328aac5a53d0542f2ac8513d6c03f8adcc0003ce31bf1d86c7266bb4edd838e1",
+    "uv.lock": "f652a84b549c9600eb892731c4e71d2d217c4fe03814aa00e9c536d0311f66e4"
+  },
+  "initialization_only_assistance": [
+    "fixed bicycle frame",
+    "temporary crank position hold"
+  ],
+  "initialization_leg_controller": "IK of actual pelvis and pedal poses, preparation only",
+  "initial_leg_ik": {
+    "max_position_error_m": 5.125396027766235e-16,
+    "max_angle_error_rad": 5.722134301463051e-16
+  },
+  "joint_qpos": {
+    "bike_root": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rear_wheel_spin": [
+      0.00030018677352927625
+    ],
+    "steer": [
+      0.0027711347211152315
+    ],
+    "front_wheel_spin": [
+      -1.1227931651092149e-07
+    ],
+    "crank_spin": [
+      0.1907503753900528
+    ],
+    "left_pedal_spin": [
+      -0.11056099832057953
+    ],
+    "right_pedal_spin": [
+      -0.10091107338666916
+    ],
+    "floating_base_joint": [
+      0.2406724989414215,
+      -0.0007992687751539052,
+      0.9386556148529053,
+      0.9999539256095886,
+      0.002522393362596631,
+      0.009156397543847561,
+      0.0014236214337870479
+    ],
+    "left_hip_pitch_joint": [
+      -1.1040852069854736
+    ],
+    "left_hip_roll_joint": [
+      0.006500549614429474
+    ],
+    "left_hip_yaw_joint": [
+      -0.04294685646891594
+    ],
+    "left_knee_joint": [
+      1.2829185724258423
+    ],
+    "left_ankle_pitch_joint": [
+      -0.11822102963924408
+    ],
+    "left_ankle_roll_joint": [
+      -0.047284774482250214
+    ],
+    "right_hip_pitch_joint": [
+      -0.8720598220825195
+    ],
+    "right_hip_roll_joint": [
+      -0.026521150022745132
+    ],
+    "right_hip_yaw_joint": [
+      0.04829813167452812
+    ],
+    "right_knee_joint": [
+      1.7546589374542236
+    ],
+    "right_ankle_pitch_joint": [
+      -0.8106613755226135
+    ],
+    "right_ankle_roll_joint": [
+      0.0499427504837513
+    ],
+    "waist_yaw_joint": [
+      -0.0006865557515993714
+    ],
+    "waist_roll_joint": [
+      -0.002812159713357687
+    ],
+    "waist_pitch_joint": [
+      0.44347602128982544
+    ],
+    "left_shoulder_pitch_joint": [
+      -0.5937898755073547
+    ],
+    "left_shoulder_roll_joint": [
+      0.6719450354576111
+    ],
+    "left_shoulder_yaw_joint": [
+      -0.15135206282138824
+    ],
+    "left_elbow_joint": [
+      0.03891901299357414
+    ],
+    "left_wrist_roll_joint": [
+      0.9142266511917114
+    ],
+    "left_wrist_pitch_joint": [
+      0.2526454031467438
+    ],
+    "left_wrist_yaw_joint": [
+      0.018511956557631493
+    ],
+    "left_hand_thumb_0_joint": [
+      0.0007036778843030334
+    ],
+    "left_hand_thumb_1_joint": [
+      0.6081691980361938
+    ],
+    "left_hand_thumb_2_joint": [
+      1.0734472274780273
+    ],
+    "left_hand_middle_0_joint": [
+      -1.2454801797866821
+    ],
+    "left_hand_middle_1_joint": [
+      -1.4341310262680054
+    ],
+    "left_hand_index_0_joint": [
+      -1.2435764074325562
+    ],
+    "left_hand_index_1_joint": [
+      -1.4341317415237427
+    ],
+    "right_shoulder_pitch_joint": [
+      -0.5950339436531067
+    ],
+    "right_shoulder_roll_joint": [
+      -0.673980176448822
+    ],
+    "right_shoulder_yaw_joint": [
+      0.15071353316307068
+    ],
+    "right_elbow_joint": [
+      0.03743837773799896
+    ],
+    "right_wrist_roll_joint": [
+      -0.9156901836395264
+    ],
+    "right_wrist_pitch_joint": [
+      0.25244224071502686
+    ],
+    "right_wrist_yaw_joint": [
+      -0.019147586077451706
+    ],
+    "right_hand_thumb_0_joint": [
+      -0.0005605071200989187
+    ],
+    "right_hand_thumb_1_joint": [
+      -0.6051521897315979
+    ],
+    "right_hand_thumb_2_joint": [
+      -1.0734469890594482
+    ],
+    "right_hand_middle_0_joint": [
+      1.2486931085586548
+    ],
+    "right_hand_middle_1_joint": [
+      1.4341310262680054
+    ],
+    "right_hand_index_0_joint": [
+      1.2488754987716675
+    ],
+    "right_hand_index_1_joint": [
+      1.4341319799423218
+    ]
+  },
+  "control_targets": {
+    "freewheel": 0.0,
+    "left_hip_pitch_joint": -1.1061638593673706,
+    "left_hip_roll_joint": 0.006493060849606991,
+    "left_hip_yaw_joint": -0.04207570105791092,
+    "left_knee_joint": 1.283223032951355,
+    "left_ankle_pitch_joint": -0.11554326862096786,
+    "left_ankle_roll_joint": -0.04726189747452736,
+    "right_hip_pitch_joint": -0.8828717470169067,
+    "right_hip_roll_joint": -0.0267633143812418,
+    "right_hip_yaw_joint": 0.047861915081739426,
+    "right_knee_joint": 1.7520337104797363,
+    "right_ankle_pitch_joint": -0.8079949021339417,
+    "right_ankle_roll_joint": 0.04993044212460518,
+    "waist_yaw_joint": 0.0,
+    "waist_roll_joint": 0.0,
+    "waist_pitch_joint": 0.44999998807907104,
+    "left_shoulder_pitch_joint": -0.5873308777809143,
+    "left_shoulder_roll_joint": 0.6718066930770874,
+    "left_shoulder_yaw_joint": -0.15721657872200012,
+    "left_elbow_joint": 0.046099722385406494,
+    "left_wrist_roll_joint": 0.9133636355400085,
+    "left_wrist_pitch_joint": 0.252005010843277,
+    "left_wrist_yaw_joint": 0.014474915340542793,
+    "left_hand_thumb_0_joint": 0.0,
+    "left_hand_thumb_1_joint": 0.8999999761581421,
+    "left_hand_thumb_2_joint": 1.0800000429153442,
+    "left_hand_middle_0_joint": -1.350000023841858,
+    "left_hand_middle_1_joint": -1.440000057220459,
+    "left_hand_index_0_joint": -1.350000023841858,
+    "left_hand_index_1_joint": -1.440000057220459,
+    "right_shoulder_pitch_joint": -0.5873242616653442,
+    "right_shoulder_roll_joint": -0.6718380451202393,
+    "right_shoulder_yaw_joint": 0.15719933807849884,
+    "right_elbow_joint": 0.0461261160671711,
+    "right_wrist_roll_joint": -0.9133292436599731,
+    "right_wrist_pitch_joint": 0.25196945667266846,
+    "right_wrist_yaw_joint": -0.014495322480797768,
+    "right_hand_thumb_0_joint": 0.0,
+    "right_hand_thumb_1_joint": -0.8999999761581421,
+    "right_hand_thumb_2_joint": -1.0800000429153442,
+    "right_hand_index_0_joint": 1.350000023841858,
+    "right_hand_index_1_joint": 1.440000057220459,
+    "right_hand_middle_0_joint": 1.350000023841858,
+    "right_hand_middle_1_joint": 1.440000057220459,
+    "crank_drive": 0.0
+  },
+  "leg_reference": [
+    [
+      -1.1697292580549552,
+      0.0041336124953143625,
+      -0.044398888375965576,
+      1.3717860000945226,
+      -0.14054048140374348,
+      -0.04930669454000517,
+      -0.8377644059561167,
+      -0.02789007621471297,
+      0.0447393103625348,
+      1.6655465300851313,
+      -0.7666428738424041,
+      0.04778811280154512
+    ],
+    [
+      -1.0818384380244181,
+      0.007328082056571974,
+      -0.0411967434270237,
+      1.2515484923697178,
+      -0.10824857647730694,
+      -0.0465514262459812,
+      -0.9013100479385172,
+      -0.02624374026607623,
+      0.04912221534644548,
+      1.7828263920015661,
+      -0.8203930362680285,
+      0.05076579055059947
+    ],
+    [
+      -0.9924216436719133,
+      0.010196252455617805,
+      -0.03817981496709463,
+      1.1458173759219055,
+      -0.09197422549240117,
+      -0.04421836288851367,
+      -0.9778943537459017,
+      -0.023499341342586272,
+      0.05391350001987262,
+      1.8845821971700691,
+      -0.8455484386216465,
+      0.05389024186187752
+    ],
+    [
+      -0.9078514974391096,
+      0.012617911191905595,
+      -0.035493266426972356,
+      1.062901885355134,
+      -0.09365519558391418,
+      -0.0423632629425916,
+      -1.0654961555099174,
+      -0.019484448593243314,
+      0.0586425981361956,
+      1.9633708381561854,
+      -0.8366683447895855,
+      0.056878003799070216
+    ],
+    [
+      -0.8341752240480947,
+      0.014545865018767591,
+      -0.03327772965500046,
+      1.011111131693646,
+      -0.11555664701098409,
+      -0.04100648966437379,
+      -1.1586284189241172,
+      -0.014380075837670083,
+      0.06266753934427155,
+      2.0121099667787785,
+      -0.7921504458843412,
+      0.059384089319137294
+    ],
+    [
+      -0.7762767027964578,
+      0.0159947657526504,
+      -0.03165555839669348,
+      0.9967812391775164,
+      -0.15913504428213382,
+      -0.04015205005925701,
+      -1.247573182400137,
+      -0.008896158643179965,
+      0.06537800060583489,
+      2.02561483975594,
+      -0.7165480296704224,
+      0.061071619503094095
+    ],
+    [
+      -0.7368354482306005,
+      0.017032913137505015,
+      -0.030709772765200125,
+      1.0218577101172073,
+      -0.22366058498660527,
+      -0.039800620792522605,
+      -1.320172540139442,
+      -0.00413254798227715,
+      0.0664747085987451,
+      2.002311718780739,
+      -0.6204910461101064,
+      0.06169556522583483
+    ],
+    [
+      -0.7160028045201541,
+      0.01775925788716767,
+      -0.030475017014186173,
+      1.0829895667720435,
+      -0.30563440361591754,
+      -0.039956140436019985,
+      -1.3660080610106247,
+      -0.001094792035370216,
+      0.06606449764433402,
+      1.9448613040478702,
+      -0.5171047293935915,
+      0.06116565321126947
+    ],
+    [
+      -0.7122256316044207,
+      0.018265384180490448,
+      -0.030952647643869294,
+      1.1730413561735118,
+      -0.3994765149048703,
+      -0.040626795588775626,
+      -1.3799297390959788,
+      -0.00024679264814569084,
+      0.06448111260117409,
+      1.8591374185295781,
+      -0.41743349936072355,
+      0.059571766494138347
+    ],
+    [
+      -0.7235268452162537,
+      0.018600433625202056,
+      -0.03213603078295196,
+      1.2835573703743062,
+      -0.49870942177238375,
+      -0.04182202261097828,
+      -1.3624831472287784,
+      -0.0014416426551880212,
+      0.06205712756912307,
+      1.7524451963635086,
+      -0.3282285138126585,
+      0.05716094692668931
+    ],
+    [
+      -0.7484030136396828,
+      0.01874936529849077,
+      -0.03402485375191275,
+      1.4064099031026271,
+      -0.5967086488500322,
+      -0.04354594646182706,
+      -1.3180358290243652,
+      -0.00415409712576406,
+      0.05903732013609318,
+      1.6321766645296292,
+      -0.2524898446945188,
+      0.05426618230451061
+    ],
+    [
+      -0.786143467302431,
+      0.018620487762143298,
+      -0.03661941684228088,
+      1.5342603088901243,
+      -0.6868441544554842,
+      -0.04578587175388707,
+      -1.2526724206590563,
+      -0.007756743802727605,
+      0.05560310357399313,
+      1.5053174887037177,
+      -0.19109199890317605,
+      0.05121935203638751
+    ],
+    [
+      -0.836738479330483,
+      0.01803844765971342,
+      -0.03989362187419432,
+      1.6603068972377553,
+      -0.7623189442658009,
+      -0.048494084959081495,
+      -1.1729085034060456,
+      -0.011694804882156025,
+      0.05191607741262782,
+      1.37858793440747,
+      -0.1442189891982958,
+      0.04828917597196804
+    ],
+    [
+      -0.9004757139019316,
+      0.01675200556375896,
+      -0.04374596706206581,
+      1.7778028528534924,
+      -0.8160891917371844,
+      -0.05156332113092481,
+      -1.0852141179801305,
+      -0.015550633771585333,
+      0.048143728103383146,
+      1.258880962306984,
+      -0.11228137604924515,
+      0.045659389103754416
+    ],
+    [
+      -0.977140900753705,
+      0.014484911501042936,
+      -0.04793429844010913,
+      1.879664495910638,
+      -0.8412715786154488,
+      -0.05480196196927051,
+      -0.9959815236363952,
+      -0.019042586054227553,
+      0.04447014387715402,
+      1.1537064879825853,
+      -0.09639213421794521,
+      0.04343697840832557
+    ],
+    [
+      -1.064689492848294,
+      0.011068690342101159,
+      -0.052026214042019577,
+      1.9584656124494209,
+      -0.8324698626528406,
+      -0.05792411749756743,
+      -0.9115488667464551,
+      -0.02200190708881756,
+      0.04109785047221421,
+      1.0712895571908587,
+      -0.0984393826032368,
+      0.04167347027605113
+    ],
+    [
+      -1.1576255279042025,
+      0.0066555215447926105,
+      -0.055438094185687944,
+      2.007150204990182,
+      -0.7881191944779974,
+      -0.0605748664258218,
+      -0.837910250083004,
+      -0.024353407113575202,
+      0.038237232810036104,
+      1.0198169651801752,
+      -0.120620949985971,
+      0.04038741487020211
+    ],
+    [
+      -1.2462572948523511,
+      0.0018778592703302367,
+      -0.057625244045116,
+      2.020563372464668,
+      -0.7127730998572289,
+      -0.062397798462695414,
+      -0.7798997157701293,
+      -0.026105601976287727,
+      0.03607714272955122,
+      1.0055106212166556,
+      -0.16433172962260284,
+      0.03958280221971003
+    ],
+    [
+      -1.3184901845735635,
+      -0.0022790279834149006,
+      -0.058335208428572344,
+      1.9971510008408748,
+      -0.6170083846918442,
+      -0.06312276125318052,
+      -0.7401858629953227,
+      -0.027337469730828647,
+      0.03474619641151409,
+      1.0302861036962836,
+      -0.22882560699920365,
+      0.03926155194796594
+    ],
+    [
+      -1.3639743381640557,
+      -0.004917625293584684,
+      -0.057687619878852486,
+      1.9395731134864702,
+      -0.5138701797124051,
+      -0.0626389811630328,
+      -0.7189608213021457,
+      -0.028165762284434556,
+      0.03429530283109211,
+      1.0908743429266399,
+      -0.31064666145832953,
+      0.039429429179543715
+    ],
+    [
+      -1.3775973161210877,
+      -0.005633852484183331,
+      -0.05600715848193917,
+      1.8536865388574846,
+      -0.41434212486684324,
+      -0.06102934965246192,
+      -0.7147367785784504,
+      -0.028698003256553632,
+      0.03471879907590051,
+      1.180275438170091,
+      -0.4042859412973044,
+      0.04009626178840655
+    ],
+    [
+      -1.359905425750215,
+      -0.004577204942238935,
+      -0.0536178382749697,
+      1.7467750202846908,
+      -0.3251535976690904,
+      -0.05854831457644805,
+      -0.725592742595612,
+      -0.028992676021702152,
+      0.03599286142847265,
+      1.2901496111035202,
+      -0.5033258623763169,
+      0.04127235103350198
+    ],
+    [
+      -1.3152476819708527,
+      -0.0022338151779943776,
+      -0.0507659519781378,
+      1.6262133032002817,
+      -0.24931084655432942,
+      -0.05554505467011641,
+      -0.7500604924582098,
+      -0.029036326860144013,
+      0.03810004291817159,
+      1.41243839998891,
+      -0.6011755902953582,
+      0.042961635878190005
+    ],
+    [
+      -1.2496882680225125,
+      0.0008309094122068443,
+      -0.04763913394672256,
+      1.4989770197558678,
+      -0.1877054065900429,
+      -0.052369680727650296,
+      -0.7874494009351545,
+      -0.02873141628372472,
+      0.04102756606199159,
+      1.5398346177036495,
+      -0.6912156637053142,
+      0.04515016777448349
+    ],
+    [
+      -1.1697292580549552,
+      0.0041336124953143625,
+      -0.044398888375965576,
+      1.3717860000945226,
+      -0.14054048140374348,
+      -0.04930669454000517,
+      -0.8377644059561167,
+      -0.02789007621471297,
+      0.0447393103625348,
+      1.6655465300851313,
+      -0.7666428738424041,
+      0.04778811280154512
+    ]
+  ],
+  "leg_reference_fit": {
+    "max_position_error_m": 3.416350825329168e-10,
+    "max_angle_error_rad": 4.7968549836344805e-09,
+    "closure_error_rad": 2.322148362488008e-09
+  }
+}

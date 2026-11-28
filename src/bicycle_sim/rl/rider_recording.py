@@ -8,7 +8,11 @@ import numpy as np
 
 def episode_is_successful(episode):
     """New speed objectives require qualified motion; old recordings keep survival semantics."""
-    return episode["survived_horizon"] and episode.get("speed_qualified_success", True)
+    return (
+        episode["survived_horizon"]
+        and episode.get("speed_qualified_success", True)
+        and episode.get("d_free_riding_success", True)
+    )
 
 
 def extract_cohort_episode(data, env_id):

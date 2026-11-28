@@ -1,0 +1,7 @@
+{
+  "roll_gain": 3.0,
+  "roll_rate_gain": 0.7,
+  "table_points": 41,
+  "orientation_scale_m": 0.0,
+  "lower_execution_steps": 16
+}

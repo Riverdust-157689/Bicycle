@@ -11,6 +11,8 @@ from pathlib import Path
 
 import numpy as np
 
+from bicycle_sim.models.transmission import freewheel_rear_torque
+
 
 def summarize_episodes(episodes):
     durations = [r["duration_s"] for r in episodes]
@@ -34,6 +36,10 @@ def summarize_episodes(episodes):
         report["speed_qualified_20s_rate"] = sum(
             r["speed_qualified_success"] for r in episodes
         ) / len(episodes)
+    if episodes and all("d_free_riding_success" in r for r in episodes):
+        report["d_free_riding_20s_rate"] = sum(r["d_free_riding_success"] for r in episodes) / len(
+            episodes
+        )
     return report
 
 
@@ -58,7 +64,9 @@ def main():
     parser.add_argument("--num-envs", type=int, default=32)
     parser.add_argument("--steps", type=int, default=1100)
     parser.add_argument("--seed", type=int, default=20000)
-    parser.add_argument("--controller", choices=("feedback", "zero", "policy"), default="feedback")
+    parser.add_argument(
+        "--controller", choices=("feedback", "zero", "hold", "policy"), default="feedback"
+    )
     parser.add_argument(
         "--checkpoint", type=Path, help="Policy checkpoint, default source-run/final.pt"
     )
@@ -86,6 +94,11 @@ def main():
         help="Save a short replay without applying the 20-second survival gate",
     )
     parser.add_argument("--output", type=Path, default=Path("output/phase2/b_gpu_controller_probe"))
+    parser.add_argument(
+        "--curriculum-fixed-transitions",
+        type=int,
+        help="D diagnostic curriculum clock; default is fully unassisted",
+    )
     args = parser.parse_args()
     import torch
 
@@ -101,6 +114,7 @@ def main():
         parser.error("Use a new output directory")
     from bicycle_sim.cli.diagnose_rider import arm_references
     from bicycle_sim.rl.cuda_context import shared_cuda_stream
+    from bicycle_sim.rl.pedaling_load import wheel_load_record
     from bicycle_sim.rl.rider_gpu_env import RiderGpuEnv
     from bicycle_sim.rl.whole_body import normalized_joint_targets
 
@@ -136,6 +150,17 @@ def main():
             parser.error("The trained whole-body initialization reference has changed")
     elif args.crank_assistance is not None:
         parser.error("--crank-assistance requires a whole-body configuration")
+    if cfg.get("experiment") == "D":
+        from bicycle_sim.rl.d_curriculum import final_curriculum_transition, validate_d_config
+
+        cfg["d_curriculum_fixed_transitions"] = (
+            (0 if cfg.get("d_stationary_trainer") is not None else final_curriculum_transition(cfg))
+            if args.curriculum_fixed_transitions is None
+            else args.curriculum_fixed_transitions
+        )
+        validate_d_config(cfg)
+    elif args.curriculum_fixed_transitions is not None:
+        parser.error("Curriculum clock requires experiment D")
     if args.tire_collision is not None:
         cfg["tire_collision_model"] = args.tire_collision
     if args.epa_horizon is not None:
@@ -160,7 +185,7 @@ def main():
                     if args.controller == "policy"
                     else "roll_PD_to_arm_IK"
                     if args.controller == "feedback"
-                    else "zero"
+                    else args.controller
                 ),
                 "checkpoint": str(checkpoint) if checkpoint else None,
                 "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest()
@@ -207,6 +232,8 @@ def main():
                 cfg["hidden_dims"],
                 raw_gaussian=cfg.get("ppo_raw_gaussian", False),
             ).to(args.device)
+            policy.position_mean = cfg.get("sac_position_mean", False)
+            policy.minimum_log_std = cfg.get("sac_minimum_log_std", -5)
             policy.load_state_dict(
                 torch.load(checkpoint, map_location=args.device, weights_only=False)["policy"]
             )
@@ -233,11 +260,34 @@ def main():
             normalized_action=None,
         ):
             j = args.record_env
+            contact_state = None
+            if env.contact_geometry is not None:
+                contact_state = env.contact_geometry.measure(
+                    env.sim.data, env.leg_target, env.q[:, env.maps["leg_q"]], env.leg_limits
+                )
             R, velocity, omega = env.state()
             torque = float(env.sim.data.actuator_force[j, env.crank_act])
             crank_speed = float(env.v[j, env.spins[0]])
             frames.append(
                 {
+                    **(
+                        {
+                            "d_hand_region_score": contact_state["hand_region"][j]
+                            .cpu()
+                            .numpy()
+                            .copy(),
+                            "d_foot_pose_quality": contact_state["foot_pose"][j]
+                            .cpu()
+                            .numpy()
+                            .copy(),
+                            "d_grasp_pose_quality": contact_state["hand_pose"][j]
+                            .cpu()
+                            .numpy()
+                            .copy(),
+                        }
+                        if contact_state is not None
+                        else {}
+                    ),
                     "qpos": env.q[j].cpu().numpy().copy(),
                     "qvel": env.v[j].cpu().numpy().copy(),
                     "time_s": float(env.length[j]) * env.dt,
@@ -293,8 +343,23 @@ def main():
                     "front_speed_rad_s": float(env.v[j, env.spins[2]]),
                     "motor_torque_Nm": torque,
                     "motor_power_W": torque * crank_speed,
-                    "freewheel_rear_torque_Nm": -float(
-                        env.sim.data.actuator_force[j, env.model.actuator("freewheel").id]
+                    "freewheel_rear_torque_Nm": float(
+                        freewheel_rear_torque(env.model, env.sim.data)[j]
+                    ),
+                    **(
+                        {
+                            "d_roll_support_torque_world_Nm": env.sim.data.xfrc_applied[
+                                j, env.frame, 3:
+                            ]
+                            .cpu()
+                            .numpy()
+                            .copy(),
+                            "d_net_crank_turns": float(
+                                (env.q[j, env.crank_q] - env.d_start_phase[j]) / (2 * np.pi)
+                            ),
+                        }
+                        if env.d_curriculum is not None
+                        else {}
                     ),
                     "terminated": terminated,
                     "truncated": truncated,
@@ -326,6 +391,10 @@ def main():
                             .numpy()
                             .copy(),
                             "waist_offset_rad": env.waist_offset[j].cpu().numpy().copy(),
+                            **{
+                                k: v[j].cpu().numpy().copy()
+                                for k, v in wheel_load_record(env).items()
+                            },
                             "crank_assistance": float(env.assistance[j]),
                             "foot_to_crank_torque_Nm": float(env.pedal_torque[j]),
                             "leg_executed_target_rad": env.sim.data.ctrl[j, env.maps["leg_act"]]
@@ -367,9 +436,26 @@ def main():
             }
             if env.whole_body:
                 values.update(
+                    **wheel_load_record(env),
                     support_normal_force_N=env.support_forces,
                     foot_to_crank_torque_Nm=env.pedal_torque,
                     crank_assistance=env.assistance,
+                )
+            if env.d_curriculum is not None:
+                values.update(
+                    d_roll_support_torque_world_Nm=env.sim.data.xfrc_applied[:, env.frame, 3:],
+                    d_net_crank_turns=(env.q[:, env.crank_q] - env.d_start_phase) / (2 * np.pi),
+                )
+            if env.contact_geometry is not None:
+                state = env.contact_geometry.measure(
+                    env.sim.data, env.leg_target, env.q[:, env.maps["leg_q"]], env.leg_limits
+                )
+                values.update(
+                    d_hand_region_score=state["hand_region"],
+                    d_foot_pose_quality=state["foot_pose"],
+                    d_grasp_pose_quality=state["hand_pose"],
+                    finger_normal_force_N=env.finger_forces,
+                    leg_executed_target_rad=env.sim.data.ctrl[:, env.maps["leg_act"]],
                 )
             cohort_frames.append({k: v.detach().cpu().numpy().copy() for k, v in values.items()})
 
@@ -407,6 +493,13 @@ def main():
                     (action, torch.zeros((env.num_envs, env.num_actions - 14), device=args.device)),
                     -1,
                 )
+            if args.controller == "hold" and env.whole_body and env.direct_legs:
+                from bicycle_sim.rl.whole_body import LEG
+
+                if env.leg_control_mode == "direct_position":
+                    action[:, LEG] = normalized_joint_targets(
+                        env.ctrl0[env.maps["leg_act"]], env.leg_limits
+                    )
             from bicycle_sim.rl.physics_diagnostics import RiderPhysicsError
 
             try:
@@ -478,6 +571,16 @@ def main():
                                 )
                             }
                             if env.speed_objective is not None
+                            else {}
+                        ),
+                        **(
+                            {
+                                "d_free_riding_success": bool(info["d_free_riding_success"][j]),
+                                "d_net_crank_turns": float(info["d_net_crank_turns"][j]),
+                                "d_max_support_scale": float(env.d_max_support[j]),
+                                "d_max_auxiliary_scale": float(env.d_max_auxiliary[j]),
+                            }
+                            if env.d_curriculum is not None
                             else {}
                         ),
                         **(
