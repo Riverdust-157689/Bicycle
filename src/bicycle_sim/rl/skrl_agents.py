@@ -121,6 +121,10 @@ def make_agent(algorithm, env, cfg, output, *, smoke=False, evaluation=False):
             random_timesteps=1 if smoke else warmup,
             learning_starts=1 if smoke else warmup,
         )
+        if "discount_factor" in cfg:
+            if not 0 < cfg["discount_factor"] < 1:
+                raise ValueError("discount_factor must be between zero and one")
+            settings["discount_factor"] = cfg["discount_factor"]
         rows = 128 if smoke else max(1, math.ceil(cfg["sac_replay_transitions"] / env.num_envs))
         memory = RandomMemory(memory_size=rows, num_envs=env.num_envs, device=env.device)
         models = {"policy": SquashedPolicy(*common)}

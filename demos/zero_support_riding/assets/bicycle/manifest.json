@@ -1,0 +1,9 @@
+{
+  "config_sha256": "45cc49e88e550e322a65f5e78b73d8326396d7416ce9374e909f694f46793dcd",
+  "status": "generated_prototype_requires_physical_validation",
+  "notes": [
+    "Fixed scene is a diagnostic rig, not successful riding.",
+    "Tire contact profile is configured in geometry.tire_profile; inertias held fixed during geometry adoption.",
+    "Transmission: one_way_viscous_freewheel."
+  ]
+}

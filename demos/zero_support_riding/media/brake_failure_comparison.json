@@ -1,0 +1,78 @@
+{
+  "video": "media/brake_failure_comparison.mp4",
+  "sample": 1,
+  "challenge": "brake",
+  "frames": 750,
+  "fps": 25,
+  "duration_s": 30,
+  "simulation_reintegrated": false,
+  "termination_frame_held": true,
+  "policy_labels": [
+    "BC 蒸馏策略",
+    "SAC 微调策略（试验版）"
+  ],
+  "telemetry": [
+    "time_s",
+    "speed_mps",
+    "roll_deg",
+    "crank_turns",
+    "foot_net_work_J"
+  ],
+  "annotation_language": "zh",
+  "source_rows": [
+    {
+      "world": 17,
+      "sample": 1,
+      "group": "initial_load",
+      "completed": true,
+      "seconds": 30.0,
+      "ending": null,
+      "foot_power_W": 4.654289722442627,
+      "rear_power_W": 4.692526817321777,
+      "end_speed_mps": 1.847726583480835,
+      "max_roll_deg": 0.8343608612482425,
+      "upper_positive_power_W": 5.5825455872104905,
+      "upper_net_power_W": 1.7138521118264018,
+      "foot_contact_fraction": [
+        0.7760671973228455,
+        0.7743337154388428
+      ],
+      "load_work_J": -7.503838685923256,
+      "load_positive_work_J": 0.0,
+      "drive_gate": true,
+      "strict_contact": false,
+      "stall_detected": false,
+      "post_load_sustained_rotation_s": 1.9800000000000004
+    },
+    {
+      "world": 25,
+      "sample": 1,
+      "group": "sac_load",
+      "completed": false,
+      "seconds": 27.900000000000002,
+      "ending": {
+        "time_s": 27.900000000000002,
+        "tilt_failure": true,
+        "ground_failure": false,
+        "rider_failure": false,
+        "penetration_failure": false
+      },
+      "foot_power_W": 1.9534969329833984,
+      "rear_power_W": 1.213754415512085,
+      "end_speed_mps": 0.9701440334320068,
+      "max_roll_deg": 37.89490721341708,
+      "upper_positive_power_W": 3.798669609228132,
+      "upper_net_power_W": 0.980035156638559,
+      "foot_contact_fraction": [
+        0.17641572654247284,
+        0.16293899714946747
+      ],
+      "load_work_J": -2.318371756134461,
+      "load_positive_work_J": 8.004794007718583e-05,
+      "drive_gate": false,
+      "strict_contact": false,
+      "stall_detected": true,
+      "post_load_sustained_rotation_s": null
+    }
+  ]
+}

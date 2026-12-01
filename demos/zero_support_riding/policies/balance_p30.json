@@ -1,0 +1,72 @@
+{
+  "method": "measured coordinated arm vector with closed-loop roll/rate feedback",
+  "steering_vector_normalized": [
+    0.6506841643413391,
+    -1.0,
+    -0.9740817330264261,
+    -0.5979518754316232,
+    -0.34670642879175495,
+    -0.24841320169197043,
+    -0.22655552533106701,
+    -0.981516564733081,
+    -0.9450803529970428,
+    -0.7506183001082561,
+    0.5101178933563569,
+    -0.3020218190401212,
+    0.384424222987144,
+    -0.2218412552468944,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "joint_names": [
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint"
+  ],
+  "validated_in_rollout": true,
+  "kp": 30,
+  "kd": 2.0,
+  "sign": -1,
+  "limit": 0.8,
+  "dt": 0.02,
+  "arm_target_offset_scale_rad": 0.15,
+  "waist_command": [
+    0,
+    0,
+    0
+  ],
+  "control_law": "clip(-(kp*roll_rad+kd*local_roll_rate_rad_s),-limit,+limit)*steering_vector_normalized",
+  "validation_scope": {
+    "seconds": 30,
+    "new_paired_starts": 16,
+    "seed": 4042,
+    "initial_speed_mps": 2.0,
+    "initial_roll_range_rad": [
+      -0.02,
+      0.02
+    ],
+    "support_strength": 0,
+    "completed": 16,
+    "equality_constraints": 0,
+    "crank_motor": 0
+  },
+  "leg_checkpoint": "policies/leg_sac",
+  "validation_file": "provenance/validation.json",
+  "motion_metrics_file": "provenance/motion_metrics.json",
+  "policy_training_performed": false
+}

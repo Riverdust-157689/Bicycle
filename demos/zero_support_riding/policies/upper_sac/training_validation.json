@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "selected_policy_optimizer_updates": 1984,
+  "neural_policy_independent_of_analytic_teacher": true,
+  "bc_base_frozen": true,
+  "holdout": {
+    "passed": true,
+    "paired_initial_states_equal": true,
+    "zero_support": true,
+    "zero_crank_motor": true,
+    "no_equality_constraints": true,
+    "no_steering_motor": true,
+    "fingers_and_waist_fixed": true,
+    "feature_max_error": [
+      9.624986248013556e-07,
+      9.5367431640625e-07,
+      2.1287373141998245e-08,
+      3.973642981325298e-08,
+      1.7899449067382278e-07,
+      1.134695095930663e-07,
+      6.332993507385254e-08,
+      2.557213940601599e-07,
+      1.8036963755907465e-07,
+      1.8554482048571685e-06,
+      2.585587119963151e-07,
+      2.60340599966824e-07,
+      0.0,
+      0.0
+    ],
+    "neural_action_cpu_gpu_max_error": {
+      "hold": 0.0,
+      "teacher_pd": 1.1920928955078125e-07,
+      "bc_nn": 2.2351741790771484e-07,
+      "sac_nn": 2.682209014892578e-07
+    },
+    "first_episode_metrics_recomputed": true
+  },
+  "performance_gates": [
+    {
+      "control": "hold",
+      "completed": 0,
+      "balance_power_passed": 0,
+      "heading_passed": 0,
+      "all_conditions_passed": 0,
+      "strict_foot_contact_passed": 0
+    },
+    {
+      "control": "teacher_pd",
+      "completed": 16,
+      "balance_power_passed": 15,
+      "heading_passed": 0,
+      "all_conditions_passed": 0,
+      "strict_foot_contact_passed": 0
+    },
+    {
+      "control": "bc_nn",
+      "completed": 16,
+      "balance_power_passed": 15,
+      "heading_passed": 0,
+      "all_conditions_passed": 0,
+      "strict_foot_contact_passed": 0
+    },
+    {
+      "control": "sac_nn",
+      "completed": 16,
+      "balance_power_passed": 16,
+      "heading_passed": 0,
+      "all_conditions_passed": 0,
+      "strict_foot_contact_passed": 0
+    }
+  ],
+  "scope": "1D learned steering coordination over 14 arm joints, frozen learned legs, waist/fingers nominal"
+}

@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "manifest_files_verified": 174,
+  "zip_hash_and_crc_passed": null,
+  "validated_demo_directory": true,
+  "unpacked_cpu_replays": [
+    {
+      "mode": "trajectory",
+      "controller": "student",
+      "challenge": "normal",
+      "sample": 0,
+      "frames": 1501,
+      "last_time_s": 30.0,
+      "terminated": false,
+      "closed_loop_policy": false,
+      "physics_dt_s": 0.002,
+      "control_dt_s": 0.02,
+      "experimental_policy": false,
+      "bundle": "demos/zero_support_riding"
+    },
+    {
+      "mode": "trajectory",
+      "controller": "leg_sac",
+      "challenge": "normal",
+      "sample": 0,
+      "frames": 1501,
+      "last_time_s": 30.0,
+      "terminated": false,
+      "closed_loop_policy": false,
+      "physics_dt_s": 0.002,
+      "control_dt_s": 0.02,
+      "experimental_policy": true,
+      "bundle": "demos/zero_support_riding"
+    },
+    {
+      "mode": "trajectory",
+      "controller": "student",
+      "challenge": "brake",
+      "sample": 1,
+      "frames": 1501,
+      "last_time_s": 30.0,
+      "terminated": false,
+      "closed_loop_policy": false,
+      "physics_dt_s": 0.002,
+      "control_dt_s": 0.02,
+      "experimental_policy": false,
+      "bundle": "demos/zero_support_riding"
+    },
+    {
+      "mode": "trajectory",
+      "controller": "leg_sac",
+      "challenge": "brake",
+      "sample": 1,
+      "frames": 1396,
+      "last_time_s": 27.900000000000002,
+      "terminated": true,
+      "closed_loop_policy": false,
+      "physics_dt_s": 0.002,
+      "control_dt_s": 0.02,
+      "experimental_policy": true,
+      "bundle": "demos/zero_support_riding"
+    }
+  ],
+  "original_tmp_required": false,
+  "working_directory": "/tmp",
+  "gpu_live_test": "separate validation; CPU trajectory is not a policy rollout"
+}

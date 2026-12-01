@@ -1,0 +1,23 @@
+{
+  "seed": 142,
+  "steps": 6000,
+  "recorded_states": 28000,
+  "synthetic_states": 20000,
+  "before": {
+    "actual_recorded_state_mae_normalized": 0.23294879496097565,
+    "actual_recorded_state_max_error_normalized": 0.693323016166687
+  },
+  "after": {
+    "actual_recorded_state_mae_normalized": 0.005376672837883234,
+    "actual_recorded_state_max_error_normalized": 0.021174848079681396
+  },
+  "new_synthetic_state_mae_normalized": 0.013870583847165108,
+  "new_synthetic_state_max_error_normalized": 0.15098440647125244,
+  "scope": "imitation errors against analytic teacher; independent physical rollout required",
+  "source_sha256": {
+    "tmp/upper_feedback_zero_screen/states.npz": "8997675e11ddd3c8844d53992a0382e6096fbe59ddd1e3a08740bf3f540afca2",
+    "tmp/upper_feedback_zero_holdout30/states.npz": "c47f415be7416249de989c1a2b83d73832c2e0ba47d06c6638ea6a0015699802"
+  },
+  "source_data_unchanged": true,
+  "elapsed_s": 7.756091839983128
+}

@@ -1,0 +1,11 @@
+{
+  "input_order": [
+    "roll_rad",
+    "roll_rate_rad_s"
+  ],
+  "input_scales": [
+    0.1,
+    1.0
+  ],
+  "output_command_limit": 0.8
+}

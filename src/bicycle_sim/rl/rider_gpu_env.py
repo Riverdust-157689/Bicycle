@@ -504,6 +504,10 @@ class RiderGpuEnv:
             self.leg_limits[:, 0], self.leg_limits[:, 1]
         )
 
+    def physics_substep(self):
+        """Extension point for task-specific forces and physical-substep diagnostics."""
+        self.sim.step()
+
     def step(self, actions):
         if actions.shape != (self.num_envs, self.num_actions) or not torch.isfinite(actions).all():
             raise ValueError(f"Expected finite (num_envs,{self.num_actions}) actions")
@@ -563,7 +567,7 @@ class RiderGpuEnv:
                 )
             else:
                 self.sim.data.ctrl[:, self.crank_act] = self.cfg["crank_speed_rad_s"]
-            self.sim.step()
+            self.physics_substep()
             if self.whole_body:
                 external_work += (
                     self.sim.data.actuator_force[:, self.crank_act] * self.v[:, self.spins[0]]

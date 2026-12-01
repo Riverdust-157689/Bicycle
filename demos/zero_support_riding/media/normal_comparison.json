@@ -1,0 +1,72 @@
+{
+  "video": "media/normal_comparison.mp4",
+  "sample": 0,
+  "challenge": "normal",
+  "frames": 750,
+  "fps": 25,
+  "duration_s": 30,
+  "simulation_reintegrated": false,
+  "termination_frame_held": false,
+  "policy_labels": [
+    "BC 蒸馏策略",
+    "SAC 微调策略（试验版）"
+  ],
+  "telemetry": [
+    "time_s",
+    "speed_mps",
+    "roll_deg",
+    "crank_turns",
+    "foot_net_work_J"
+  ],
+  "annotation_language": "zh",
+  "source_rows": [
+    {
+      "world": 0,
+      "sample": 0,
+      "group": "initial_normal",
+      "completed": true,
+      "seconds": 30.0,
+      "ending": null,
+      "foot_power_W": 1.569380283355713,
+      "rear_power_W": 4.371793746948242,
+      "end_speed_mps": 1.8240963220596313,
+      "max_roll_deg": 0.7957251491561249,
+      "upper_positive_power_W": 5.578357149167142,
+      "upper_net_power_W": 1.8109165495088457,
+      "foot_contact_fraction": [
+        0.7922002673149109,
+        0.7816007733345032
+      ],
+      "load_work_J": 0.0,
+      "load_positive_work_J": 0.0,
+      "drive_gate": false,
+      "strict_contact": false,
+      "stall_detected": false,
+      "post_load_sustained_rotation_s": null
+    },
+    {
+      "world": 8,
+      "sample": 0,
+      "group": "sac_normal",
+      "completed": true,
+      "seconds": 30.0,
+      "ending": null,
+      "foot_power_W": 6.078888416290283,
+      "rear_power_W": 6.054825782775879,
+      "end_speed_mps": 2.111539363861084,
+      "max_roll_deg": 0.8096778382482858,
+      "upper_positive_power_W": 6.817172077080501,
+      "upper_net_power_W": 2.071913887866996,
+      "foot_contact_fraction": [
+        0.7616672515869141,
+        0.7394667863845825
+      ],
+      "load_work_J": 0.0,
+      "load_positive_work_J": 0.0,
+      "drive_gate": true,
+      "strict_contact": false,
+      "stall_detected": false,
+      "post_load_sustained_rotation_s": null
+    }
+  ]
+}

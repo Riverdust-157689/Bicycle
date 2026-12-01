@@ -204,6 +204,14 @@ def build_rider_model(
         if m.actuator_trntype[a] == mujoco.mjtTrn.mjTRN_JOINT
         and m.actuator(a).name != "crank_drive"
     ]
+    reference_path = Path(reference_path)
+    if (
+        reference_path == Path("output/phase1/rider_kinematic_reference.npz")
+        and not reference_path.is_file()
+    ):
+        reference_path = (
+            Path(__file__).resolve().parents[3] / "assets/references/rider_kinematic_reference.npz"
+        )
     if not reference_path.is_file():
         raise FileNotFoundError(
             "Generate the phase reference first: uv run --locked python -I -m bicycle_sim.control.rider_fit"

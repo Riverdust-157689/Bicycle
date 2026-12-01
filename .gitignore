@@ -5,9 +5,14 @@ __pycache__/
 .ruff_cache/
 .cache/
 output/
+tmp/
 runs/
 wandb/
 *.egg-info/
 build/
 dist/
 docs/pdf
+
+# Frozen phase reference required by the portable demo.
+!demos/zero_support_riding/output/
+!demos/zero_support_riding/output/**

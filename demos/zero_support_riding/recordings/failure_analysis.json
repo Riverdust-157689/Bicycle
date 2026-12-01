@@ -1,0 +1,51 @@
+{
+  "failures": [
+    {
+      "group": "sac_load",
+      "sample": 1,
+      "ending": {
+        "time_s": 27.900000000000002,
+        "tilt_failure": true,
+        "ground_failure": false,
+        "rider_failure": false,
+        "penetration_failure": false
+      },
+      "first_low_progress_window_end_s": 7.24,
+      "end_speed_mps": 0.9701440334320068,
+      "foot_power_W": 1.9534969329833984,
+      "max_roll_deg": 37.89490721341708,
+      "last_5s_foot_power_W": 0.0,
+      "left_right_contact": [
+        0.17641572654247284,
+        0.16293899714946747
+      ]
+    },
+    {
+      "group": "sac_load",
+      "sample": 4,
+      "ending": {
+        "time_s": 26.8,
+        "tilt_failure": true,
+        "ground_failure": false,
+        "rider_failure": false,
+        "penetration_failure": false
+      },
+      "first_low_progress_window_end_s": 7.28,
+      "end_speed_mps": 1.016456961631775,
+      "foot_power_W": 1.7852660417556763,
+      "max_roll_deg": 38.78769490020778,
+      "last_5s_foot_power_W": 2.441406286379788e-05,
+      "left_right_contact": [
+        0.1848507523536682,
+        0.1670895665884018
+      ]
+    }
+  ],
+  "load_protocol": {
+    "strict_no_positive_substep_work": false,
+    "max_positive_substep_work_J": 0.00010873589053517208,
+    "loaded_worlds_net_work_nonpositive": true,
+    "method": "torque opposes pre-substep velocity; midpoint work may be positive across a zero crossing"
+  },
+  "interpretation": "low progress, speed and tilt are recorded chronology; root contact cause needs further analysis"
+}

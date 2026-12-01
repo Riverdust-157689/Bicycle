@@ -1,0 +1,28 @@
+{
+  "staged_files": 281,
+  "manifest_files_tracked": 174,
+  "largest_files_bytes": [
+    [
+      "demos/zero_support_riding/recordings/states.npz",
+      38512901
+    ],
+    [
+      "demos/zero_support_riding/media/normal_comparison.mp4",
+      13219567
+    ],
+    [
+      "demos/zero_support_riding/media/brake_failure_comparison.mp4",
+      12316666
+    ],
+    [
+      "demos/zero_support_riding/assets/g1_dex3/assets/torso_link_rev_1_0.STL",
+      2570584
+    ],
+    [
+      "demos/zero_support_riding/assets/g1_dex3/assets/left_hand_palm_link.STL",
+      2140184
+    ]
+  ],
+  "excluded_new_model_and_tmp": true,
+  "counts_include_final_reports": true
+}

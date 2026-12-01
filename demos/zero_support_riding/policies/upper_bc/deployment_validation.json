@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checkpoint_sha256": "2045a317e6101abf0db1afe6f189fd6a7be7bfe629e768dab2a02dc81990ce3a",
+  "training_stage": "bc_balance_only",
+  "sac_correction_disabled": true,
+  "analytic_feedback_used": false,
+  "matches_recorded_BC_branch": true,
+  "float32_decoder_matches": true,
+  "cpu_gpu_action_max_error": 2.2351741790771484e-07,
+  "policy_reloaded_seconds": 30,
+  "waist_and_fingers_nominal": true
+}

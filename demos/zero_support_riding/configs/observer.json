@@ -1,0 +1,10 @@
+{
+  "profile": "noise_ema20",
+  "filter": {
+    "time_constant_s": 0.02,
+    "alpha": 0.6321205588285577,
+    "low_frequency_group_delay_s": 0.01163953413738653,
+    "initialization": "first received observation, no truth initialization"
+  },
+  "scope": "simulation candidate; frozen upper BC"
+}

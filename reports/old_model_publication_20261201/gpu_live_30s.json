@@ -1,0 +1,14 @@
+{
+  "mode": "policy",
+  "controller": "student",
+  "challenge": "normal",
+  "sample": 0,
+  "frames": 1501,
+  "last_time_s": 30.0,
+  "terminated": false,
+  "closed_loop_policy": true,
+  "physics_dt_s": 0.002,
+  "control_dt_s": 0.02,
+  "experimental_policy": false,
+  "bundle": "demos/zero_support_riding"
+}

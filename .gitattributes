@@ -1,0 +1,4 @@
+# Keep checksum-verified release files byte-identical on every checkout.
+demos/zero_support_riding/** -text
+assets/references/rider_kinematic_reference.npz -text
+demos/zero_support_riding/recordings/summary.csv whitespace=cr-at-eol
