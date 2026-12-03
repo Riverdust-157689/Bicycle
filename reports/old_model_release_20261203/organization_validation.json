@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "local old-model release organization; no training or new GPU rollout",
+  "branch": "experiment/hierarchical-riding-demo",
+  "physics_base": "9c9140f",
+  "original_release_commit": "0253ee9",
+  "core_documents_retained": 7,
+  "retired_documents_archived": 19,
+  "local_document_links_checked": 45,
+  "demo_manifest_files": 174,
+  "all_demo_files_other_than_readme_unchanged": true,
+  "cpu_zip_validation": "release_validation.json",
+  "historical_gpu_validation": "../old_model_publication_20261201/gpu_live_30s.json",
+  "historical_missing_figures": 3,
+  "share_zip_sha256": "41328ba175015bf12cd675e6550eebf214fc206607dd12762b27e4bbfce16ae4",
+  "old_training_and_runtime_code_modified": false,
+  "remote_operations": false
+}

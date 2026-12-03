@@ -1,0 +1,25 @@
+{
+  "archived_original_files": {
+    "docs/阶段1-仿真平台搭建/11_17-11_29两周推进计划.md": "035fbdd4e8f5abf9043979a8fe0b8811c9db55bbe33b3dca9ff38cea4d0a2172",
+    "docs/阶段1-仿真平台搭建/轮胎方案建议.md": "42b996eae15e81029e58fc19b3624c59dbe83d31af2361c0c3521ac646f1545d",
+    "docs/阶段1-仿真平台搭建/阶段1实施计划.md": "2935c2517139ec9b52a2272a0a5938cb2b49d62db187af81272ef407a6177376",
+    "docs/阶段1-仿真平台搭建/阶段1进度记录.md": "15de2f3e5b6983a682c19b0e1e9dc9293e8d1de7639b43871bd81469ffca9f8d",
+    "docs/阶段2-算法实现g1骑车/B-GPU训练说明.md": "d2e92f82bcc304cabbca790ec83ff43263bc0b4813384376c1be6f8fd0ba0263",
+    "docs/阶段2-算法实现g1骑车/B对照评测.md": "810590107cf66d43fc0bf66fe92bb6ebb04d97ee103b4ede320856c7938c0a4a",
+    "docs/阶段2-算法实现g1骑车/PPO首轮失败诊断.md": "827907e2629fa60d173f3201544340ab9f6b6ab1fccec69dc8bbc647e792497e",
+    "docs/阶段2-算法实现g1骑车/research.md": "ba4bc8b916e02fae3efa11e1ee4e86f53daf055dab513c2e8c9d14ca6898d4c3",
+    "docs/阶段2-算法实现g1骑车/侧倾反馈与双臂IK回放.md": "375b6056c5f733baa2fafbb902cb941d54f52af33d139d3621e7fc46e7f1f805",
+    "docs/阶段2-算法实现g1骑车/去除骨盆连接与车座接触检查.md": "212349a99595f725b415eeb294700a7b2341606796225bc999d793a134eab46e",
+    "docs/阶段2-算法实现g1骑车/实施方案.md": "b6c940861c35661608b6c3c694fad03348232239cfe46630e0c3e752363d313b",
+    "docs/阶段2-算法实现g1骑车/手腰与脚踏控制检查.md": "672acaea5de74f0e8a469bf228a926723095560edb261d0cf6552946beeb4656",
+    "docs/阶段2-算法实现g1骑车/无骨盆连接的35维全身控制.md": "2739128ba6eec1a6358d388229417e8774a037009dac3792591e430175e10e76",
+    "docs/阶段2-算法实现g1骑车/椭球SAC策略失败与视频.md": "02cba6cf88a066001f58a873233e3aed16e6893f88c57ea393834a97a8268c8d",
+    "docs/阶段2-算法实现g1骑车/滚阻与速度奖励SAC16M结果.md": "107d758d8f756bf70ee1f242b11265e46b0b6212856ae221a443d606c36b4d94",
+    "docs/阶段2-算法实现g1骑车/自然抓握SAC训练.md": "99f05f55c4cf44062c0907a69f1462cc2efb82f04bf183d06456cbec90095a5f",
+    "docs/阶段2-算法实现g1骑车/自然抓握SAC长训练结果.md": "8d15e004be12cf2672e21492c6c80660a470e5863379c702373560ffe817405f",
+    "docs/阶段2-算法实现g1骑车/自然抓握与手指降维实施.md": "da560e3e0e70f29ed094bd8bead6899f2c1079d1d02fe01ea99e6ef7f540d8ef",
+    "docs/阶段2-算法实现g1骑车/进度记录.md": "81ed8491ebab2f26d4a4d75372bea71c8173f24c926a61d3f946d6da1c66dc53"
+  },
+  "zip_sha256": "9c141373315ae51f58a889f2490c275f29a02dff712b9093186f2e15490cdfd7",
+  "reason": "superseded plans and single-experiment prose; original bytes retained in ZIP"
+}

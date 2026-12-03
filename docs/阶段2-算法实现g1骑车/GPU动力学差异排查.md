@@ -82,7 +82,7 @@ uv run --locked --extra training python -I -m bicycle_sim.cli.audit_rider_backen
 
 在仅轮地接触的3秒采样中，CPU后轮由轮心前方约1.7 mm的点承受约184 N竖直力，GPU由前方约10.5 mm的点承受约235 N，另外两个候选接触点没有承重。4秒时GPU前后轮承重点也比CPU更靠前。这会改变法向力作用线及滚动阻力，是当前最强线索；候选点多并不意味着它们都在承重。
 
-![减速差异与后轮接触分布](../../output/phase2/b_backend_gpu_v1/diagnosis_summary.png)
+减速差异与后轮接触分布（历史路径：`output/phase2/b_backend_gpu_v1/diagnosis_summary.png`；原图在发布整理前已缺失）。
 
 ## 下一项诊断：解析椭球轮胎
 
@@ -131,7 +131,7 @@ uv run --locked --extra training python -I -m bicycle_sim.cli.audit_rider_backen
 
 椭球反馈组无倾角超限、无非轮部件触地终止。全部128个环境均存活，因此整段速度均值没有存活子集偏差；采样均速保持约1.998–2.006 m/s。结束速度范围约1.979–2.029 m/s。零动作仍全部倾倒，说明改变轮胎并没有让系统在缺少主动控制时自动稳定。
 
-![长回合对照结果](../../output/phase2/b_controls_ellipsoid_v1/comparison_summary.png)
+长回合对照结果（历史路径：`output/phase2/b_controls_ellipsoid_v1/comparison_summary.png`；原图在发布整理前已缺失）。
 
 结论：轮胎接触表示导致的持续减速已在这组完整GPU闭环条件下消除，反馈控制具备20秒可控性。有效范围是2 m/s起步、初始侧倾±0.02 rad、无运行中扰动、既有局部座位/手掌理想连接、外部曲柄驱动与相位腿部PD。此结论不代表大扰动稳定性、自然抓握踩踏或RL已收敛。
 
@@ -152,7 +152,7 @@ uv run --locked --extra training python -I -m bicycle_sim.cli.train_rider \
 
 轮胎接触差异影响了反馈控制器长回合表现，但消除这种差异没有自动解决SAC学习失败，不能继续将SAC失败主要归因于该项GPU减速现象。
 
-![SAC复验与胎冠截面对比](../../output/phase2/b_sac_ellipsoid_analysis/training_and_profile.png)
+SAC 复验与胎冠截面对比（历史路径：`output/phase2/b_sac_ellipsoid_analysis/training_and_profile.png`；原图在发布整理前已缺失）。
 
 当前椭球可以作为理想化刚性轮的算法基线，尚不是已标定的真实自行车轮胎。经典[Meijaard等人的自行车平衡基准](https://bicycle.tudelft.nl/schwab/Publications/meijaard2007linearized.pdf)采用理想刀刃轮和无滑滚动点接触，说明研究平衡并不必然需要复杂充气轮胎。但这不等于本项目的MuJoCo软接触椭球已符合该基准或真实车辆。
 
