@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "directory": "factorial30",
+      "worlds": 15,
+      "frames": 1500,
+      "arm_action_max_error": 4.122897535874248e-08,
+      "arm_target_max_error_rad": 4.4684629330049574e-08,
+      "leg_target_max_error_rad": 3.62907367712495e-07,
+      "ik_replayed_frames": 8062,
+      "ik_position_error_max_error_m": 2.173062519858493e-10,
+      "bc_feature_max_error": 0.0,
+      "bc_action_max_error": 0.0
+    },
+    {
+      "directory": "half20",
+      "worlds": 15,
+      "frames": 1000,
+      "arm_action_max_error": 5.373831483690417e-07,
+      "arm_target_max_error_rad": 2.6717526541153447e-07,
+      "leg_target_max_error_rad": 3.6285136768149373e-07,
+      "ik_replayed_frames": 7755,
+      "ik_position_error_max_error_m": 9.312110735293366e-10,
+      "bc_feature_max_error": 0.0,
+      "bc_action_max_error": 0.0
+    },
+    {
+      "directory": "bc30",
+      "worlds": 12,
+      "frames": 1500,
+      "arm_action_max_error": 3.0676789769812363e-06,
+      "arm_target_max_error_rad": 1.5375647787752023e-06,
+      "leg_target_max_error_rad": 3.6250620389505217e-07,
+      "ik_replayed_frames": 4500,
+      "ik_position_error_max_error_m": 2.2348187016241194e-10,
+      "bc_feature_max_error": 5.960464477539063e-08,
+      "bc_action_max_error": 3.5390257835388184e-06
+    },
+    {
+      "directory": "bc_aggregate1_30",
+      "worlds": 6,
+      "frames": 1500,
+      "arm_action_max_error": 1.0147601484794544e-06,
+      "arm_target_max_error_rad": 5.073800742397272e-07,
+      "leg_target_max_error_rad": 3.602710754932459e-07,
+      "ik_replayed_frames": 4500,
+      "ik_position_error_max_error_m": 1.9272100495321132e-10,
+      "bc_feature_max_error": 5.960464477539063e-08,
+      "bc_action_max_error": 1.0147601484794544e-06
+    },
+    {
+      "directory": "bc_aggregate2_30",
+      "worlds": 6,
+      "frames": 1500,
+      "arm_action_max_error": 6.370726184368181e-07,
+      "arm_target_max_error_rad": 3.1924194243693194e-07,
+      "leg_target_max_error_rad": 3.622764106619991e-07,
+      "ik_replayed_frames": 4500,
+      "ik_position_error_max_error_m": 2.2954700033134268e-10,
+      "bc_feature_max_error": 5.960464477539063e-08,
+      "bc_action_max_error": 7.364632975681573e-07
+    },
+    {
+      "directory": "validation_speed1",
+      "worlds": 6,
+      "frames": 1500,
+      "arm_action_max_error": 7.262052739154257e-07,
+      "arm_target_max_error_rad": 3.6310263695771283e-07,
+      "leg_target_max_error_rad": 3.6169890368920043e-07,
+      "ik_replayed_frames": 4500,
+      "ik_position_error_max_error_m": 2.2268359378685432e-10,
+      "bc_feature_max_error": 5.960464477539063e-08,
+      "bc_action_max_error": 7.262052739154257e-07
+    }
+  ],
+  "protected_files_unchanged": 577,
+  "scope": "input/control and physical-state continuity; steering response and task qualification separate",
+  "training_updates_during_review": 0,
+  "neural_training_updates_this_round": 24000
+}

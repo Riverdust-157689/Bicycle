@@ -1,0 +1,29 @@
+{
+  "before": {
+    "training": {
+      "rows": 9184,
+      "target_mae_mrad": 70.45796203613281,
+      "static_table_mae_mrad": 70.45796203613281
+    },
+    "related_validation": {
+      "rows": 1500,
+      "target_mae_mrad": 132.59022521972656,
+      "static_table_mae_mrad": 132.59022521972656
+    }
+  },
+  "after": {
+    "training": {
+      "rows": 9184,
+      "target_mae_mrad": 1.003833293914795,
+      "static_table_mae_mrad": 70.45796203613281
+    },
+    "related_validation": {
+      "rows": 1500,
+      "target_mae_mrad": 0.9442881345748901,
+      "static_table_mae_mrad": 132.59022521972656
+    }
+  },
+  "updates": 10000,
+  "wall_seconds": 8.358037871003035,
+  "scope": "supervised target errors:qualified IK reference episodes plus any recorded correction sources; related validation; closed-loop performance separate"
+}

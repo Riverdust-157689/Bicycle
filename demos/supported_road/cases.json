@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "feedback",
+    "heading_gain": 0.3,
+    "steer_gain": 0.5,
+    "steer_rate_gain": 0.05,
+    "closure_action": 0,
+    "name": "ik",
+    "arm_mode": "ik"
+  },
+  {
+    "kind": "feedback",
+    "heading_gain": 0.3,
+    "steer_gain": 0.5,
+    "steer_rate_gain": 0.05,
+    "closure_action": 0,
+    "name": "bc",
+    "arm_mode": "bc"
+  }
+]

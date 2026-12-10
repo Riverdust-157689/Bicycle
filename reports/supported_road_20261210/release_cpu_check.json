@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "scope": "files, CPU policy reload, related fit error, model and joint order; no new closed-loop qualification",
+  "training_mae_mrad": 1.003833293914795,
+  "related_validation_mae_mrad": 0.9442880153656006,
+  "physics_fingerprint": "9e91e3777758494f1af882eb6c2aed96f1474556ec60be015deb6ff800acafd7",
+  "joint_names": [
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "support_scale": 1,
+  "zero_support_balance_passed": false
+}

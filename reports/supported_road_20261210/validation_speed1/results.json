@@ -1,0 +1,545 @@
+{
+  "episodes": [
+    {
+      "kind": "feedback",
+      "heading_gain": 0.3,
+      "steer_gain": 0.5,
+      "steer_rate_gain": 0.05,
+      "closure_action": 0,
+      "name": "ik",
+      "arm_mode": "ik",
+      "repeat": 0,
+      "duration_s": 30.0,
+      "net_turns": 11.316253662109375,
+      "final_yaw_deg": 0.5576305389404297,
+      "max_abs_roll_deg": 0.8461448550224304,
+      "final_lateral_m": 0.329315721988678,
+      "mean_abs_steer_deg": 0.0683586597442627,
+      "mean_each_hand_opposed_fraction": [
+        1.0,
+        1.0
+      ],
+      "mean_each_hand_region_fraction": [
+        1.0,
+        1.0
+      ],
+      "max_foot_error_m": 0.03330744802951813,
+      "feet_net_work_J": 57.48470951023046,
+      "qualification": {
+        "qualified_demonstration": true,
+        "failed_gates": [],
+        "duration_s": 30.0,
+        "net_crank_turns": 11.316253774109569,
+        "work_is_acceptance_gate": false,
+        "each_correct_foot_loaded_fraction": [
+          0.9781349897384644,
+          0.9382016062736511
+        ],
+        "each_hand_opposed_substep_fraction": [
+          1.0,
+          1.0
+        ],
+        "contact_constraints_satisfied": true,
+        "forward_rotation_fraction": 1.0,
+        "both_hands_in_region_fraction": 1.0,
+        "both_hands_opposed_fraction": 1.0,
+        "each_foot_loaded_fraction": [
+          1.0,
+          0.9946666666666667
+        ],
+        "max_crank_motor_torque_Nm": 0.0,
+        "physical_failure": false,
+        "requested_steps_completed": true,
+        "pedaling": {
+          "target_crank_speed_rad_s": 3.7,
+          "mean_tail_crank_speed_rad_s": 2.1479922881126403,
+          "minimum_tail_crank_speed_rad_s": 1.85,
+          "tail_seconds": 5.0
+        },
+        "transmission": {
+          "available": true,
+          "model": "one_way_constraint_freewheel",
+          "rear_revolutions_per_crank_revolution": 2.0,
+          "mean_positive_drive_slip_rad_s": 0.00026175483067830403,
+          "max_positive_drive_slip_rad_s": 0.003963470458984375,
+          "rear_overrun_fraction": 0.316,
+          "rear_speed_mean_rad_s": 4.794928261756897,
+          "crank_speed_mean_rad_s": 2.338575745264689
+        },
+        "road": {
+          "speed_qualified": false,
+          "mean_forward_speed_mps": 1.2934027458031971,
+          "final_forward_speed_mps": 1.215711236000061,
+          "forward_distance_m": 38.80208237409592,
+          "speed_in_band_fraction_after_grace": 0.0,
+          "tail_speed_in_band_fraction": 0.0,
+          "full_budget_target_speed_score": 0.4165428080046072,
+          "world_forward_displacement_m": 38.832237243652344,
+          "mean_tail_speed_mps": 1.1930217409133912,
+          "minimum_displacement_m": 15.0,
+          "tail_speed_is_acceptance_gate": false
+        },
+        "error": null,
+        "qualification_protocol": "d_supported_road_mpc_20s_crank_cadence_v2",
+        "balance_support_enabled": true,
+        "frame_fixed": false,
+        "free_riding_success": false,
+        "contact_work_statistics": false,
+        "contact_work_reward": false
+      }
+    },
+    {
+      "kind": "feedback",
+      "heading_gain": 0.3,
+      "steer_gain": 0.5,
+      "steer_rate_gain": 0.05,
+      "closure_action": 0,
+      "name": "ik",
+      "arm_mode": "ik",
+      "repeat": 1,
+      "duration_s": 30.0,
+      "net_turns": 11.195945739746094,
+      "final_yaw_deg": 0.6004295349121094,
+      "max_abs_roll_deg": 0.8426343202590942,
+      "final_lateral_m": 0.3265921473503113,
+      "mean_abs_steer_deg": 0.06905832141637802,
+      "mean_each_hand_opposed_fraction": [
+        1.0,
+        1.0
+      ],
+      "mean_each_hand_region_fraction": [
+        1.0,
+        1.0
+      ],
+      "max_foot_error_m": 0.0336788110435009,
+      "feet_net_work_J": 40.880563062019064,
+      "qualification": {
+        "qualified_demonstration": true,
+        "failed_gates": [],
+        "duration_s": 30.0,
+        "net_crank_turns": 11.195946518505,
+        "work_is_acceptance_gate": false,
+        "each_correct_foot_loaded_fraction": [
+          0.975001871585846,
+          0.9354012608528137
+        ],
+        "each_hand_opposed_substep_fraction": [
+          1.0,
+          1.0
+        ],
+        "contact_constraints_satisfied": true,
+        "forward_rotation_fraction": 1.0,
+        "both_hands_in_region_fraction": 1.0,
+        "both_hands_opposed_fraction": 1.0,
+        "each_foot_loaded_fraction": [
+          1.0,
+          0.9933333333333333
+        ],
+        "max_crank_motor_torque_Nm": 0.0,
+        "physical_failure": false,
+        "requested_steps_completed": true,
+        "pedaling": {
+          "target_crank_speed_rad_s": 3.7,
+          "mean_tail_crank_speed_rad_s": 2.1355918731689454,
+          "minimum_tail_crank_speed_rad_s": 1.85,
+          "tail_seconds": 5.0
+        },
+        "transmission": {
+          "available": true,
+          "model": "one_way_constraint_freewheel",
+          "rear_revolutions_per_crank_revolution": 2.0,
+          "mean_positive_drive_slip_rad_s": 0.0002885080973307292,
+          "max_positive_drive_slip_rad_s": 0.003963947296142578,
+          "rear_overrun_fraction": 0.31933333333333336,
+          "rear_speed_mean_rad_s": 4.746704537550609,
+          "crank_speed_mean_rad_s": 2.3141172686417897
+        },
+        "road": {
+          "speed_qualified": false,
+          "mean_forward_speed_mps": 1.2803810941378275,
+          "final_forward_speed_mps": 1.2044403553009033,
+          "forward_distance_m": 38.41143282413483,
+          "speed_in_band_fraction_after_grace": 0.0,
+          "tail_speed_in_band_fraction": 0.0,
+          "full_budget_target_speed_score": 0.40285946052555033,
+          "world_forward_displacement_m": 38.44117736816406,
+          "mean_tail_speed_mps": 1.1866687607765198,
+          "minimum_displacement_m": 15.0,
+          "tail_speed_is_acceptance_gate": false
+        },
+        "error": null,
+        "qualification_protocol": "d_supported_road_mpc_20s_crank_cadence_v2",
+        "balance_support_enabled": true,
+        "frame_fixed": false,
+        "free_riding_success": false,
+        "contact_work_statistics": false,
+        "contact_work_reward": false
+      }
+    },
+    {
+      "kind": "feedback",
+      "heading_gain": 0.3,
+      "steer_gain": 0.5,
+      "steer_rate_gain": 0.05,
+      "closure_action": 0,
+      "name": "ik",
+      "arm_mode": "ik",
+      "repeat": 2,
+      "duration_s": 30.0,
+      "net_turns": 11.332815170288086,
+      "final_yaw_deg": 0.5680798292160034,
+      "max_abs_roll_deg": 0.846284806728363,
+      "final_lateral_m": 0.32864564657211304,
+      "mean_abs_steer_deg": 0.06751570850610733,
+      "mean_each_hand_opposed_fraction": [
+        1.0,
+        1.0
+      ],
+      "mean_each_hand_region_fraction": [
+        1.0,
+        1.0
+      ],
+      "max_foot_error_m": 0.03358021005988121,
+      "feet_net_work_J": 73.57295758154942,
+      "qualification": {
+        "qualified_demonstration": true,
+        "failed_gates": [],
+        "duration_s": 30.0,
+        "net_crank_turns": 11.33281500968109,
+        "work_is_acceptance_gate": false,
+        "each_correct_foot_loaded_fraction": [
+          0.9808685779571533,
+          0.937667965888977
+        ],
+        "each_hand_opposed_substep_fraction": [
+          1.0,
+          1.0
+        ],
+        "contact_constraints_satisfied": true,
+        "forward_rotation_fraction": 1.0,
+        "both_hands_in_region_fraction": 1.0,
+        "both_hands_opposed_fraction": 1.0,
+        "each_foot_loaded_fraction": [
+          1.0,
+          0.9933333333333333
+        ],
+        "max_crank_motor_torque_Nm": 0.0,
+        "physical_failure": false,
+        "requested_steps_completed": true,
+        "pedaling": {
+          "target_crank_speed_rad_s": 3.7,
+          "mean_tail_crank_speed_rad_s": 2.1645870308876036,
+          "minimum_tail_crank_speed_rad_s": 1.85,
+          "tail_seconds": 5.0
+        },
+        "transmission": {
+          "available": true,
+          "model": "one_way_constraint_freewheel",
+          "rear_revolutions_per_crank_revolution": 2.0,
+          "mean_positive_drive_slip_rad_s": 0.0002680684725443522,
+          "max_positive_drive_slip_rad_s": 0.003963470458984375,
+          "rear_overrun_fraction": 0.2946666666666667,
+          "rear_speed_mean_rad_s": 4.802310869852702,
+          "crank_speed_mean_rad_s": 2.341098973353704
+        },
+        "road": {
+          "speed_qualified": false,
+          "mean_forward_speed_mps": 1.2953981145222981,
+          "final_forward_speed_mps": 1.2138663530349731,
+          "forward_distance_m": 38.86194343566895,
+          "speed_in_band_fraction_after_grace": 0.0,
+          "tail_speed_in_band_fraction": 0.0,
+          "full_budget_target_speed_score": 0.4186819391913194,
+          "world_forward_displacement_m": 38.892799377441406,
+          "mean_tail_speed_mps": 1.1882558102607728,
+          "minimum_displacement_m": 15.0,
+          "tail_speed_is_acceptance_gate": false
+        },
+        "error": null,
+        "qualification_protocol": "d_supported_road_mpc_20s_crank_cadence_v2",
+        "balance_support_enabled": true,
+        "frame_fixed": false,
+        "free_riding_success": false,
+        "contact_work_statistics": false,
+        "contact_work_reward": false
+      }
+    },
+    {
+      "kind": "feedback",
+      "heading_gain": 0.3,
+      "steer_gain": 0.5,
+      "steer_rate_gain": 0.05,
+      "closure_action": 0,
+      "name": "bc",
+      "arm_mode": "bc",
+      "repeat": 0,
+      "duration_s": 27.1,
+      "net_turns": 13.347837448120117,
+      "final_yaw_deg": 2.990236520767212,
+      "max_abs_roll_deg": 1.474396824836731,
+      "final_lateral_m": 1.5440565347671509,
+      "mean_abs_steer_deg": 0.3062438666820526,
+      "mean_each_hand_opposed_fraction": [
+        0.9410330057144165,
+        0.8833210468292236
+      ],
+      "mean_each_hand_region_fraction": [
+        1.0,
+        1.0
+      ],
+      "max_foot_error_m": 0.060315489768981934,
+      "feet_net_work_J": 209.9383620248991,
+      "qualification": {
+        "qualified_demonstration": false,
+        "failed_gates": [
+          "contact_constraints",
+          "hand_opposition",
+          "requested_steps_complete",
+          "substep_hand_opposition"
+        ],
+        "duration_s": 27.1,
+        "net_crank_turns": 13.347837383396685,
+        "work_is_acceptance_gate": false,
+        "each_correct_foot_loaded_fraction": [
+          0.9754999279975891,
+          0.9439867734909058
+        ],
+        "each_hand_opposed_substep_fraction": [
+          0.9410330057144165,
+          0.8833210468292236
+        ],
+        "contact_constraints_satisfied": false,
+        "forward_rotation_fraction": 1.0,
+        "both_hands_in_region_fraction": 1.0,
+        "both_hands_opposed_fraction": 0.46420664206642065,
+        "each_foot_loaded_fraction": [
+          1.0,
+          0.9808118081180812
+        ],
+        "max_crank_motor_torque_Nm": 0.0,
+        "physical_failure": false,
+        "requested_steps_completed": false,
+        "pedaling": {
+          "target_crank_speed_rad_s": 3.7,
+          "mean_tail_crank_speed_rad_s": 2.9032442944390433,
+          "minimum_tail_crank_speed_rad_s": 1.85,
+          "tail_seconds": 5.0
+        },
+        "transmission": {
+          "available": true,
+          "model": "one_way_constraint_freewheel",
+          "rear_revolutions_per_crank_revolution": 2.0,
+          "mean_positive_drive_slip_rad_s": 0.0003192685187082889,
+          "max_positive_drive_slip_rad_s": 0.0039577484130859375,
+          "rear_overrun_fraction": 0.407380073800738,
+          "rear_speed_mean_rad_s": 6.366964977693733,
+          "crank_speed_mean_rad_s": 3.084522515557349
+        },
+        "road": {
+          "speed_qualified": false,
+          "mean_forward_speed_mps": 1.7182614406536425,
+          "final_forward_speed_mps": 1.7071346044540405,
+          "forward_distance_m": 46.564885041713715,
+          "speed_in_band_fraction_after_grace": 1.0,
+          "tail_speed_in_band_fraction": 1.0,
+          "full_budget_target_speed_score": 0.7707217194575765,
+          "world_forward_displacement_m": 46.57516098022461,
+          "mean_tail_speed_mps": 1.723519736244565,
+          "minimum_displacement_m": 15.0,
+          "tail_speed_is_acceptance_gate": false
+        },
+        "error": null,
+        "qualification_protocol": "d_supported_road_mpc_20s_crank_cadence_v2",
+        "balance_support_enabled": true,
+        "frame_fixed": false,
+        "free_riding_success": false,
+        "contact_work_statistics": false,
+        "contact_work_reward": false
+      }
+    },
+    {
+      "kind": "feedback",
+      "heading_gain": 0.3,
+      "steer_gain": 0.5,
+      "steer_rate_gain": 0.05,
+      "closure_action": 0,
+      "name": "bc",
+      "arm_mode": "bc",
+      "repeat": 1,
+      "duration_s": 30.0,
+      "net_turns": 14.715191841125488,
+      "final_yaw_deg": 1.955081820487976,
+      "max_abs_roll_deg": 0.9048819541931152,
+      "final_lateral_m": 1.2549705505371094,
+      "mean_abs_steer_deg": 0.3311459720134735,
+      "mean_each_hand_opposed_fraction": [
+        0.8978001475334167,
+        0.8483349084854126
+      ],
+      "mean_each_hand_region_fraction": [
+        1.0,
+        1.0
+      ],
+      "max_foot_error_m": 0.05037260055541992,
+      "feet_net_work_J": 295.0010932129808,
+      "qualification": {
+        "qualified_demonstration": false,
+        "failed_gates": [
+          "hand_opposition",
+          "substep_hand_opposition"
+        ],
+        "duration_s": 30.0,
+        "net_crank_turns": 14.71519268499914,
+        "work_is_acceptance_gate": false,
+        "each_correct_foot_loaded_fraction": [
+          0.9861341118812561,
+          0.9632695317268372
+        ],
+        "each_hand_opposed_substep_fraction": [
+          0.8978001475334167,
+          0.8483349084854126
+        ],
+        "contact_constraints_satisfied": true,
+        "forward_rotation_fraction": 1.0,
+        "both_hands_in_region_fraction": 1.0,
+        "both_hands_opposed_fraction": 0.3413333333333333,
+        "each_foot_loaded_fraction": [
+          1.0,
+          0.998
+        ],
+        "max_crank_motor_torque_Nm": 0.0,
+        "physical_failure": false,
+        "requested_steps_completed": true,
+        "pedaling": {
+          "target_crank_speed_rad_s": 3.7,
+          "mean_tail_crank_speed_rad_s": 3.062928833961487,
+          "minimum_tail_crank_speed_rad_s": 1.85,
+          "tail_seconds": 5.0
+        },
+        "transmission": {
+          "available": true,
+          "model": "one_way_constraint_freewheel",
+          "rear_revolutions_per_crank_revolution": 2.0,
+          "mean_positive_drive_slip_rad_s": 0.0003305826187133789,
+          "max_positive_drive_slip_rad_s": 0.003934383392333984,
+          "rear_overrun_fraction": 0.3893333333333333,
+          "rear_speed_mean_rad_s": 6.363072859287262,
+          "crank_speed_mean_rad_s": 3.070650689125061
+        },
+        "road": {
+          "speed_qualified": true,
+          "mean_forward_speed_mps": 1.7172282116413116,
+          "final_forward_speed_mps": 1.719964623451233,
+          "forward_distance_m": 51.51684634923935,
+          "speed_in_band_fraction_after_grace": 1.0,
+          "tail_speed_in_band_fraction": 1.0,
+          "full_budget_target_speed_score": 0.8525579066500368,
+          "world_forward_displacement_m": 51.52530288696289,
+          "mean_tail_speed_mps": 1.7440615510940551,
+          "minimum_displacement_m": 15.0,
+          "tail_speed_is_acceptance_gate": false
+        },
+        "error": null,
+        "qualification_protocol": "d_supported_road_mpc_20s_crank_cadence_v2",
+        "balance_support_enabled": true,
+        "frame_fixed": false,
+        "free_riding_success": false,
+        "contact_work_statistics": false,
+        "contact_work_reward": false
+      }
+    },
+    {
+      "kind": "feedback",
+      "heading_gain": 0.3,
+      "steer_gain": 0.5,
+      "steer_rate_gain": 0.05,
+      "closure_action": 0,
+      "name": "bc",
+      "arm_mode": "bc",
+      "repeat": 2,
+      "duration_s": 30.0,
+      "net_turns": 14.883984565734863,
+      "final_yaw_deg": 2.7298808097839355,
+      "max_abs_roll_deg": 1.1292864084243774,
+      "final_lateral_m": 1.707647681236267,
+      "mean_abs_steer_deg": 0.3200285732746124,
+      "mean_each_hand_opposed_fraction": [
+        0.9269331693649292,
+        0.8823333978652954
+      ],
+      "mean_each_hand_region_fraction": [
+        1.0,
+        1.0
+      ],
+      "max_foot_error_m": 0.049322307109832764,
+      "feet_net_work_J": 244.74289535661228,
+      "qualification": {
+        "qualified_demonstration": false,
+        "failed_gates": [
+          "hand_opposition",
+          "substep_hand_opposition"
+        ],
+        "duration_s": 30.0,
+        "net_crank_turns": 14.883985176791905,
+        "work_is_acceptance_gate": false,
+        "each_correct_foot_loaded_fraction": [
+          0.9730015993118286,
+          0.9597353339195251
+        ],
+        "each_hand_opposed_substep_fraction": [
+          0.9269331693649292,
+          0.8823333978652954
+        ],
+        "contact_constraints_satisfied": true,
+        "forward_rotation_fraction": 1.0,
+        "both_hands_in_region_fraction": 1.0,
+        "both_hands_opposed_fraction": 0.434,
+        "each_foot_loaded_fraction": [
+          1.0,
+          0.998
+        ],
+        "max_crank_motor_torque_Nm": 0.0,
+        "physical_failure": false,
+        "requested_steps_completed": true,
+        "pedaling": {
+          "target_crank_speed_rad_s": 3.7,
+          "mean_tail_crank_speed_rad_s": 2.9382025847435,
+          "minimum_tail_crank_speed_rad_s": 1.85,
+          "tail_seconds": 5.0
+        },
+        "transmission": {
+          "available": true,
+          "model": "one_way_constraint_freewheel",
+          "rear_revolutions_per_crank_revolution": 2.0,
+          "mean_positive_drive_slip_rad_s": 0.0002898082733154297,
+          "max_positive_drive_slip_rad_s": 0.0039348602294921875,
+          "rear_overrun_fraction": 0.4246666666666667,
+          "rear_speed_mean_rad_s": 6.437837698459625,
+          "crank_speed_mean_rad_s": 3.103577772458394
+        },
+        "road": {
+          "speed_qualified": true,
+          "mean_forward_speed_mps": 1.737484540383021,
+          "final_forward_speed_mps": 1.6657905578613281,
+          "forward_distance_m": 52.124536211490636,
+          "speed_in_band_fraction_after_grace": 1.0,
+          "tail_speed_in_band_fraction": 1.0,
+          "full_budget_target_speed_score": 0.8661931840231131,
+          "world_forward_displacement_m": 52.12221145629883,
+          "mean_tail_speed_mps": 1.7115135397911072,
+          "minimum_displacement_m": 15.0,
+          "tail_speed_is_acceptance_gate": false
+        },
+        "error": null,
+        "qualification_protocol": "d_supported_road_mpc_20s_crank_cadence_v2",
+        "balance_support_enabled": true,
+        "frame_fixed": false,
+        "free_riding_success": false,
+        "contact_work_statistics": false,
+        "contact_work_reward": false
+      }
+    }
+  ],
+  "engine_failure": null,
+  "training_updates": 0
+}

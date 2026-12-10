@@ -1,0 +1,12 @@
+{
+  "torch": "2.15.0",
+  "mujoco": "3.11.0",
+  "mujoco-warp": "3.11.0",
+  "warp-lang": "1.19.0",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "imageio-ffmpeg": "0.8.1",
+  "matplotlib": "3.11.2",
+  "mjlab": "1.6.1",
+  "skrl": "1.4.2"
+}

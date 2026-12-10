@@ -1,0 +1,14 @@
+{
+  "upstream_commit": "562d1dfb6772b3a420f8002d70330dcdc1424386",
+  "source_sha256": {
+    "configs/rl/bicycle_d_supported_road_mpc.json": "01ad29f3a43d48f6fe40c7a4a84c8ec6e0536ab4b436573f273a626c504f29b3",
+    "assets/references/g1_bicycle_no_weld_rolling_elliptic.json": "1772b348c413e27cbb94b779445f071bbfada1301b282837d1d05e781d83f52b",
+    "src/bicycle_sim/models/transmission.py": "15352db7abbdf79df4ee5d0e68c0769362fd68fce5dd61306dc4bc40bf7724b0",
+    "src/bicycle_sim/models/contact_solver.py": "167ebf601cd08e5987906398774cd42990b8e18a26e510c148f2fdace47f42c7",
+    "reports/zero_support_demo_review.md": "346ce8d025d16707e22d1b8933884dad150d6cd86a4b861b447fcaf66c81d782",
+    "docs/阶段2-算法实现g1骑车/实验C减速差异调查.md": "f74297ce5a26f2fab759e4860d6a3ff23ed62b02729f331036b2a3f4fd96d3e1",
+    "docs/阶段2-算法实现g1骑车/实验D停用接触做功统计与奖励.md": "ba31413e1bd2fd1e5cc1d1c496130b168d78398e9694b17a4c1ea69679f14367"
+  },
+  "phase_reference_sha256": "2841e704ea70a69656f6e78e85e42cd7859d21fd9a0f50f49ad6ea4ca43eb174",
+  "phase_reference_asset": "assets/references/rider_kinematic_reference.npz"
+}

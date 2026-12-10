@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "model": "arm_bc",
+      "training_rows": 4500,
+      "related_validation_rows": 1500,
+      "updates": 6000,
+      "wall_seconds": 4.980058200999338,
+      "heldout_reference_world": 11,
+      "model_sha256": "5a6a9480792c0d2e2ec4b05c81d2b82ba1b239450e39245a0e8ae4e6a9d36958"
+    },
+    {
+      "model": "arm_bc_aggregate1",
+      "training_rows": 5218,
+      "related_validation_rows": 1500,
+      "updates": 8000,
+      "wall_seconds": 6.609183641005075,
+      "heldout_reference_world": 11,
+      "model_sha256": "47c26573afa26718cd9d2c509ebeea35d9aa2cb9504b218cd638e4b7285d7925"
+    },
+    {
+      "model": "arm_bc_aggregate2",
+      "training_rows": 9184,
+      "related_validation_rows": 1500,
+      "updates": 10000,
+      "wall_seconds": 8.358037871003035,
+      "heldout_reference_world": 11,
+      "model_sha256": "d07434c781ce0893c295875e82d6c567e9819113a1e0598b2665241acaac38c8"
+    }
+  ],
+  "total_updates": 24000,
+  "total_optimizer_wall_seconds": 19.947279713007447,
+  "sampled_correction_label_rows": 97,
+  "sampled_label_max_error_normalized": 2.5541097237180566e-08,
+  "scope": "reference-source split andrelated validation only; corrections are development data; no independent initial-state generalization claimed"
+}

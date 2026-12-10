@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "scope": "publication packaging and interface validation; task scores are separate",
+  "source_models_unchanged": true,
+  "physics_and_initial_integration_state_match_original": true,
+  "cpu_tests_passed": 22,
+  "cpu_policy_and_model_check_passed": true,
+  "gpu_30s": {
+    "bc": {
+      "strict_qualified": 2,
+      "repeats": 3,
+      "full_window": 3,
+      "net_turns": [
+        11.336749076843262,
+        11.23975658416748,
+        15.339676856994629
+      ],
+      "final_yaw_deg": [
+        0.758446216583252,
+        0.6982099413871765,
+        3.2060604095458984
+      ],
+      "failed_gates": [
+        [],
+        [],
+        [
+          "hand_opposition",
+          "substep_hand_opposition"
+        ]
+      ]
+    },
+    "ik": {
+      "strict_qualified": 3,
+      "repeats": 3,
+      "full_window": 3,
+      "net_turns": [
+        12.24099063873291,
+        12.121209144592285,
+        12.01801586151123
+      ],
+      "final_yaw_deg": [
+        0.5514143705368042,
+        0.6051042675971985,
+        0.6344841122627258
+      ],
+      "failed_gates": [
+        [],
+        [],
+        []
+      ]
+    }
+  },
+  "independent_control_review_passed": true,
+  "training_updates_this_publication_round": 0,
+  "zero_support_balance_passed": false,
+  "generalization_passed": false,
+  "initial_smoke_attempt": {
+    "seconds": 0.06,
+    "rejected_before_simulation": true,
+    "reason": "startup grace must be shorter than episode; original horizon retained for full check"
+  },
+  "source_trace_sha256": {
+    "run.json": "25ba407cd3faa15c9eb705d55481ec3c719cdec6e43c7635aab0f0c0a2f91534",
+    "results.json": "b0ef6c9e1463c1c73a3ec09a50b94769c430f41c0b483acf593c5d7bc02ec6d9",
+    "initial_states.npz": "f0f5be823a08339e89046b5b5f6baf83f9957a58c3e67195ae619455cbb661b8",
+    "states.npz": "a4f88757d0c5957d4ffaac82a85e35aa7098d3198d6e2c523197a70a1133243d"
+  }
+}

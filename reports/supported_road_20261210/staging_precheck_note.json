@@ -1,0 +1,6 @@
+{
+  "scope": "staging location is not yet an independent Git worktree",
+  "failure": "git archive from nested untracked staging directory exported an empty subtree",
+  "resolution": "precheck uses copied pinned source; final release worktree and clean clone will verify first-time git archive",
+  "control_changed": false
+}

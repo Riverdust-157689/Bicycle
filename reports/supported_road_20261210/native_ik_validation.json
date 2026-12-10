@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "pelvis_dx_m": -0.01,
+      "steer_rad": -0.04,
+      "max_predicted_hand_error_m": 4.767369490391106e-06,
+      "max_target_step_rad": 0.08000000000000002,
+      "hand_errors_over3target_updates_m": [
+        0.010662115960435611,
+        7.875680875456592e-05,
+        4.767369490391106e-06
+      ]
+    },
+    {
+      "pelvis_dx_m": -0.01,
+      "steer_rad": 0,
+      "max_predicted_hand_error_m": 4.845203876318253e-07,
+      "max_target_step_rad": 0.06726176940044039,
+      "hand_errors_over3target_updates_m": [
+        9.575281137851329e-05,
+        4.096215788280646e-06,
+        4.845203876318253e-07
+      ]
+    },
+    {
+      "pelvis_dx_m": -0.01,
+      "steer_rad": 0.04,
+      "max_predicted_hand_error_m": 4.77158650773136e-06,
+      "max_target_step_rad": 0.08000000000000002,
+      "hand_errors_over3target_updates_m": [
+        0.010667700212244249,
+        7.881921690954796e-05,
+        4.77158650773136e-06
+      ]
+    },
+    {
+      "pelvis_dx_m": 0,
+      "steer_rad": -0.04,
+      "max_predicted_hand_error_m": 1.309118359331226e-06,
+      "max_target_step_rad": 0.06752718727428882,
+      "hand_errors_over3target_updates_m": [
+        0.00011373867027059268,
+        9.837510770790872e-06,
+        1.309118359331226e-06
+      ]
+    },
+    {
+      "pelvis_dx_m": 0,
+      "steer_rad": 0,
+      "max_predicted_hand_error_m": 0.0,
+      "max_target_step_rad": 1.734723475976807e-18,
+      "hand_errors_over3target_updates_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "pelvis_dx_m": 0,
+      "steer_rad": 0.04,
+      "max_predicted_hand_error_m": 1.3060368015784456e-06,
+      "max_target_step_rad": 0.0674450473572111,
+      "hand_errors_over3target_updates_m": [
+        0.00011357357988770192,
+        9.813936735298986e-06,
+        1.3060368015784456e-06
+      ]
+    },
+    {
+      "pelvis_dx_m": 0.01,
+      "steer_rad": -0.04,
+      "max_predicted_hand_error_m": 2.556174072972148e-06,
+      "max_target_step_rad": 0.08,
+      "hand_errors_over3target_updates_m": [
+        0.008382076340240796,
+        4.813022049452919e-05,
+        2.556174072972148e-06
+      ]
+    },
+    {
+      "pelvis_dx_m": 0.01,
+      "steer_rad": 0,
+      "max_predicted_hand_error_m": 4.0406585546835166e-07,
+      "max_target_step_rad": 0.06359374763095979,
+      "hand_errors_over3target_updates_m": [
+        8.44876677841232e-05,
+        3.30898208273181e-06,
+        4.0406585546835166e-07
+      ]
+    },
+    {
+      "pelvis_dx_m": 0.01,
+      "steer_rad": 0.04,
+      "max_predicted_hand_error_m": 2.5561587351166344e-06,
+      "max_target_step_rad": 0.08,
+      "hand_errors_over3target_updates_m": [
+        0.008384292218750235,
+        4.8137293085242473e-05,
+        2.5561587351166344e-06
+      ]
+    }
+  ],
+  "physics_fingerprint": "9e91e3777758494f1af882eb6c2aed96f1474556ec60be015deb6ff800acafd7",
+  "input_pose_unchanged": true,
+  "max_step_rad": 0.08,
+  "scope": "scratch inverse kinematics,not dynamic contact qualification"
+}

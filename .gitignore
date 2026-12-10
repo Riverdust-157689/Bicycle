@@ -12,3 +12,13 @@ build/
 dist/
 docs/pdf
 third_party/dppo/
+
+# Local experiment outputs and generated source snapshots
+tmp/
+output/
+runs/
+wandb/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]

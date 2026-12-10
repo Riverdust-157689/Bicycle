@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "video": "arm_bc_vs_ik_30s.mp4",
+  "frames": 750,
+  "seconds": 30.0,
+  "fps": 25,
+  "playback_speed": 1,
+  "simulation_reintegrated": false,
+  "interpolated": false,
+  "worlds": [
+    3,
+    0
+  ],
+  "repeat": 0,
+  "source_sha256": {
+    "/home/huang_su/projects/Bicycle/tmp/new_model/new_model_grip_tracking_20261210/bc_aggregate2_30/states.npz": "af5224b49fe0a8f1cc7f9e5754cfcd9954385b2f061fa3ecd9963f579ecbf2ce",
+    "/home/huang_su/projects/Bicycle/tmp/new_model/new_model_grip_tracking_20261210/bc_aggregate2_30/results.json": "903b659a6b487e0e08012bbcf75fb4486206344429c959cf474144c1e836390b",
+    "/home/huang_su/projects/Bicycle/tmp/new_model/new_model_grip_tracking_20261210/bc_aggregate2_30/run.json": "2b7806143de637a71ec374a4a4258a04d02554c1f5dcaef070a837ce776f422c",
+    "/home/huang_su/projects/Bicycle/tmp/new_model/new_model_grip_tracking_20261210/bc_aggregate2_30/initial_states.npz": "f0f5be823a08339e89046b5b5f6baf83f9957a58c3e67195ae619455cbb661b8"
+  },
+  "source_model_fingerprint": "9e91e3777758494f1af882eb6c2aed96f1474556ec60be015deb6ff800acafd7",
+  "video_sha256": "225ba817cc40396e3ce917a03adfdf76f9a730695ef1b28a4de656af17311ee3",
+  "script_sha256": "b18c9aea89d1d65529f09dc313a270c70357e044673afd4c9d2aaa086f900290"
+}

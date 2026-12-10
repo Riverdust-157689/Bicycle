@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "directory": "/home/huang_su/projects/Bicycle/tmp/new_model_publish_20261210/tmp/release_evaluation30",
+      "worlds": 6,
+      "frames": 1500,
+      "arm_action_max_error": 8.210920101614505e-07,
+      "arm_target_max_error_rad": 4.1054600508072525e-07,
+      "leg_target_max_error_rad": 3.619108040336938e-07,
+      "ik_replayed_frames": 4500,
+      "ik_position_error_max_error_m": 2.2591105375280307e-10,
+      "bc_feature_max_error": 5.960464477539063e-08,
+      "bc_action_max_error": 8.210920101614505e-07
+    }
+  ],
+  "protected_files_unchanged": 577,
+  "scope": "input/control and physical-state continuity; steering response and task qualification separate",
+  "training_updates_during_review": 0,
+  "training_updates_this_publication_round": 0,
+  "source_model_neural_training_updates": 24000
+}
