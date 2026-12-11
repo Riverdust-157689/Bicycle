@@ -12,7 +12,7 @@
   "historical_absolute_paths": "read-only provenance; runtime entry uses packaged policies and configs",
   "full_rollout_archives_included": false,
   "sha256": {
-    "README.md": "02763460a273d786eee81d6bddcbbddc7621c83bde12c129d3d1d32e3170dd10",
+    "README.md": "668a942305338e44282d61ac77a1672e0691530c0d33e3499adc458af05c4277",
     "assets/references/rider_kinematic_reference.npz": "2841e704ea70a69656f6e78e85e42cd7859d21fd9a0f50f49ad6ea4ca43eb174",
     "configs/rl/new_model_road_source.json": "55d8833679813a717e2e2922f968e191f2254c730019072ca01a0b22a5909c27",
     "demos/supported_road/cases.json": "685cb4d873f2d82daeefde46b674cea80fa9000f1b083e5201de61c46d60e1c6",
