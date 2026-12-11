@@ -1,6 +1,8 @@
-# G1 自行车分层控制：旧模型成果与 Demo
+# V1 旧物理：零支撑骑行演示
 
 本分支整理旧物理模型上的分层骑行实验。默认组合为**基础踩踏 BC＋腿部 BC 蒸馏策略＋双臂平衡 BC**。在平地、2 m/s 初速、小幅初始侧倾的评估中，自由车架、零侧撑、零曲柄助力，8 个初态均运行满 30 秒。
+
+分支名为 `experiment/v1-zero-support-demo`。V1 表示旧物理版本；零支撑指上述演示条件，严格脚踏接触未通过。修订物理下的有支撑双臂 BC 候选单独放在 `experiment/v2-supported-arm-bc` 分支。
 
 本分支冻结旧模型成果；群消息与交付方式见 [SHARING.md](SHARING.md)。过期计划和单轮记录已合并到 [历史原文 ZIP](reports/old_model_release_20261203/historical_records.zip)。
 
