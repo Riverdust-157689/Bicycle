@@ -1,4 +1,4 @@
-# V1 旧物理零支撑演示：分享与分支发布
+# 旧模型腿部 BC／SAC 与双臂 BC：分享与分支发布
 
 本文件随旧模型发布版本冻结；日常训练进度在主工作区的主过程记录维护。
 
@@ -35,7 +35,7 @@ python -B -I run.py --mode policy --controller leg_sac --duration 30
 
 ## 本地分支与推送准备
 
-当前代码分支为 `experiment/v1-zero-support-demo`，旧物理基准为 `9c9140f`。在主工作区中，发布目录是 `releases/old_model/`；它是独立 Git 工作树。V2 修订物理的有支撑双臂 BC 候选单独发布在 `experiment/v2-supported-arm-bc` 分支。
+当前代码分支为 `experiment/old-model-leg-bc-sac-arm-bc`，旧物理基准为 `9c9140f`。在主工作区中，发布目录是 `releases/old_model/`；它是独立 Git 工作树。新模型的曲柄相位参考＋双臂残差 BC 候选单独发布在 `experiment/new-model-phase-reference-arm-bc` 分支。
 
 本轮只整理和本地提交，远端推送留待本人执行。先在发布目录确认：
 
@@ -49,7 +49,7 @@ git log -2 --oneline
 当前 `origin` 指向 Riverdust-157689/Bicycle。拥有该仓库写权限并完成本人账号认证后，可执行：
 
 ```bash
-git push -u origin experiment/v1-zero-support-demo
+git push -u origin experiment/old-model-leg-bc-sac-arm-bc
 ```
 
 使用自己的 Fork 时，将本人仓库配置为另一个远端，再推送同名分支。认证在本人终端完成；账户令牌不写入仓库或分享包。
