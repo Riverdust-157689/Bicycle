@@ -1,6 +1,6 @@
-# V2 修订物理：有支撑相位踩踏与双臂 BC
+# 新模型：曲柄相位踩踏参考＋双臂残差 BC（有支撑）
 
-2026-12-10 冻结的研究候选，物理基准为 `562d1df`，分支名为 `experiment/v2-supported-arm-bc`。V2 表示修订后的滚阻与传动模型；当前双臂 BC 评估保留完整临时抗侧倾支撑。V1 旧物理的零侧撑演示单独发布在 `experiment/v1-zero-support-demo` 分支。
+2026-12-10 冻结的研究候选，物理基准为 `562d1df`，分支名为 `experiment/new-model-phase-reference-arm-bc`。本分支采用修订后的滚阻与传动，腿部使用实际曲柄相位参考，双臂使用协同姿态表＋BC 姿态残差；当前评估保留完整临时抗侧倾支撑。旧模型的腿部 BC／SAC＋双臂 BC 演示单独发布在 `experiment/old-model-leg-bc-sac-arm-bc` 分支。
 
 | 成果 | 入口 |
 | --- | --- |
